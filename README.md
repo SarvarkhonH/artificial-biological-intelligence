@@ -50,4 +50,4 @@ See [`ROADMAP.md`](ROADMAP.md). Each step must reproduce biology first, then sol
 against baselines and its own energy bill.
 
 ## License
-TBD by the owner before publication.
+MIT — see [LICENSE](LICENSE).
