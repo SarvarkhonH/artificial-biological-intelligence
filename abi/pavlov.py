@@ -21,8 +21,14 @@ slowly depressed. Arm "no_tonic" sets tonic dopamine to 0 during extinction — 
 Logged failure (2026-11-24): a hand-wired "expectation" pathway R → GABA cells → VTA, meant to make dopamine
 PAUSE when expected food is omitted (Schultz 1997), did not work in this substrate: the GABA cells fire in
 synchronous volleys and the Izhikevich VTA cells rebound after each volley (post-inhibitory rebound), so VTA
-firing ROSE (e.g. 5.2 → 7.7 Hz) instead of pausing — also with tonic, asynchronous GABA cells. A learned reward
-prediction error is ROADMAP rung 4; it likely needs slower (conductance-like) inhibition. Not claimed here.
+firing ROSE (e.g. 5.2 → 7.7 Hz) instead of pausing; tonically active GABA cells driven by the same R volleys
+did not help either. This is a known effect, not a limit of the neuron model: synchronous GABA input evokes extra
+dopamine-cell spikes while asynchronous input inhibits (Morozova et al. 2016, J Neurophysiol), and Chorley &
+Seth (2011) obtained omission dips with these same Izhikevich RS cells and instantaneous synapses through a
+precisely timed inhibitory path. The fix to try at ROADMAP rung 4 is desynchronising the GABA population.
+Likewise extinction here is the known "unsupervised" bias of R-STDP (Fremaux, Sprekeler & Gerstner 2010) — passive
+erasure, which is why savings is absent; models that show savings keep the cue→response weights and learn
+extinction in a separate gating/inhibitory pathway (Crossley et al. 2016). Nothing in this file is a new finding.
 
 Noise: thalamic kicks go to CS, R cells only; VTA cells are regular pacemakers (Grace & Bunney 1984) and taste
 (US) cells are silent without food, so dopamine is not driven by noise.
