@@ -62,7 +62,7 @@ def _run(T, v, u, a, b, c, d, exc, I_next, I_ext,
          out_ptr, out_post, w, in_ptr, in_syn, syn_pre, plastic,
          x_pre, y_post, elig, da_state, da_pulse,
          mode, a_plus, a_minus, dec_plus, dec_minus, dec_c, dec_d, da_tonic, w_max, stdp_lr,
-         thalamic, thal_amp, spk_t, spk_i, n_spk_cap):
+         thalamic, thal_amp, thal_targets, spk_t, spk_i, n_spk_cap):
     """Simulate T ms. Returns (number of spikes recorded, synaptic events, dopamine at end)."""
     N = v.shape[0]
     n = 0
@@ -74,8 +74,9 @@ def _run(T, v, u, a, b, c, d, exc, I_next, I_ext,
             I[i] += I_ext[i]
             I_next[i] = 0.0
         if thalamic > 0:                       # random thalamic drive: `thalamic` random neurons get a kick
+            nt = thal_targets.shape[0]         # (eligible neurons; default all → identical random stream)
             for _k in range(thalamic):
-                I[np.random.randint(N)] += thal_amp
+                I[thal_targets[np.random.randint(nt)]] += thal_amp
         # membrane: 10 Euler sub-steps of 0.1 ms for BOTH v and u. (Izhikevich's own 1 ms scheme — two v
         # half-steps, one u step — distorts fast-spiking cells: FS fired 63 Hz irregularly vs 136 Hz regular
         # in a 0.01 ms reference; tests/test_abi.py::test_matches_fine_reference keeps this honest.)
@@ -204,10 +205,16 @@ class Network:
 
     # ------------------------------------------------------------------ running
     def run(self, T: int, da_pulse: np.ndarray | None = None, thalamic: int = 0, thal_amp: float = 20.0,
-            record_cap: int = 2_000_000):
-        """Simulate T ms; returns (spike_times_ms, neuron_ids) for this chunk (absolute times)."""
+            record_cap: int = 2_000_000, thal_targets: np.ndarray | None = None):
+        """Simulate T ms; returns (spike_times_ms, neuron_ids) for this chunk (absolute times).
+        thal_targets: neurons that may receive thalamic kicks (default: all)."""
         p = self.p
         da = np.zeros(T) if da_pulse is None else np.asarray(da_pulse, np.float64)
+        if thal_targets is None:
+            if getattr(self, "_all", None) is None or len(self._all) != self.N:
+                self._all = np.arange(self.N, dtype=np.int64)
+            thal_targets = self._all
+        thal_targets = np.ascontiguousarray(thal_targets, np.int64)
         spk_t = np.zeros(record_cap, np.int64)
         spk_i = np.zeros(record_cap, np.int64)
         n, ev = _run(T, self.v, self.u, self.a, self.b, self.c, self.d, self.exc, self.I_next, self.I_ext,
@@ -215,7 +222,7 @@ class Network:
                      self.x_pre, self.y_post, self.elig, self.da, da,
                      p.mode, p.a_plus, p.a_minus, math.exp(-1 / p.tau_plus), math.exp(-1 / p.tau_minus),
                      math.exp(-1 / p.tau_c), math.exp(-1 / p.tau_d), p.da_tonic, p.w_max, p.stdp_lr,
-                     thalamic, thal_amp, spk_t, spk_i, record_cap)
+                     thalamic, thal_amp, thal_targets, spk_t, spk_i, record_cap)
         m = min(n, record_cap)
         times, ids = spk_t[:m] + self.t, spk_i[:m]
         self.t += T

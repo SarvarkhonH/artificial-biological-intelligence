@@ -28,6 +28,7 @@ on ~20 W. ABI asks whether that recipe can be rebuilt in software — and measur
 | Spiking neurons (RS, IB, CH, FS, LTS cells) | spike counts within 8% of a 0.01 ms reference integration (`tests/test_abi.py`) |
 | STDP | pre-before-post potentiates, post-before-pre depresses, fading with \|Δt\| (Bi & Poo 1998 shape) |
 | **Distal reward** (Izhikevich 2007): dopamine arriving 1–3 s after one specific pre→post spike pairing finds that synapse among ~80 000 | 60 simulated min × 3 seeds: target synapse ends in the top 0.32% / 0.00% / 0.06% (one seed: the strongest synapse, at the maximum); same dopamine at random times: 60% / 11% / 30% (`python -m abi.distal_reward`) |
+| **Pavlovian conditioning** (`abi/pavlov.py`): tone → food pairing, dopamine bursts only when food is needed | 3 seeds × 60 trials: net conditioned response rises from −0.5…0.7 to 2.0–2.5 Hz; unpaired, no-phasic-dopamine and sated controls stay at −0.5…0.2 Hz. Extinction: falls to −0.2…−0.4 Hz; with tonic dopamine removed it stays at 2.2–4.4 Hz. **Not reproduced:** faster re-acquisition (savings) — trials to criterion 24→18, 23→26, 15→15 (`python -m abi.pavlov`) |
 | Cortical sheet (800 excitatory + 200 inhibitory neurons, 100k synapses) | ~0.9 Hz spontaneous rates; runs ~14× faster than real time on one laptop core |
 | 2D world (mazes, food, hazards, 32-ray egocentric vision, smell, touch, metabolism) | no privileged information leaks (translation/rotation tests), ~21k steps/s |
 | 3D world in MuJoCo physics (wheeled rat-bot, eye camera, whiskers) | same contract and leak tests as 2D |
@@ -43,6 +44,7 @@ world that rewarded camping.
 python -m pip install numpy numba matplotlib pillow pytest mujoco
 python -m pytest -q
 python -m abi.distal_reward --minutes 60 --seeds 0 1 2      # dopamine finds one synapse among ~80 000
+python -m abi.pavlov --seeds 0 1 2                          # Pavlov: acquisition, extinction, controls (~1 min)
 ```
 
 ## Roadmap
