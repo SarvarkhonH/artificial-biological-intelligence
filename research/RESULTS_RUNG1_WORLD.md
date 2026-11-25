@@ -160,3 +160,27 @@ weights grew on all inputs to all pools (mean 0.05 -> 3.9) and the sensory drive
 against 22) swamps the noise that picks the action. So learning here is unspecific growth, not selection.
 Not yet tested: whether that growth comes from the tonic dopamine (0.002 x an eligibility that is now never
 negative) and the 1 s eligibility trace, the two constants that still differ from the operant bench.
+
+## Final configuration check: the full operant configuration in the maze, 2026-11-25
+Seeds 100-109 only, NOT evaluation. Agreed with the owner beforehand as the last configuration test.
+Previous run plus the two constants that still differed from the operant bench: `--set motor_bias=1.5
+motor_sigma=0.5 motor_sigma_pool=5 w_inh=3 baseline_tau=500 a_minus=0 da_tonic=0 tau_c=200`
+(`results/rung1_world/20261125-172421-d4-full`). Frozen arm: the run above (these two constants do not act on it).
+
+| variant | faints / 1k on | food / 1k on | vs frozen, paired by seed | weights at w_max | mean weight | motor spikes / step | winner share | action shares F, L, R, EAT, STAY |
+|---|---|---|---|---|---|---|---|---|
+| random agent | 3.17 | - | - | - | - | - | - | 0.20 each |
+| abi_frozen | 3.17 | 0.68 | - | 0% | 0.05 | 22 | 0.73 | 0.201 0.200 0.199 0.200 0.200 |
+| abi_intero, full operant configuration | 3.40 | 0.52 | better on 3/10, diff +0.23 +- 0.27 | 28% | 3.62 | 115 | 0.34 | 0.189 0.203 0.202 0.203 0.204 |
+
+Result: no learning. The agent is, if anything, slightly worse than its frozen copy (interval contains 0) and
+eats less (0.52 against 0.68 meals per 1 000 steps). The only visible change in behaviour is a small drop of
+FORWARD (0.189), the action that pain from bumping follows.
+The guess written above is refuted: with tonic dopamine at 0 and a 200 ms trace the unspecific growth is still
+there (mean weight 3.62, winner share 0.73 -> 0.34). So it does not come from tonic dopamine.
+
+Conclusion of the configuration tests (about 25 configurations, tuning seeds only): the rule and settings that
+learn the operant task on 10/10 seeds do not learn the maze. Constants are not changed further. What differs
+between the two tasks and is still untested: reward frequency (about 13 meals per 20 000 steps against one
+reward per correct trial), credit over several steps (food comes after a chain of actions, not after one),
+and the input (297 always-active channels against 2 separate cues).
