@@ -141,3 +141,22 @@ lateral inhibition), where the chosen pool has only 0.21-0.30 of the motor spike
 learned used pool-level noise and inhibition (winner share about 0.7). So "baseline + a_minus = 0 with a clear
 winner" has not been tried in the maze yet. Reward scarcity (about 13 meals per 20 000 steps), the sensory
 coding and credit over several steps are also untested as causes.
+
+## Tuning log: operant action-selection settings with both D2 changes, 2026-11-25
+Seeds 100-109 only, NOT evaluation. All three variants: `--set motor_bias=1.5 motor_sigma=0.5 motor_sigma_pool=5
+w_inh=3`; the two learning variants add `baseline_tau=500 a_minus=0`. Everything else at the committed defaults
+(so `tau_c` = 1 s and tonic dopamine = 0.002, unlike the operant bench: 200 ms and 0).
+Run directories `results/rung1_world/20261125-16*-d3-*`. Random agent on the same layouts: 3.17.
+
+| variant | faints / 1k on | food / 1k on | vs frozen, paired by seed | weights at w_max | mean weight | motor spikes / step | winner share |
+|---|---|---|---|---|---|---|---|
+| abi_frozen | 3.17 | 0.68 | - | 0% | 0.05 | 22 | 0.73 |
+| abi_intero, both changes, inhibition | 3.19 | 0.67 | better on 5/10, diff +0.02 +- 0.17 | 43% | 3.91 | 116 | 0.33 |
+| abi_intero_noinh, both changes | 3.17 | 0.71 | better on 5/10, diff +0.00 +- 0.21 | 28% | 3.55 | 130 | 0.31 |
+
+Result: no difference from the frozen arm or from random; action shares 0.199-0.201 in every variant.
+What is measured: the newborn has a clear winner (0.73), and after a life of learning it is gone (0.33) -
+weights grew on all inputs to all pools (mean 0.05 -> 3.9) and the sensory drive (116 motor spikes per step
+against 22) swamps the noise that picks the action. So learning here is unspecific growth, not selection.
+Not yet tested: whether that growth comes from the tonic dopamine (0.002 x an eligibility that is now never
+negative) and the 1 s eligibility trace, the two constants that still differ from the operant bench.
