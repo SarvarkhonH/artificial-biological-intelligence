@@ -108,3 +108,27 @@ seeds 0-9. The seven earlier rows of the tuning log are kept as they are.
    A1, on tuning seeds and later on seeds 0-9, so the effect of the mechanism itself is measured.
 4. Limit of the claim: if A1 learns with inhibition, that shows a control mechanism the learning rule needs
    (competition between actions). It is not a new learning mechanism.
+
+### D2 — 2026-11-25: reward baseline and pre-before-post eligibility (approved by the owner)
+**What changes.**
+1. Reward baseline. The dopamine that reaches the synapses is the interoceptive signal of declared item 3
+   (burst for energy gain x hunger, dip for pain) MINUS its own slow running average over world steps
+   (`baseline_tau`, one leaky integrator inside the agent). It still uses only `energy` and `pain`.
+2. Eligibility from pre-before-post pairs only (`a_minus = 0`). This is a value of an existing constant of the
+   local rule, recorded here because it departs from the Izhikevich (2007) window used so far.
+Nothing else changes: test, arms, seeds, measurements, success criteria, stop rule and all other constants.
+
+**Why.** The operant bench (`research/RESULTS_OPERANT.md`, commits 8acc2ce, 17b847e, 12a7e97) passed its
+pre-registered criteria on seeds 0-9 (learning on 10/10, plasticity off 0/10) and its tuning log isolated two
+causes: without the baseline every weight saturates and choice stays at chance (the end state seen in the maze),
+and with the LTD-dominant window the bench learns the wrong way round (0.00-0.10 correct).
+
+**Expected effect (written before any maze run with these changes).** Weights should no longer all sit at
+w_max or at 0, and action counts should stop being uniform. Whether faints fall below the frozen arm is the
+open question; the maze still has 297 input channels, 5 actions and about 12 meals per 20 000 steps, so no
+improvement is a likely outcome.
+
+**How it is tested (tuning seeds 100-109 only; evaluation seeds 0-9 are not touched).** A 2 x 2 ablation of
+`abi_intero` with every other constant at the committed defaults: neither change, baseline only,
+`a_minus = 0` only, both; plus `abi_frozen` on the same seeds. `baseline_tau` is set to 500 steps in advance
+and is not tuned in this ablation. Compared pairwise by seed.
