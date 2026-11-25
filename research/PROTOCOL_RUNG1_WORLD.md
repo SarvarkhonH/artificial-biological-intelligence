@@ -84,4 +84,27 @@ dopamine learns to survive in this world" is recorded as NOT supported in its pr
 is published in the repository with all runs.
 
 ## Deviations
-(none)
+
+### D1 — 2026-11-25: symmetric lateral inhibition between the motor pools (approved by the owner)
+**What changes.** A fifth item is added to the declared innate structure: every motor pool excites its own small
+group of fast-spiking interneurons, and those interneurons inhibit the motor neurons of the four OTHER pools.
+These synapses are fixed (never plastic), all-to-all, and have the same sizes and weights for every pool, so no
+action is favoured. Sensory input does not reach the interneurons. Nothing else in the protocol changes: the
+test, arms, seeds, measurements, success criteria and stop rule stay as written above.
+
+**Why.** Tuning log in `research/RESULTS_RUNG1_WORLD.md` (commit f36302a): seven configurations on tuning seeds
+100 and 101, none different from the random agent. In all of them the five pools fire together in every step
+(17-18 motor spikes per step, action counts uniform), so the eligibility trace does not single out the action
+that was taken and dopamine cannot credit it.
+
+**What was known when this was decided.** Only tuning seeds 100 and 101. No ABI arm had been run on evaluation
+seeds 0-9. The seven earlier rows of the tuning log are kept as they are.
+
+**Conditions.**
+1. The strength of the inhibition is chosen on seeds 100-109 only.
+2. Arm A3 (frozen) has the same inhibition, and must still behave like the random agent (reflex check unchanged).
+   A unit test asserts the inhibitory wiring is identical for all five pools.
+3. A new arm A1n `abi_intero` with the inhibition switched off and every other setting identical is run next to
+   A1, on tuning seeds and later on seeds 0-9, so the effect of the mechanism itself is measured.
+4. Limit of the claim: if A1 learns with inhibition, that shows a control mechanism the learning rule needs
+   (competition between actions). It is not a new learning mechanism.
