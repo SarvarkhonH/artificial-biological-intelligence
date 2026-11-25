@@ -69,3 +69,44 @@ Why, as far as these runs show (the first is measured, the others are reasoning 
 3. All five motor pools get the same input and all of them spike in every step (17-18 motor spikes per step),
    so the eligibility does not single out the action that was taken.
 4. A random newborn eats about 12 times in 20 000 steps: very few reward events to learn from.
+
+## Tuning log after deviation D1 (lateral inhibition), 2026-11-25 - seeds 100 and 101 only, NOT evaluation
+Protocol deviation D1 was committed first (`1fc9f15`). The seven rows above are unchanged.
+
+Step 1 - does the inhibition select an action? Frozen newborn, seed 100, 1 500 steps
+(scratch probe; "winner share" = spikes of the chosen pool / all motor spikes; 0.20 would be no selection):
+
+| noise | inhibition off | w_inh = 3 | w_inh = 8 |
+|---|---|---|---|
+| per-neuron only (bias 3.5, s.d. 3) | 0.30 | - | 0.31 |
+| per-neuron only, stronger inhibition (w_inh 20-40, w_mi 30-60) | - | 0.29-0.30 | - |
+| pool-level noise s.d. 3 (bias 2.5, per-neuron s.d. 1) | 0.60 | 0.68 | 0.68 |
+| pool-level noise s.d. 5 (bias 1.5, per-neuron s.d. 0.5) | 0.66 | 0.72 | 0.73 |
+
+- With independent noise per neuron the inhibition does nothing: interneurons fire (16-110 spikes per step) but
+  motor spiking does not fall and with strong inhibition it rises (22 -> 53 spikes per step). This looks like
+  the post-inhibitory rebound already logged in `abi/pavlov.py`; not tested further.
+- A noise current shared by each pool (new Config field `motor_sigma_pool`, same for all pools; part of declared
+  item 4, the noise) is what creates a winner: 0.30 -> 0.60-0.66. Inhibition adds 0.06-0.08 on top.
+- Action counts stay uniform in every row (265-330 of 1 500 each).
+
+Step 2 - does it learn? `python -m benchmarks.rung1 --arms abi_intero abi_intero_noinh --seeds 100 101 --set
+motor_bias=1.5 motor_sigma=0.5 motor_sigma_pool=5 w_inh=3 a_minus=0 da_tonic=0 tau_c=200 w_max=20 [da_food=5]`.
+Random agent on the same layouts: 2.95 (seed 100), 3.10 (seed 101).
+
+| arm | da_food | faints / 1k on (100, 101) | food / 1k on | end state |
+|---|---|---|---|---|
+| abi_intero (inhibition on) | 1 | 3.50, 3.65 | 0.50, 0.35 | weights ~0, winner share 0.74, actions uniform |
+| abi_intero_noinh (off) | 1 | 3.70, 3.45 | 0.30, 0.50 | weights ~0, winner share 0.67, actions uniform |
+| abi_intero (inhibition on) | 5 | 3.65, 3.30 | 0.40, 0.45 | mean weight 3.0-7.9, 94-119 motor spikes per step, winner share 0.33 |
+| abi_intero_noinh (off) | 5 | 3.35, 3.30 | 0.65, 0.45 | mean weight 5.8-7.9, 130-139 motor spikes per step, winner share 0.30 |
+
+Result: lateral inhibition did not produce learning. With or without it, no configuration differs from the
+random agent on these two seeds (all eleven learning configurations so far: 2.70-3.70 faints / 1k against
+2.95-3.10 for random). Selecting one action per step was necessary to test, but it is not the missing piece.
+What remains from the first list: either pain dips keep every weight at zero, or food bursts make all active
+inputs grow together and the selection is lost again (winner share back to 0.30-0.33).
+
+Not yet done: no configuration is frozen, so nothing has been run on seeds 0-9; only 2 of the 10 tuning seeds
+were used; abi_external has not been run at all.
+

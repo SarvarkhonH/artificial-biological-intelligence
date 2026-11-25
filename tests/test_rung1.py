@@ -38,6 +38,7 @@ def test_no_reflex_in_initial_weights():
     net, n_rays = a.net, w.obs_layout.n_rays
     assert np.all(net.syn_pre < a.n_sens) and np.all(net.syn_post >= a.n_sens)      # sensory -> motor only
     assert len(net.w) == a.n_sens * a.n_mot                                         # all-to-all, no gaps
+    assert net.plastic.all()
     chan = a.chan[net.syn_pre]
     pool = a.pool[net.syn_post - a.n_sens]
     mu, sd = net.w.mean(), net.w.std()
@@ -111,3 +112,34 @@ def test_evaluation_seeds_are_guarded(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["rung1", "--arms", "abi_intero", "--seeds", "3"])
     with pytest.raises(SystemExit):
         rung1.main()
+
+
+def test_lateral_inhibition_is_symmetric_and_fixed():
+    """Deviation D1: the same inhibitory wiring for every pool, never plastic, no sensory input to interneurons."""
+    w = _world()
+    c = Config(w_inh=3.0)
+    a = ABIAgent(w.obs_layout, 11, "abi_intero", c)
+    net, ns, nm = a.net, a.n_sens, a.n_mot
+    assert a.n_inh == N_ACTIONS * c.n_inh
+    plastic = net.plastic
+    assert np.all(net.syn_pre[plastic] < ns) and plastic.sum() == ns * nm
+    fixed = ~plastic
+    assert np.all(net.syn_pre[fixed] >= ns)                       # nothing sensory reaches the interneurons
+    sig = []
+    for p in range(N_ACTIONS):
+        mot = ns + np.flatnonzero(a.pool == p)
+        inh = ns + nm + p * c.n_inh + np.arange(c.n_inh)
+        exc = np.isin(net.syn_pre, mot) & fixed
+        assert np.all(np.isin(net.syn_post[exc], inh)) and np.all(net.w[exc] == c.w_mi)
+        out = np.isin(net.syn_pre, inh)
+        tgt_pool = a.pool[net.syn_post[out] - ns]
+        assert p not in tgt_pool and np.all(net.w[out] == -c.w_inh)
+        sig.append((int(exc.sum()), int(out.sum()), tuple(np.bincount(tgt_pool, minlength=N_ACTIONS)[np.arange(N_ACTIONS) != p])))
+    assert len(set(sig)) == 1                                     # identical for all five pools
+    fixed_w = net.w[fixed].copy()
+    obs = w.observe()
+    for _ in range(50):
+        obs, _ = w.step(a.act(obs))
+    assert np.array_equal(net.w[fixed], fixed_w)
+    off = ABIAgent(w.obs_layout, 11, "abi_intero_noinh", c)
+    assert off.n_inh == 0 and len(off.net.w) == ns * nm

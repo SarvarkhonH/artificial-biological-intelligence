@@ -113,7 +113,7 @@ def main() -> None:
     ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
                     help="override abi.agent.Config fields (tuning seeds only)")
     a = ap.parse_args()
-    overrides = {k: (int(v) if k in ("step_ms", "n_per", "n_scalar", "n_motor") else float(v))
+    overrides = {k: (int(v) if k in ("step_ms", "n_per", "n_scalar", "n_motor", "n_inh") else float(v))
                  for k, v in (kv.split("=") for kv in a.set)}
     abi_arms = [x for x in a.arms if x not in REFERENCE]
     if abi_arms and any(0 <= s <= 9 for s in a.seeds) and not a.eval:
@@ -133,7 +133,7 @@ def main() -> None:
             fq = " ".join(f"{x:.1f}" for x in m["faints_q_on"])
             rep = r["off"].get("report")
             extra = (f"  w {rep['w_mean']:.2f} max {rep['w_frac_at_max']:.2f} acts {rep['actions']} "
-                     f"Hz {rep['energy']['rate_hz_per_neuron']:.1f} mot/step {rep['motor_spikes_per_step']:.1f}") if rep else ""
+                     f"Hz {rep['energy']['rate_hz_per_neuron']:.1f} mot/step {rep['motor_spikes_per_step']:.1f} win {rep['winner_share']:.2f}") if rep else ""
             print(f"{r['arm']:13s} seed {r['seed']:3d}  faints/1k on {m['faints_per_1k_on']:.2f} "
                   f"(random {m['random_faints_per_1k_on']:.2f})  food/1k on {m['food_per_1k_on']:.2f}  "
                   f"off {m['faints_per_1k_off']:.2f}  quarters on [{fq}]{extra}  ({r['wall_s']:.0f}s)", flush=True)
