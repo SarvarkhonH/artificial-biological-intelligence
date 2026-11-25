@@ -8,6 +8,8 @@ What is innate (declared in the protocol, nothing else):
      that step's `step_ms` of brain time; ties are broken at random.
   3. Interoception -> dopamine. Computed from the `energy` and `pain` entries only (see `_dopamine`).
   4. Noise: every motor neuron gets a fresh random current each world step, so a newborn acts at random.
+  3b. (Protocol deviation D2, 2026-11-25) Optional reward baseline: the dopamine of item 3 minus its own slow
+     running average (`baseline_tau` world steps).
   5. (Protocol deviation D1, 2026-11-25) Lateral inhibition between the motor pools: each pool excites its own
      `n_inh` fast-spiking interneurons (weight `w_mi`), which inhibit every motor neuron of the four OTHER pools
      (weight -`w_inh`). Fixed, all-to-all, identical for all pools. `w_inh = 0` builds no interneurons at all.
@@ -59,6 +61,7 @@ class Config:
     da_pain: float = 0.5         # abi_intero: dip = da_pain x pain (fainting: +0.3 x 1 gain, pain 1 -> net dip)
     da_fixed_burst: float = 0.175   # abi_external (= da_food x 0.35 x hunger 0.5)
     da_fixed_dip: float = 0.25      # abi_external
+    baseline_tau: float = 0.0    # D2: world steps of the running average subtracted from dopamine (0 = off)
     n_inh: int = 5               # D1: interneurons per motor pool
     w_mi: float = 8.0            # D1: motor -> own interneurons
     w_inh: float = 0.0           # D1: interneuron -> motor neurons of the other pools (0 = no inhibition)
@@ -104,6 +107,7 @@ class ABIAgent:
         self.gain = stream(seed, "abi.agent.cells").uniform(0.8, 1.2, ns) * c.sens_I
         self._rng = stream(seed, "abi.agent.noise")
         self._prev_energy = None
+        self._baseline = 0.0
         self._x = np.zeros(n_vis + n_sca)
         self.actions = np.zeros(N_ACTIONS, np.int64)
         self.da_pos = self.da_neg = 0.0
@@ -124,6 +128,10 @@ class ABIAgent:
     def act(self, obs: np.ndarray) -> int:
         L, c, net, ns, nm = self.L, self.cfg, self.net, self.n_sens, self.n_mot
         da = self._dopamine(float(obs[L.energy]), float(obs[L.pain]))
+        if c.baseline_tau > 0:                    # D2: what matters is the signal relative to its own average
+            signal = da
+            da = signal - self._baseline
+            self._baseline += (signal - self._baseline) / c.baseline_tau
         if da > 0:
             self.da_pos += da
         else:

@@ -143,3 +143,17 @@ def test_lateral_inhibition_is_symmetric_and_fixed():
     assert np.array_equal(net.w[fixed], fixed_w)
     off = ABIAgent(w.obs_layout, 11, "abi_intero_noinh", c)
     assert off.n_inh == 0 and len(off.net.w) == ns * nm
+
+
+def test_reward_baseline_removes_a_constant_signal():
+    """Deviation D2: dopamine is the interoceptive signal minus its running average, from energy and pain only."""
+    w = _world()
+    a = ABIAgent(w.obs_layout, 5, "abi_intero", Config(baseline_tau=10.0))
+    obs = w.observe()
+    obs[w.obs_layout.pain] = 0.2                      # the same mild pain on every step
+    for _ in range(80):
+        a.act(obs)
+    assert abs(a._baseline + a.cfg.da_pain * 0.2) < 1e-3          # baseline has converged to the constant dip
+    before = a.da_neg
+    a.act(obs)
+    assert abs(a.da_neg - before) < 1e-3                          # so the dip no longer reaches the synapses

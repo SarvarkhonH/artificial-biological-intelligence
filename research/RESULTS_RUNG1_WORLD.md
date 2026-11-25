@@ -110,3 +110,34 @@ inputs grow together and the selection is lost again (winner share back to 0.30-
 Not yet done: no configuration is frozen, so nothing has been run on seeds 0-9; only 2 of the 10 tuning seeds
 were used; abi_external has not been run at all.
 
+
+## Tuning log after deviation D2 (reward baseline, pre-before-post eligibility), 2026-11-25
+Seeds 100-109 only, NOT evaluation. Deviation D2 was committed first (`22f350e`). Earlier rows are unchanged.
+2 x 2 ablation of `abi_intero`, every other constant at the committed defaults, `baseline_tau` = 500 steps set
+in advance. Commands: `python -m benchmarks.rung1 --arms <arm> --seeds 100 ... 109 [--set baseline_tau=500] [--set a_minus=0]`
+(run directories `results/rung1_world/20261125-12*-d2-*`). Random agent on the same ten layouts: 3.17.
+
+| variant | faints / 1k on (mean of 10) | food / 1k on | vs frozen, paired by seed | weights at w_max | mean weight | motor spikes / step | winner share |
+|---|---|---|---|---|---|---|---|
+| abi_frozen | 3.21 | 0.67 | - | 0% | 0.05 | 24 | 0.30 |
+| neither change | 3.16 | 0.66 | better on 5/10, diff -0.05 +- 0.30 | 89% | 5.48 | 220 | 0.21 |
+| baseline only | 3.21 | 0.67 | better on 5/10, diff -0.00 +- 0.25 | 1% | 1.05 | 71 | 0.24 |
+| a_minus = 0 only | 3.28 | 0.64 | better on 4/10, diff +0.07 +- 0.29 | 0% | 0.01 | 24 | 0.29 |
+| both | 3.18 | 0.68 | better on 6/10, diff -0.03 +- 0.28 | 33% | 3.48 | 140 | 0.22 |
+
+(diff = variant minus frozen, 95% t-interval, n = 10; negative would be better.)
+
+Result: neither change, alone or together, moves the agent away from the frozen arm or from random. Every
+interval contains 0, no variant improves within the life (last quarter below first on 2-4 of 10 seeds, frozen
+1 of 10), and the action shares are 0.199-0.202 in every variant (largest share of any action in any seed: 0.205).
+
+Against what was written in advance in D2:
+- "Weights no longer all at w_max or 0": holds for the baseline (89% -> 1% at w_max), and for both together
+  the weights spread (33% at w_max). With `a_minus = 0` alone they are still pinned at 0.
+- "Action counts stop being uniform": did NOT happen in any variant.
+
+What this run does not separate: these four variants keep the original motor noise (independent per neuron, no
+lateral inhibition), where the chosen pool has only 0.21-0.30 of the motor spikes. The operant bench that
+learned used pool-level noise and inhibition (winner share about 0.7). So "baseline + a_minus = 0 with a clear
+winner" has not been tried in the maze yet. Reward scarcity (about 13 meals per 20 000 steps), the sensory
+coding and credit over several steps are also untested as causes.
