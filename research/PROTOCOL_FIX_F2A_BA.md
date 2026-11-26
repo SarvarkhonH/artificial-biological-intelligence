@@ -55,3 +55,29 @@ measurement is ONE run of every condition on seeds 0-9, listed in `research/RESU
 - Worse than the bridge at j = 1 or j = 2 (fewer seeds LEARNED): B cuts delayed credit as described above. This
   is a cost to resolve before or alongside the maze, and the next protocol must target the gate under delay.
 - In every case: passing here is evidence for the maze, not proof.
+
+## Deviations
+
+### A1 — 2026-11-26: the delay is measured on the 128-silent-channel brain (approved by the owner)
+State when written: the code (008b192) had run only the registered code check on seeds 100-101 (`BA/base` 0.50
+and 0.63, `BA/F2a_j2` 0.44 and 0.49, `results/abi_fix_f2a_ba/20261125-175726-check`). No run on seeds 0-9.
+
+Why: the check showed that without extra channels the B+A brain cannot learn even with no delay. Mechanism A
+keeps each motor neuron's input sum at its birth value: 80 inputs x mean 0.05 = 4.0, so the 40 cue synapses
+can average at most about 0.10 (confirmed independently by the F3 bench). B+A passed F3 only on the brain with
+128 built channels (5 200 inputs, sum about 260), where the cue weights grow by taking weight from the other
+channels. The registered conditions would therefore measure that cap, not the delay.
+
+What changes:
+1. Brain: `fix_pairs.Brain(..., n_extra=128, mechs=("B", "A"))`, as in `BA/F3_n0`. All 128 extra channels stay
+   silent in every trial (no noise channel), as in bridge `F3_n0`.
+2. Conditions, arm `external` only: `BA/n0_j0`, `BA/n0_j1`, `BA/n0_j2`, `BA/n0_j5` (j = 0, 1, 2, 5 trials, the
+   bridge delay rule). `BA/n0_j0` is the life `BA/F3_n0` of the F3 bench, reproduced exactly (tested).
+3. The `on` arm is dropped. It was report-only, and with 5 330 neurons a life takes about 250 s instead of 8 s.
+4. Code check: `BA/n0_j2` on seeds 100-101 (logged, not deciding).
+5. Criteria unchanged: B+A FIXES the F2a break when `BA/n0_j0`, `BA/n0_j1` and `BA/n0_j2` are all LEARNED.
+   For comparison, the bridge reference for delay on this brain without B+A is bridge F2a, which has no extra
+   channels; a perfectly matched reference (128 silent channels, no B+A, with delay) is not part of this run.
+   The reading of the outcomes stays as written above, with "the bridge" meaning bridge F2a.
+6. The caveat about A in the maze (cap binds there: 648 inputs, sum about 32) is noted for the maze protocol; it
+   is not tested here.
