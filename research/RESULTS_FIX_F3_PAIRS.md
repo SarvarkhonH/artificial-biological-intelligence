@@ -42,6 +42,22 @@ Run `results/abi_fix_pairs/20261126-165956`, commit cd0a1a6, log `eval_next_0-9.
 (cue -> wrong pool <= 0.03 on every seed); the winning weights are a bit lower at n = 128 (2.3-3.5 vs ~4), as
 expected with A holding each neuron's sum fixed while more channels share it.
 
+## Limitation found after the run: A needs a reservoir of other inputs
+Found by the bridge session (code check, seeds 100-101, `fix_pairs.Brain(n_extra=0)`, not deciding): with NO
+built extra channels, B+A does NOT learn the base task (learn 0.50, 0.63; cue weights ~[[0.10, 0.00],
+[0.00, 0.11]]); the bridge brain gets 0.99 there. The arithmetic, checked here at seed 100:
+
+| built channels | inputs per motor neuron | birth sum (mean) | max mean weight if one cue (40 synapses) takes it all |
+|---|---|---|---|
+| 0 | 80 | 4.02 | 0.10 |
+| 128 | 5200 | 260.21 | 4.0 (w_max; the sum would allow 6.5) |
+
+A holds each motor neuron's input sum at its birth value, so a cue can only grow by taking weight from the
+neuron's other inputs. Every F3 level here (including `F3_n0`, which has 128 *silent* built channels) has that
+reservoir; the operant base brain does not. So "n0 10/10" above means "no lit noise", not "the base brain".
+For the maze (297 channels) a reservoir exists, but whether the cap binds depends on how many inputs per motor
+neuron must be strong at once; the maze protocol must state this and check it.
+
 ## What this does and does not show
 - Shown: on the bridge task, the B+A brain learns and reverses with up to 128 extra random channels, where the
   same brain without them learned 0/10. Lives are 30 in total at n >= 8, all at criterion.
