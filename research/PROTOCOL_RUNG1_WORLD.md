@@ -132,3 +132,49 @@ improvement is a likely outcome.
 `abi_intero` with every other constant at the committed defaults: neither change, baseline only,
 `a_minus = 0` only, both; plus `abi_frozen` on the same seeds. `baseline_tau` is set to 500 steps in advance
 and is not tuned in this ablation. Compared pairwise by seed.
+
+### D3 — 2026-11-26: B+A (efference-copy gate + heterosynaptic normalisation) in the maze (approved by the owner)
+**What changes.** Two plasticity mechanisms from the fix bench are added, each with the exact rule and no new
+constant (`research/PROTOCOL_FIX_F3.md`, brain `abi/fix_pairs.py` at cd0a1a6):
+- B: at the end of every world step (the step's `step_ms` is the choice window), the eligibility of every
+  sensory -> motor synapse onto a pool other than the chosen one is set to 0.
+- A: at the end of every world step, every motor neuron's plastic input weights are shifted by one common amount
+  so their sum returns to its value at birth, then clipped to [0, w_max].
+They are added to the configuration last tested in the maze (`results/rung1_world/20261125-172421-d4-full`):
+motor_bias 1.5, motor_sigma 0.5, motor_sigma_pool 5, w_inh 3, baseline_tau 500, a_minus 0, da_tonic 0,
+tau_c 200; everything else at the committed `abi.agent.Config` defaults (w_max 6, w_init 0.1). This set is
+committed as code (a frozen config), because evaluation seeds may not use `--set`. Nothing else changes: test,
+measurements, success criteria S1-S4 and the stop rule stay as written above.
+
+**Why.** On the bridge bench (`research/RESULTS_FIX_F3_PAIRS.md`), crowded input broke the frozen operant brain
+(F3 n = 8: 1/10, n = 32 and 128: 0/10); B+A learned at n = 8, 32 and 128 on 10/10 seeds each, keeping each cue's
+weights selective. The maze failure had the same end state as the bridge F3 failure (weights grow on all inputs
+to all pools, winner share 0.73 -> 0.34).
+
+**Known risk, written before any maze run with B+A.** A only lets a weight grow by taking from the same motor
+neuron's other inputs (B+A fails with no other inputs: `RESULTS_FIX_F3_PAIRS.md`). Measured at seed 100 with the
+frozen arm, 400 steps (tuning seed): 648 sensory neurons, 648 plastic inputs per motor neuron, birth sum
+32.3 per motor neuron, so at most ~5.4 synapses per motor neuron can sit at w_max = 6; about 155 sensory neurons
+are lit in a step (136-168). A vision channel has only 2 neurons (`n_per`), so one channel can carry at most
+2 x 6 = 12 weight units onto a motor neuron, against ~7.8 units of unspecific drive from the 155 lit neurons at
+birth weight. On the bridge a cue had 40 neurons and reached ~160 units. The cap may therefore be too tight for
+any single channel to steer the choice. Also untested with B+A: rare reward (~13 meals per 20 000 steps),
+reward after a chain of steps (bridge F2a/F2b breaks), five actions together with crowding.
+**Expected result: no learning is at least as likely as learning.**
+
+**Arms (new names; the earlier arms are unchanged).**
+| arm | what it is |
+|---|---|
+| `ba_intero` | the D3 configuration, abi_intero dopamine, B+A on (the hypothesis) |
+| `ba_frozen` | the same configuration and wiring, plasticity off (B and A then do nothing; reflex check) |
+| `d4_intero` | the same configuration WITHOUT B+A (ablation: the effect of the mechanisms themselves) |
+Reference arms A4 smell, A5 random, A6 oracle: the runs already listed in the results file.
+
+**How it is tested.**
+1. Tuning seeds 100-109 (not evaluation): all three arms, one run, no constant changed. Reported: faints and
+   food per 1k, quarters, paired difference to `ba_frozen`, and the cap diagnostics - per-motor-neuron weight
+   sum, weights at 0 and at w_max, motor spikes per step, winner share, action shares.
+2. Evaluation seeds 0-9, one run of all three arms with `--newborn`, ONLY IF in step 1 `ba_intero` has fewer
+   faints than `ba_frozen` on >= 7/10 tuning seeds and a negative mean paired difference. Otherwise the
+   evaluation seeds are not spent and the result is recorded as "B+A does not transfer to the maze".
+3. S1-S4 are judged on the evaluation run exactly as written above, with `ba_intero` as A1 and `ba_frozen` as A3.
