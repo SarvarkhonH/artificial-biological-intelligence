@@ -27,7 +27,11 @@ def make(arm: str, aseed: int, obs_layout, overrides: dict | None = None):
     if arm in REFERENCE:
         from benchmarks.agents import make_agent
         return make_agent(arm, aseed, obs_layout, 1)
-    from abi import agent_ba
+    from abi import agent_ba, expand
+    if arm in expand.MAZE_ARMS:                   # research/PROTOCOL_EXPAND.md: frozen config, no overrides
+        if overrides:
+            raise SystemExit("expansion arms run their committed config only; --set is not allowed")
+        return expand.ExpandAgent(obs_layout, aseed, arm)
     if arm in agent_ba.ARMS:                      # deviation D3: frozen config, no overrides
         if overrides:
             raise SystemExit("D3 arms run their committed config only; --set is not allowed")
