@@ -63,6 +63,7 @@ def test_pair_applies_both():
 def test_registered_conditions_and_guard(monkeypatch):
     assert fix_pairs.CONDITIONS == [("BA", "F3_n8", "external"), ("BA", "F3_n0", "external")]
     assert fix_pairs.PAIRS == {"BA": ("B", "A")}
+    assert fix_pairs.NEXT == [("BA", "F3_n32", "external"), ("BA", "F3_n128", "external")]
     monkeypatch.setattr(sys, "argv", ["fix_pairs", "--seeds", "3"])
     with pytest.raises(SystemExit):
         fix_pairs.main()

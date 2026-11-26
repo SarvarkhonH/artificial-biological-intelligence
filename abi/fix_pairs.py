@@ -22,6 +22,8 @@ from common.seeding import stream
 
 PAIRS = {"BA": ("B", "A")}
 CONDITIONS = [("BA", "F3_n8", "external"), ("BA", "F3_n0", "external")]   # registered order
+# the protocol's "FIXES -> next": n = 32 and n = 128, same seeds and rule; run only with --next
+NEXT = [("BA", "F3_n32", "external"), ("BA", "F3_n128", "external")]
 
 
 class Brain(fix_f3.Brain):
@@ -78,7 +80,7 @@ def life(job) -> dict:
 
 def summarise(res: list) -> dict:
     s = {}
-    for key in CONDITIONS:
+    for key in CONDITIONS + NEXT:
         rs = sorted((r for r in res if (r["mech"], r["cond"], r["arm"]) == key), key=lambda r: r["seed"])
         if not rs:
             continue
@@ -97,12 +99,13 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--eval", action="store_true", help="allow evaluation seeds 0-9 (the one logged run)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--next", action="store_true", help="run n = 32, 128 (only after B+A FIXES n = 8)")
     a = ap.parse_args()
     if any(0 <= s <= 9 for s in a.seeds) and not a.eval:
         raise SystemExit("evaluation seeds 0-9 need --eval (protocol: check code on seeds 100-101)")
     if a.workers > 2:
         raise SystemExit("at most 2 worker processes (repository rule 6)")
-    conds = [c for c in CONDITIONS if not a.only or "/".join(c) in a.only]
+    conds = [c for c in (NEXT if a.next else CONDITIONS) if not a.only or "/".join(c) in a.only]
     jobs = [(s, *c) for c in conds for s in a.seeds]
     run = new_run("abi_fix_pairs", vars(a), a.tag)
     res = []
