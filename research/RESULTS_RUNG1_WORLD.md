@@ -210,3 +210,20 @@ What changed and what did not:
   diagnostics show. Action shares stay at 0.195-0.203.
 - Q1 -> Q4 faints fall on 7/10 seeds for B+A (frozen 2/10), but the window-mean is not better than frozen and
   this is a tuning run; it is not taken as evidence of learning.
+
+## Deviation D4 (input-sum target k for A), tuning seeds 100-109, 2026-11-26 - NOT evaluation
+Deviation D4 committed first (`7644c08`); code `90fb50a`. `python -m benchmarks.rung1 --arms ba_fix_k4 ba_fix_k8
+ba_ceil_k8 ba_ceil_k32 --seeds 100 ... 109 --workers 1 --tag d4-tuning` (`results/rung1_world/20261126-204513-d4-tuning`,
+log `d4_tuning.log`). Frozen arm: `ba_frozen` of D3 (3.17). Random agent: 3.17.
+
+| arm | faints / 1k on | food / 1k on | vs ba_frozen, paired | weights at w_max | top-5 share | motor spikes / step | winner share |
+|---|---|---|---|---|---|---|---|
+| ba_fix_k4 | 3.25 | 0.59 | better on 3/10, diff +0.08 +- 0.13 | 0% | 0.106 | 37 | 0.60 |
+| **ba_fix_k8** (lowest mean, chosen) | 3.12 | 0.69 | better on **6/10**, diff -0.05 +- 0.15 | 0% | 0.093 | 54 | 0.50 |
+| ba_ceil_k8 | 3.26 | 0.62 | better on 3/10, diff +0.09 +- 0.20 | 0% | 0.108 | 53 | 0.50 |
+| ba_ceil_k32 | 3.31 | 0.52 | better on 3/10, diff +0.14 +- 0.29 | 5% | 0.052 | 145 | 0.32 |
+
+**Gate NOT met** (needed >= 7/10 and a negative mean; chosen arm 6/10, -0.05, interval contains 0). Evaluation
+seeds 0-9 are not spent. As written in D4 beforehand: a larger sum raises the unspecific drive (37-145 motor
+spikes per step against 22) and the winner share falls (0.60 -> 0.32); no input reaches w_max except at k = 32,
+where selection is lost. Raising the budget alone does not make any input steer the choice.
