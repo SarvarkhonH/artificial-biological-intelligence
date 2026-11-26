@@ -9,9 +9,19 @@ from abi.operant import Config
 
 
 def test_registered_conditions():
-    assert set(fix_f2a_ba.DECIDING) == {"BA/base", "BA/F2a_j1", "BA/F2a_j2"}
-    for arm in ("external", "on"):
-        assert [c for c, a in fix_f2a_ba.CONDITIONS if a == arm] == ["BA/base", "BA/F2a_j1", "BA/F2a_j2", "BA/F2a_j5"]
+    """Amendment A1: the 128-silent-channel brain, arm external only."""
+    assert set(fix_f2a_ba.DECIDING) == {"BA/n0_j0", "BA/n0_j1", "BA/n0_j2"}
+    assert fix_f2a_ba.CONDITIONS == [(f"BA/n0_j{j}", "external") for j in (0, 1, 2, 5)]
+    assert all(fix_f2a_ba.SILENT[f"n0_j{j}"]["j"] == j for j in (0, 1, 2, 5))
+
+
+def test_no_delay_is_the_f3_bench_life_ba_f3_n0():
+    """A1: BA/n0_j0 reproduces fix_pairs' BA/F3_n0 life choice for choice (same brain, streams, silent channels)."""
+    ref = fix_pairs.life((100, "BA", "F3_n0", "external"))
+    got = fix_f2a_ba.life((100, "external", "BA/n0_j0"))
+    for ph in ("learn", "reversal"):
+        assert got["phases"][ph]["curve"] == ref["phases"][ph]["curve"]
+        assert got["phases"][ph]["weights"] == ref["phases"][ph]["weights"]
 
 
 @pytest.mark.parametrize("cond", ["base", "F2a_j2"])

@@ -60,7 +60,7 @@ measurement is ONE run of every condition on seeds 0-9, listed in `research/RESU
 
 ### A1 — 2026-11-26: the delay is measured on the 128-silent-channel brain (approved by the owner)
 State when written: the code (008b192) had run only the registered code check on seeds 100-101 (`BA/base` 0.50
-and 0.63, `BA/F2a_j2` 0.44 and 0.49, `results/abi_fix_f2a_ba/20261125-175726-check`). No run on seeds 0-9.
+and 0.63, `BA/F2a_j2` 0.44 and 0.49, `results/abi_fix_f2a_ba/20261126-175726-check`). No run on seeds 0-9.
 
 Why: the check showed that without extra channels the B+A brain cannot learn even with no delay. Mechanism A
 keeps each motor neuron's input sum at its birth value: 80 inputs x mean 0.05 = 4.0, so the 40 cue synapses

@@ -1,11 +1,13 @@
 """The B+A brain on delayed reward (bridge F2a).
 
-Protocol and criteria: research/PROTOCOL_FIX_F2A_BA.md (committed before this file, 670622e).
-Brain: abi/fix_pairs.py Brain with mechs=("B", "A"), imported unchanged (cd0a1a6), no extra channels.
+Protocol and criteria: research/PROTOCOL_FIX_F2A_BA.md (670622e) with amendment A1 (9c3a021).
+Brain: abi/fix_pairs.py Brain with mechs=("B", "A"), imported unchanged (cd0a1a6). Registered conditions (A1) use
+the 128-silent-channel brain (`BA/n0_j*`); the original `BA/<bridge cond>` lives (no extra channels) stay callable
+for the tests and the logged code check.
 Task, reward rule and streams: abi/bridge.py (d4c49c4). With mechs=() the life is bridge.life (tests).
 
-    python -m abi.fix_f2a_ba --seeds 100 101 --conds BA/base BA/F2a_j2 --arms external --tag check   # code check
-    python -m abi.fix_f2a_ba --seeds 0 1 2 3 4 5 6 7 8 9 --eval                                     # the one run
+    python -m abi.fix_f2a_ba --seeds 100 101 --conds BA/n0_j2 --workers 1 --tag check   # code check (A1)
+    python -m abi.fix_f2a_ba --seeds 0 1 2 3 4 5 6 7 8 9 --eval                       # the one run
 """
 from __future__ import annotations
 
@@ -20,24 +22,30 @@ from abi.operant import Config
 from common.runlog import new_run, write_json
 from common.seeding import stream
 
-CONDITIONS = [("BA/base", "external"), ("BA/F2a_j1", "external"), ("BA/F2a_j2", "external"),
-              ("BA/F2a_j5", "external"),
-              ("BA/base", "on"), ("BA/F2a_j1", "on"), ("BA/F2a_j2", "on"), ("BA/F2a_j5", "on")]
-DECIDING = ("BA/base", "BA/F2a_j1", "BA/F2a_j2")
+SILENT = {f"n0_j{j}": {"j": j, "silent": True} for j in (0, 1, 2, 5)}      # A1: 128 built channels, all silent
+CONDITIONS = [("BA/n0_j0", "external"), ("BA/n0_j1", "external"), ("BA/n0_j2", "external"),
+              ("BA/n0_j5", "external")]
+DECIDING = ("BA/n0_j0", "BA/n0_j1", "BA/n0_j2")
+
+
+def _factor(cond: str) -> dict:
+    name = cond.split("/", 1)[1]
+    return SILENT[name] if name in SILENT else bridge.CONDITIONS[name]
 
 
 def life(job) -> dict:
     """bridge.life with the B+A brain (or mechs given as a 4th element); same streams in the same order."""
     seed, arm, cond, *rest = job
     mechs = tuple(rest[0]) if rest else ("B", "A")
-    f = bridge.CONDITIONS[cond.split("/", 1)[1]]
+    f = _factor(cond)
     assert not f.get("f3") and f.get("m", 2) == 2
     p, j, k = f.get("p", 1.0), f.get("j", 0), f.get("k", 1)
+    silent = bool(f.get("silent"))
     t0 = time.perf_counter()
-    brain = fix_pairs.Brain(Config(), seed, arm, n_extra=0, m=2, mechs=mechs)
+    brain = fix_pairs.Brain(Config(), seed, arm, n_extra=bridge.N_BUILT if silent else 0, m=2, mechs=mechs)
     sched = stream(seed, "bridge.schedule")
     luck = stream(seed, "bridge.reward")
-    stream(seed, "bridge.noise")                       # created as in bridge.life (unused without F3)
+    noise = stream(seed, "bridge.noise")               # drawn as in bridge/fix_pairs F3 lives; all channels silent
     out = {"seed": seed, "arm": arm, "cond": cond, "mechs": list(mechs), "noise_channels": [], "phases": {}}
     rule = bridge.RewardRule(luck, p, j, k)
     for name, trials, target in bridge.PHASES:
@@ -45,7 +53,10 @@ def life(job) -> dict:
         given = 0
         for t in range(trials):
             cue = int(sched.integers(2))
-            a = brain.choose(cue, None)
+            extra = None
+            if silent:                                  # same draw as an F3 life; no channel is active
+                extra = (noise.random(bridge.N_BUILT) < 0.5) & np.zeros(bridge.N_BUILT, bool)
+            a = brain.choose(cue, extra)
             ok = a == target[cue]
             fed = rule.step(ok)
             brain.outcome(fed)
@@ -80,7 +91,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
     ap.add_argument("--conds", nargs="+", default=None, choices=sorted({c for c, _ in CONDITIONS}))
-    ap.add_argument("--arms", nargs="+", default=None, choices=("external", "on"))
+    ap.add_argument("--arms", nargs="+", default=None, choices=("external",))
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--eval", action="store_true", help="allow evaluation seeds 0-9 (the one logged run)")
     ap.add_argument("--tag", default="")
