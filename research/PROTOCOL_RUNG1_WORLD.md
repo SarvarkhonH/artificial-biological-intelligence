@@ -178,3 +178,23 @@ Reference arms A4 smell, A5 random, A6 oracle: the runs already listed in the re
    faints than `ba_frozen` on >= 7/10 tuning seeds and a negative mean paired difference. Otherwise the
    evaluation seeds are not spent and the result is recorded as "B+A does not transfer to the maze".
 3. S1-S4 are judged on the evaluation run exactly as written above, with `ba_intero` as A1 and `ba_frozen` as A3.
+
+### D4 — 2026-11-26: a larger input-sum target for A (approved by the owner: "hozir qilib ko'rish kerak")
+**What changes.** Mechanism A of D3 gets ONE new constant `k`: its target is `k x` each motor neuron's birth
+sum instead of `1 x`. Two forms are tested, because they differ at birth:
+- `fix`: the sum is held at k x birth (at the first step every plastic weight rises by (k - 1) x 0.05);
+- `ceil`: the sum may grow freely up to k x birth and is shifted down only above it (at birth this is B alone).
+Everything else is D3 (`abi/agent_ba.py`, config `D3`).
+
+**Why.** D3 step 1 (`RESULTS_RUNG1_WORLD.md`, run `20261126-185405-d3-tuning`): B+A kept the weights selective
+but no input reached w_max and motor drive did not change; the cap was 32 per motor neuron (bridge, where B+A
+learned: ~260). k = 8 restores the bridge's sum.
+
+**How it is tested.** Tuning seeds 100-109 only, one run of four arms: `ba_fix_k4`, `ba_fix_k8`, `ba_ceil_k8`,
+`ba_ceil_k32`. The frozen arm is `ba_frozen` of D3 (plasticity off, so k does not act). The arm with the lowest mean
+faints / 1k on is chosen and frozen. Evaluation seeds 0-9 (all of `ba_<chosen>`, `ba_frozen`, `d4_intero`, with
+`--newborn`) are run ONLY IF the chosen arm has fewer faints than `ba_frozen` on >= 7/10 tuning seeds and a
+negative mean paired difference. The selection uses the same tuning seeds as the gate, so the gate is optimistic;
+only the evaluation run decides S1-S4.
+**Expected:** `fix` raises unspecific drive 4-8x at birth and may lose the winner (as in D2 growth); `ceil` may
+bring back B's collapse. No result is predicted.
