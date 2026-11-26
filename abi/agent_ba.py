@@ -21,6 +21,9 @@ from abi.agent import ABIAgent, Config
 D3 = replace(Config(), motor_bias=1.5, motor_sigma=0.5, motor_sigma_pool=5.0, w_inh=3.0, baseline_tau=500.0,
              a_minus=0.0, da_tonic=0.0, tau_c=200.0)
 ARMS = {"ba_intero": ("abi_intero", True), "ba_frozen": ("abi_frozen", False), "d4_intero": ("abi_intero", False)}
+# deviation D4 (7644c08): A's target = k x birth sum; "fix" holds it there, "ceil" only shifts down above it
+D4_ARMS = {"ba_fix_k4": ("fix", 4.0), "ba_fix_k8": ("fix", 8.0), "ba_ceil_k8": ("ceil", 8.0), "ba_ceil_k32": ("ceil", 32.0)}
+ARMS.update({name: ("abi_intero", True) for name in D4_ARMS})
 
 
 class BAAgent(ABIAgent):
@@ -36,6 +39,8 @@ class BAAgent(ABIAgent):
         self._post_pool = self.pool[self._post]
         self._n_in = np.bincount(self._post, minlength=self.n_mot).astype(float)
         self._s0 = np.bincount(self._post, weights=net.w[self._k], minlength=self.n_mot)
+        self._mode, k = D4_ARMS.get(arm, ("fix", 1.0))
+        self._target = k * self._s0
 
     def act(self, obs: np.ndarray) -> int:
         a = super().act(obs)
@@ -43,7 +48,10 @@ class BAAgent(ABIAgent):
             net = self.net
             net.elig[self._k[self._post_pool != a]] = 0.0          # B
             s = np.bincount(self._post, weights=net.w[self._k], minlength=self.n_mot)
-            net.w[self._k] = np.clip(net.w[self._k] + ((self._s0 - s) / self._n_in)[self._post],
+            gap = self._target - s
+            if self._mode == "ceil":
+                gap = np.minimum(gap, 0.0)                          # D4 ceil: only above the target
+            net.w[self._k] = np.clip(net.w[self._k] + (gap / self._n_in)[self._post],
                                      0.0, self.cfg.w_max)          # A
         return a
 

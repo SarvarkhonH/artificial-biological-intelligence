@@ -64,3 +64,21 @@ def test_ba_wiring_is_the_same_as_the_frozen_and_d4_arms():
     for x in arms[1:]:
         for name in ("syn_pre", "syn_post", "w", "plastic"):
             assert np.array_equal(getattr(arms[0].net, name), getattr(x.net, name)), name
+
+
+def test_d4_arms_follow_their_rule():
+    from world.config import WorldConfig as WC
+    w = World(WC(), seed=7)
+    for name, (mode, k) in agent_ba.D4_ARMS.items():
+        b = agent_ba.BAAgent(_obs_layout(), 5, name)
+        assert np.allclose(b._target, k * b._s0)
+        obs = World(WC(), seed=7).observe()
+        b.act(obs)
+        s = np.bincount(b._post, weights=b.net.w[b._k], minlength=b.n_mot)
+        if mode == "fix":                                    # raised to k x birth after one step (no clip at 0)
+            assert np.allclose(s, b._target, rtol=1e-3)
+        else:                                                # ceil: below the target, A does nothing at birth
+            assert np.all(s < b._target)
+    # D3 arms keep k = 1, so the earlier result is reproducible
+    assert np.array_equal(agent_ba.BAAgent(_obs_layout(), 5, "ba_intero")._target,
+                          agent_ba.BAAgent(_obs_layout(), 5, "ba_intero")._s0)
