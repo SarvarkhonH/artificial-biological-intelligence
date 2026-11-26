@@ -184,3 +184,29 @@ learn the operant task on 10/10 seeds do not learn the maze. Constants are not c
 between the two tasks and is still untested: reward frequency (about 13 meals per 20 000 steps against one
 reward per correct trial), credit over several steps (food comes after a chain of actions, not after one),
 and the input (297 always-active channels against 2 separate cues).
+
+## Deviation D3 (B+A in the maze), step 1: tuning seeds 100-109, 2026-11-26 - NOT evaluation
+Deviation D3 committed first (`406fcec`); code `abi/agent_ba.py` (`0535011`, 14 tests pass with tests/test_rung1.py).
+`python -m benchmarks.rung1 --arms ba_intero ba_frozen d4_intero --seeds 100 ... 109 --tag d3-tuning`
+(`results/rung1_world/20261126-185405-d3-tuning`, log `d3_tuning.log`). Random agent on the same layouts: 3.17.
+
+| arm | faints / 1k on | food / 1k on | vs ba_frozen, paired | Q1 -> Q4 faints (improved seeds) | weights at 0 / at w_max | top-5 share of a neuron's sum | motor spikes / step | winner share |
+|---|---|---|---|---|---|---|---|---|
+| ba_frozen | 3.17 | 0.68 | - | 2.68 -> 3.32 (2/10) | 0% / 0% | 0.015 | 22.4 | 0.73 |
+| **ba_intero (B+A)** | 3.22 | 0.65 | better on **3/10**, diff +0.05 +- 0.18 | 3.28 -> 2.90 (7/10) | 22% / 0% | 0.117 | 24.6 | 0.71 |
+| d4_intero (no B+A) | 3.40 | 0.52 | better on 3/10, diff +0.23 +- 0.24 | 3.10 -> 3.34 (4/10) | 0% / 0-63% | 0.013 | 96-139 | 0.31-0.36 |
+
+**Gate of D3 step 2 NOT met** (needed: better than ba_frozen on >= 7/10 and a negative mean difference). As
+registered, evaluation seeds 0-9 are not spent; the result is recorded as **"B+A does not transfer to the
+maze"** (in this configuration).
+
+What changed and what did not:
+- B+A removes the maze's unspecific growth: the per-neuron sum stays at birth (32.4 -> 32.8, against 2 344
+  without B+A), the winner share stays at 0.71 (0.33 without), motor drive stays at newborn level. So the
+  failure mode the bridge bench reproduced is gone in the maze too.
+- But no learned input steers the choice. Weights do concentrate (top-5 share 0.015 -> 0.117; 22% of weights
+  pushed to 0) yet none reaches w_max, and the summed drive is unchanged (24.6 vs 22.4 motor spikes per step):
+  the cap risk written in D3 before the run (sum 32 per motor neuron; 2 neurons per vision channel) is what the
+  diagnostics show. Action shares stay at 0.195-0.203.
+- Q1 -> Q4 faints fall on 7/10 seeds for B+A (frozen 2/10), but the window-mean is not better than frozen and
+  this is a tuning run; it is not taken as evidence of learning.
