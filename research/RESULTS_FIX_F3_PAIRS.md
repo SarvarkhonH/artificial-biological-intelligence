@@ -28,7 +28,24 @@ Reading (not shown by this run): consistent with the pre-registered hypothesis t
 failures are complementary - B gives selection, A lifts a collapsed cue back into play. An ablation that would
 show it directly (which synapses A raises in a B-collapse life) has not been run.
 
-## Next, as registered
-n = 32 and n = 128, same seeds, same rule, one run each (below). Fixing n = 128 sends B+A to the maze as a
-pre-registered deviation of `PROTOCOL_RUNG1_WORLD.md`. Still untested here: rare reward (F1), delayed reward
-(F2a, being worked on separately), and the maze itself.
+## Follow-up as registered: n = 32 and n = 128
+Run `results/abi_fix_pairs/20261126-165956`, commit cd0a1a6, log `eval_next_0-9.log`, seeds 0-9, one run:
+
+    python -m abi.fix_pairs --seeds 0 1 2 3 4 5 6 7 8 9 --eval --next
+
+| condition | bridge brain (no mechanism) | B+A learn mean | seeds >= 0.80 | min seed | reversal >= 0.80 |
+|---|---|---|---|---|---|
+| F3_n32 | 0/10 | 0.99 | **10/10** | 0.96 | 10/10 |
+| F3_n128 | 0/10 | 0.97 | **10/10** | 0.91 | 10/10 |
+
+**B+A FIXES n = 128** (all 128 built noise channels in use, ~64 lit per trial). End weights stay selective
+(cue -> wrong pool <= 0.03 on every seed); the winning weights are a bit lower at n = 128 (2.3-3.5 vs ~4), as
+expected with A holding each neuron's sum fixed while more channels share it.
+
+## What this does and does not show
+- Shown: on the bridge task, the B+A brain learns and reverses with up to 128 extra random channels, where the
+  same brain without them learned 0/10. Lives are 30 in total at n >= 8, all at criterion.
+- Not shown: the noise here is uncorrelated with reward; maze inputs are structured and partly predictive.
+  Rare reward (F1), delayed reward (F2a; a separate bench), five actions together with crowding, and the maze
+  itself are untested with B+A.
+- Next, as registered: B+A to the maze as a new pre-registered deviation of `PROTOCOL_RUNG1_WORLD.md`.
