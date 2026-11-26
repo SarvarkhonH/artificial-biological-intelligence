@@ -27,6 +27,11 @@ def make(arm: str, aseed: int, obs_layout, overrides: dict | None = None):
     if arm in REFERENCE:
         from benchmarks.agents import make_agent
         return make_agent(arm, aseed, obs_layout, 1)
+    from abi import agent_ba
+    if arm in agent_ba.ARMS:                      # deviation D3: frozen config, no overrides
+        if overrides:
+            raise SystemExit("D3 arms run their committed config only; --set is not allowed")
+        return agent_ba.BAAgent(obs_layout, aseed, arm)
     from abi.agent import ABIAgent, Config
     return ABIAgent(obs_layout, aseed, arm, Config(**(overrides or {})))
 
