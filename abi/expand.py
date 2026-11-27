@@ -273,13 +273,38 @@ LEARNING = ("ex_intero", "exd_intero")
 class ExpandAgent:
     """abi.agent_ba's D3 maze agent with sensory -> motor replaced by sensory -> H -> motor."""
 
-    def __new__(cls, obs_layout, seed: int = 0, arm: str = "ex_intero", hc: HConfig | None = None):
+    def __new__(cls, obs_layout, seed: int = 0, arm: str = "ex_intero", hc: HConfig | None = None,
+                cfg=None, bump_dip: bool = True):
+        """cfg / bump_dip: condition switches of research/PROTOCOL_MAZE_SIGNAL.md (defaults = D3, unchanged)."""
         from abi.agent import ABIAgent
         from abi.agent_ba import D3
         from abi.net import MODE_DA, MODE_NONE, Network, Plasticity
         from world.config import N_ACTIONS
 
         class _Agent(ABIAgent):
+            # PROTOCOL_MAZE_SIGNAL.md: C2 switch + RAW dopamine by source (the harness sets _info = the world's
+            # info of the step that produced obs; it is used for logging only, never for behaviour)
+            def _dopamine(self, energy, pain):
+                c, prev = self.cfg, self._prev_energy
+                if not self.bump_dip and 0.0 < pain <= self.bump_pain + 1e-9:
+                    pain = 0.0                                   # a pure bump: sensed, but no dip
+                da = super()._dopamine(energy, pain)
+                if prev is not None:
+                    info = self._info or {}
+                    gain = energy - prev
+                    if gain > c.eat_thr:
+                        self._log_da("food" if info.get("ate") else "faint_burst" if info.get("fainted")
+                                     else "other_burst", c.da_food * gain * (1.0 - prev))
+                    if pain > 0.0:
+                        self._log_da("faint" if info.get("fainted") else "hazard" if info.get("hurt")
+                                     else "bump" if info.get("bumped") else "other_dip", -c.da_pain * pain)
+                return da
+
+            def _log_da(self, src, v):
+                t = self.raw_da.setdefault(src, [0, 0.0])
+                t[0] += 1
+                t[1] += v
+
             def act(self, obs):
                 a = super().act(obs)
                 self.h_spk += int(self.h_last.sum())
@@ -309,7 +334,9 @@ class ExpandAgent:
         if arm not in MAZE_ARMS:
             raise ValueError(f"unknown arm {arm!r}; choose from {tuple(MAZE_ARMS)}")
         hc = hc or MAZE_H
-        ag = _Agent(obs_layout, seed, MAZE_ARMS[arm], D3)        # builds sensory, motor, gains, noise streams
+        from world.config import Physics
+        ag = _Agent(obs_layout, seed, MAZE_ARMS[arm], cfg or D3)  # builds sensory, motor, gains, noise streams
+        ag.bump_dip, ag.bump_pain, ag._info, ag.raw_da = bump_dip, Physics().bump_pain, None, {}
         ag.arm, ag.hc, c = arm, hc, ag.cfg
         ns, nm, ni = ag.n_sens, ag.n_mot, ag.n_inh
         h0 = ns + nm + ni
