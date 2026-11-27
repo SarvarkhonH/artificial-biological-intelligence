@@ -53,6 +53,8 @@ def test_c2_drops_only_the_bump_dip():
         ag._dopamine(0.8, 0.0)                                            # sets the previous energy
         ag._info = {"bumped": True}
         assert np.isclose(ag._dopamine(0.8, 0.1), want)                   # bump: pain 0.1
+        ag._info = {"bumped": True}
+        assert np.isclose(ag._dopamine(0.8, float(np.float32(0.1))), want)   # as read from the float32 obs
         ag._info = {"hurt": True}
         assert np.isclose(ag._dopamine(0.8, 1.0), -0.5)                   # hazard still dips in both
         assert "hazard" in ag.raw_da
@@ -80,3 +82,11 @@ def test_guard_and_summary():
     r = ms.life(("C3", "exd_frozen", 101, 200))
     s = ms.summary(r)
     assert r["on"]["n_food_cells"] == 12 and len(s["on"]["E_q"]) == 4
+
+
+def test_c2_gate_fires_in_a_real_life():
+    """Deviation D1: the C2 gate must act on the observation the world really gives (float32)."""
+    r = ms.life(("C2", "exd_intero", 101, 300))
+    c0 = ms.life(("C0", "exd_intero", 101, 300))
+    assert r["on"]["raw_da"].get("bump", [0, 0.0])[1] == 0.0 and r["on"]["raw_da"].get("bump", [0, 0])[0] == 0
+    assert c0["on"]["raw_da"]["bump"][1] < 0

@@ -286,7 +286,7 @@ class ExpandAgent:
             # info of the step that produced obs; it is used for logging only, never for behaviour)
             def _dopamine(self, energy, pain):
                 c, prev = self.cfg, self._prev_energy
-                if not self.bump_dip and 0.0 < pain <= self.bump_pain + 1e-9:
+                if not self.bump_dip and 0.0 < pain <= self.bump_pain + 1e-6:     # obs is float32: 0.1 -> 0.10000000149
                     pain = 0.0                                   # a pure bump: sensed, but no dip
                 da = super()._dopamine(energy, pain)
                 if prev is not None:

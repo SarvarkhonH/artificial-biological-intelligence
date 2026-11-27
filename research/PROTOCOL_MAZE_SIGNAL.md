@@ -102,3 +102,13 @@ How combinations are read (fixed now):
 3. No early stopping on a good result. A condition is stopped only if it crashes; a crash is rerun unchanged.
 4. Nothing in this file is changed after the first run. A mistake found later is written as a dated deviation
    below, before the affected run, never after seeing it.
+
+## Deviation D1 (2026-11-27 20:55, after C0, before any valid C2 run)
+Bug found in the C2 switch: the agent reads pain from the float32 observation, where a bump is 0.10000000149,
+and the gate compared it with `bump_pain + 1e-9` = 0.100000001, so it NEVER fired; the first two C2 lives
+(`results/maze_signal/20261127-202907-C2`, seeds 100-101) were therefore identical to C0. Seen because the C2
+numbers matched C0 exactly. That run is INVALID and is not used. Fix: tolerance 1e-6 (a bump is 0.1, the next
+pain value is >= 1.0, so the rule is unchanged in meaning); new tests read the gate with a float32 value and check
+in a real C2 life that no bump dip is delivered. C0 is unaffected (the gate is off there; C0 reproduced step 3
+with 0 mismatches) and is kept. C2 and the rest are run from the start, in the registered order. Nothing else
+changes.
