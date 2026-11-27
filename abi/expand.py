@@ -264,7 +264,10 @@ if __name__ == "__main__":
 # Neuron layout [sensory | motor | motor FS | H | H FS], so abi/agent.py's act() runs unchanged (motor at ns:ns+nm,
 # H gets no external current). Plastic: H -> motor only; B and A after every world step as in abi/agent_ba.py.
 MAZE_H = HConfig(n_h=3000, f=8, w_in=7.5, n_hi=10, w_hi=1.0, w_ih=2.0, w_h_init=0.1)   # w_in probe (frozen arm, seed 100 layout, 300 steps): 6 -> 1.2%, 8 -> 3.3% of H per step
-MAZE_ARMS = {"ex_intero": "abi_intero", "ex_frozen": "abi_frozen"}
+MAZE_ARMS = {"ex_intero": "abi_intero", "ex_frozen": "abi_frozen",
+             # PROTOCOL_EXPAND_DIRECT.md step 3: + the D3 agent's own sensory -> motor synapses, one A over both
+             "exd_intero": "abi_intero", "exd_frozen": "abi_frozen"}
+LEARNING = ("ex_intero", "exd_intero")
 
 
 class ExpandAgent:
@@ -282,7 +285,7 @@ class ExpandAgent:
                 self.h_spk += int(self.h_last.sum())
                 self.h_steps += 1
                 self.h_seen |= self.h_last
-                if self.arm == "ex_intero":
+                if self.arm in LEARNING:
                     net = self.net
                     net.elig[self._k[self._post_pool != a]] = 0.0                       # B
                     s = np.bincount(self._post, weights=net.w[self._k], minlength=self.n_mot)
@@ -297,6 +300,8 @@ class ExpandAgent:
                 r.update(h_active_per_step=self.h_spk / max(self.h_steps, 1) / self.hc.n_h,
                          h_ever_active=float(self.h_seen.mean()), w_frac_at_zero=float((w <= 1e-6).mean()),
                          sum_birth=float(self._s0.mean()), sum_now_mean=float(s.mean()),
+                         direct_share=float(np.mean(np.bincount(self._post, weights=w * (self.net.syn_pre[self._k] < self.n_sens),
+                                                                minlength=self.n_mot) / np.maximum(s, 1e-9))),
                          top5_share=float(np.mean([np.sort(w[self._post == j])[-5:].sum() / max(s[j], 1e-9)
                                                    for j in range(self.n_mot)])))
                 return r
@@ -309,11 +314,12 @@ class ExpandAgent:
         ns, nm, ni = ag.n_sens, ag.n_mot, ag.n_inh
         h0 = ns + nm + ni
         net = Network(["RS"] * (ns + nm) + ["FS"] * ni + ["RS"] * hc.n_h + ["FS"] * hc.n_hi, seed=seed,
-                      plasticity=Plasticity(mode=MODE_NONE if arm == "ex_frozen" else MODE_DA, a_plus=c.a_plus,
+                      plasticity=Plasticity(mode=MODE_DA if arm in LEARNING else MODE_NONE, a_plus=c.a_plus,
                                             a_minus=c.a_minus, tau_c=c.tau_c, tau_d=c.tau_d,
                                             da_tonic=c.da_tonic, w_max=c.w_max))
         old = ag.net                                              # keep only its fixed motor inhibition
-        keep = old.syn_pre >= ns
+        direct = arm.startswith("exd")
+        keep = np.ones(len(old.syn_pre), bool) if direct else old.syn_pre >= ns   # direct: keep sensory -> motor
         p0, q0, w0, ag.src = expansion_synapses(seed, ns, h0, hc)
         rng = stream(seed, "expand.out")
         pre = [old.syn_pre[keep], p0, np.repeat(h0 + np.arange(hc.n_h), nm)]
@@ -321,8 +327,10 @@ class ExpandAgent:
         w = [old.w[keep], w0, rng.uniform(0.0, hc.w_h_init, hc.n_h * nm)]   # ONE distribution, one call
         a, b, cc = h_inhibition(h0, h0 + hc.n_h, hc)
         net.set_synapses(np.concatenate(pre + a), np.concatenate(post + b), np.concatenate(w + cc))
-        net.plastic = np.ascontiguousarray((net.syn_pre >= h0) & (net.syn_pre < h0 + hc.n_h)
-                                           & (net.syn_post >= ns) & (net.syn_post < ns + nm))
+        to_motor = (net.syn_post >= ns) & (net.syn_post < ns + nm)
+        from_h = (net.syn_pre >= h0) & (net.syn_pre < h0 + hc.n_h)
+        net.plastic = np.ascontiguousarray(to_motor & (from_h | ((net.syn_pre < ns) if direct else False)))
+        ag.direct = direct
         ag.net = net
         ag._k = np.flatnonzero(net.plastic)
         ag._post = net.syn_post[ag._k] - ns

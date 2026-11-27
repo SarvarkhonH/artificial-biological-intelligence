@@ -63,7 +63,7 @@ def test_maze_agent_builds():
     from world.config import WorldConfig
     from world.env import World
     world = World(WorldConfig(), seed=1)
-    for arm in expand.MAZE_ARMS:
+    for arm in ("ex_intero", "ex_frozen"):
         ag = expand.ExpandAgent(world.obs_layout, 3, arm)
         net = ag.net
         ns, nm = ag.n_sens, ag.n_mot
@@ -112,3 +112,36 @@ def test_direct_wiring_and_one_sum_per_motor_neuron():
         assert np.allclose(s, s0, atol=1e-6) or (net.w[b._k] == 0).any()           # A: ONE sum, both pathways
     w = b.weights()
     assert 0 < w["direct_share"] < 1 and len(w["direct_cue"]) == 2
+
+
+def test_maze_direct_arms():
+    """Step 3 of PROTOCOL_EXPAND_DIRECT.md: exd = ex + the D3 agent's own sensory -> motor synapses, one B+A."""
+    from abi.agent_ba import BAAgent
+    from world.config import WorldConfig
+    from world.env import World
+    lay = World(WorldConfig(), seed=1).obs_layout
+    d3 = BAAgent(lay, 3, "ba_intero").net
+    for arm in ("exd_intero", "exd_frozen"):
+        ag = expand.ExpandAgent(lay, 3, arm)
+        net, ns, nm = ag.net, ag.n_sens, ag.n_mot
+        d = (net.syn_pre < ns) & (net.syn_post >= ns) & (net.syn_post < ns + nm)
+        assert d.sum() == ns * nm and net.plastic[d].all()
+        assert net.plastic.sum() == (ag.hc.n_h + ns) * nm
+        assert np.array_equal(net.w[d], d3.w[d3.plastic])               # the same draw as the D3 agent
+        w0 = net.w.copy()
+        world = World(WorldConfig(), seed=1)
+        obs = world.observe()
+        for _ in range(30):
+            a = ag.act(obs)
+            if arm == "exd_intero":
+                assert np.all(net.elig[ag._k[ag._post_pool != a]] == 0)                     # B, both pathways
+                wk = net.w[ag._k]
+                s = np.bincount(ag._post, weights=wk, minlength=nm)
+                clipped = np.bincount(ag._post, weights=((wk == 0) | (wk == ag.cfg.w_max)), minlength=nm) > 0
+                assert np.all((np.abs(ag._s0 - s) < 1e-6) | clipped)                         # A, one sum
+            obs, _ = world.step(a)
+        if arm == "exd_frozen":
+            assert np.array_equal(net.w, w0)
+        else:
+            assert not np.array_equal(net.w, w0)
+        assert 0 < ag.report()["direct_share"] < 1
