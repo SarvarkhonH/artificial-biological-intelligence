@@ -12,7 +12,7 @@ import numpy as np
 
 def load():
     out = {}
-    for f in sorted(glob.glob("results/maze_signal/*-C?/results.json")):
+    for f in sorted(glob.glob("results/maze_signal/2*-C?/results.json")):
         for r in json.load(open(f)):
             out[(r["cond"], r["arm"], r["seed"])] = r
     return out
