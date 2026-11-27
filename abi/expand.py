@@ -59,7 +59,8 @@ def h_inhibition(h0: int, i0: int, hc: HConfig):
 class Brain:
     """The bridge brain (abi/bridge.py) with sensory -> motor replaced by sensory -> H -> motor."""
 
-    def __init__(self, cfg: Config, seed: int, arm: str, n_extra: int = 0, m: int = 2, hc: HConfig | None = None):
+    def __init__(self, cfg: Config, seed: int, arm: str, n_extra: int = 0, m: int = 2, hc: HConfig | None = None,
+                 direct: bool = False):
         from abi.net import MODE_DA, MODE_NONE, Network, Plasticity
         self.cfg, self.arm, self.m, self.hc = c, _, _, hc = cfg, arm, m, hc or HConfig()
         n_ch = 2 + n_extra
@@ -87,11 +88,18 @@ class Brain:
             w += [np.full(len(mot) * len(inh), c.w_mi), np.full(len(inh) * len(other), -c.w_inh)]
         a, b, cc = h_inhibition(self.h0, i0 + ni, hc)
         pre, post, w = pre + a, post + b, w + cc
+        self.direct = direct
+        if direct:                               # PROTOCOL_EXPAND_DIRECT.md: the bridge brain's sensory -> motor
+            pre.append(np.repeat(np.arange(nc), nm))
+            post.append(np.tile(self.m0 + np.arange(nm), nc))
+            w.append(stream(seed, "operant.wiring").uniform(0.0, c.w_init, nc * nm))   # one call, as bridge.py
         net.set_synapses(np.concatenate(pre), np.concatenate(post), np.concatenate(w))
-        net.plastic = np.ascontiguousarray((net.syn_pre >= self.h0) & (net.syn_pre < self.m0)
-                                           & (net.syn_post >= self.m0) & (net.syn_post < self.m0 + nm))
+        to_motor = (net.syn_post >= self.m0) & (net.syn_post < self.m0 + nm)
+        from_h = (net.syn_pre >= self.h0) & (net.syn_pre < self.m0)
+        net.plastic = np.ascontiguousarray(to_motor & (from_h | ((net.syn_pre < nc) if direct else False)))
         self._k = np.flatnonzero(net.plastic)
-        self._pre = net.syn_pre[self._k] - self.h0
+        self._pre = net.syn_pre[self._k] - self.h0          # < 0 marks a direct (sensory) synapse
+        self._is_direct = self._pre < 0
         self._post = net.syn_post[self._k] - self.m0
         self._post_pool = self.pool[self._post]
         self._n_in = np.bincount(self._post, minlength=nm).astype(float)
@@ -151,10 +159,18 @@ class Brain:
         out = {"cue": [], "n_cells": []}
         for q in range(2):
             cells = frac[q] >= 0.75
-            sel = cells[self._pre]
+            sel = ~self._is_direct & cells[np.maximum(self._pre, 0)]
             out["cue"].append([float(w[sel & (self._post_pool == j)].mean()) if sel.any() else 0.0
                                for j in range(self.m)])
             out["n_cells"].append(int(cells.sum()))
+        if self.direct:
+            d = self._is_direct
+            cu = self.cue_of[np.minimum(self.net.syn_pre[self._k], self.nc - 1)]   # only read where d
+            out["direct_cue"] = [[float(w[d & (cu == q) & (self._post_pool == j)].mean()) for j in range(self.m)]
+                                 for q in range(2)]
+            s = np.bincount(self._post, weights=w, minlength=self.nm)
+            sd = np.bincount(self._post, weights=w * d, minlength=self.nm)
+            out["direct_share"] = float(np.mean(sd / np.maximum(s, 1e-9)))
         out["mean"] = float(w.mean())
         out["frac_zero"] = float((w <= 1e-9).mean())
         return out
@@ -162,19 +178,19 @@ class Brain:
 
 def life(job) -> dict:
     """bridge.life with the expansion brain; same streams in the same order."""
-    seed, arm, cond, hc = job
+    seed, arm, cond, hc, direct = (*job, False) if len(job) == 4 else job
     f = bridge.CONDITIONS[cond]
     n = f.get("n", 0)
     f3 = bool(f.get("f3"))
     t0 = time.perf_counter()
-    brain = Brain(Config(), seed, arm, n_extra=bridge.N_BUILT if f3 else 0, m=2, hc=hc)
+    brain = Brain(Config(), seed, arm, n_extra=bridge.N_BUILT if f3 else 0, m=2, hc=hc, direct=direct)
     sched = stream(seed, "bridge.schedule")
     luck = stream(seed, "bridge.reward")
     noise = stream(seed, "bridge.noise")
     active = np.zeros(bridge.N_BUILT, bool)
     if n:
         active[stream(seed, "bridge.noise_channels").choice(bridge.N_BUILT, n, replace=False)] = True
-    out = {"seed": seed, "arm": arm, "cond": cond, "hc": vars(hc), "phases": {}}
+    out = {"seed": seed, "arm": arm, "cond": cond, "hc": vars(hc), "direct": direct, "phases": {}}
     rule = bridge.RewardRule(luck)
     for name, trials, target in bridge.PHASES:
         correct = np.zeros(trials, bool)
@@ -204,8 +220,11 @@ def main() -> None:
     ap.add_argument("--arms", nargs="+", default=["external", "off"], choices=["external", "off"])
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="HConfig overrides (debugging)")
+    ap.add_argument("--direct", action="store_true", help="PROTOCOL_EXPAND_DIRECT.md: add sensory -> motor")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
+    if a.direct and a.set:
+        raise SystemExit("PROTOCOL_EXPAND_DIRECT.md runs the frozen HConfig only; --set is not allowed")
     if any(0 <= s <= 9 for s in a.seeds):
         raise SystemExit("evaluation seeds 0-9 are not run under PROTOCOL_EXPAND.md")
     if a.workers > 1:
@@ -214,7 +233,7 @@ def main() -> None:
     for kv in a.set:
         k, v = kv.split("=")
         setattr(hc, k, type(getattr(hc, k))(float(v)) if k != "mechs" else tuple(v.split(",")) if v else ())
-    jobs = [(s, arm, c, hc) for c in a.conds for arm in a.arms for s in a.seeds]
+    jobs = [(s, arm, c, hc, a.direct) for c in a.conds for arm in a.arms for s in a.seeds]
     run = new_run("abi_expand", {**vars(a), "hc": vars(hc)}, a.tag)
     res = []
     for r in map(life, jobs):
@@ -225,7 +244,9 @@ def main() -> None:
               f"  H active {r['h_active_mean']:.3f} [{r['h_active_range'][0]:.3f},{r['h_active_range'][1]:.3f}]"
               f"  mot/trial {r['motor_spikes_per_trial']:.0f}  w[A] {w['cue'][0][0]:.2f},{w['cue'][0][1]:.2f}"
               f" w[B] {w['cue'][1][0]:.2f},{w['cue'][1][1]:.2f} (cells {w['n_cells']})  w0 {w['frac_zero']:.2f}"
-              f"  ({r['wall_s']:.0f}s)", flush=True)
+              + (f"  direct A {w['direct_cue'][0][0]:.2f},{w['direct_cue'][0][1]:.2f}"
+                 f" B {w['direct_cue'][1][0]:.2f},{w['direct_cue'][1][1]:.2f} share {w['direct_share']:.2f}"
+                 if r["direct"] else "") + f"  ({r['wall_s']:.0f}s)", flush=True)
         write_json(run / "results.json", res)
     for c in a.conds:
         for arm in a.arms:

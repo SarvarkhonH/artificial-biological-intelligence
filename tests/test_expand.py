@@ -74,3 +74,41 @@ def test_maze_agent_builds():
             obs, _ = world.step(ag.act(obs))
         r = ag.report()
         assert "h_active_per_step" in r
+
+
+# ------------------------------------------------------------- research/PROTOCOL_EXPAND_DIRECT.md (72db1ba)
+def _run(b, trials=12):
+    out = []
+    for t in range(trials):
+        a = b.choose(t % 2)
+        out.append((a, b.outcome(a == t % 2)))
+    return out
+
+
+def test_direct_false_is_the_frozen_expansion_brain():
+    a = expand.Brain(Config(), 104, "external", hc=expand.HConfig())
+    b = expand.Brain(Config(), 104, "external", hc=expand.HConfig(), direct=False)
+    assert _run(a) == _run(b) and np.array_equal(a.net.w, b.net.w)
+
+
+def test_direct_wiring_and_one_sum_per_motor_neuron():
+    b = expand.Brain(Config(), 103, "external", hc=expand.HConfig(), direct=True)
+    net = b.net
+    d = (net.syn_pre < b.nc) & (net.syn_post >= b.m0) & (net.syn_post < b.m0 + b.nm)
+    assert d.sum() == b.nc * b.nm and net.plastic[d].all()
+    assert net.plastic.sum() == (b.nh + b.nc) * b.nm
+    assert net.w[d].max() <= Config().w_init
+    # direct weights are the bridge brain's draw
+    from abi import bridge
+    br = bridge.Brain(Config(), 103, "external")
+    assert np.allclose(np.sort(net.w[d]), np.sort(br.net.w[br.net.plastic]))
+    s0 = b._s0.copy()
+    for cue in (0, 1, 0, 1, 0, 1):
+        a = b.choose(cue)
+        e = net.elig[b._k]
+        assert np.all(e[b._post_pool != a] == 0)                                    # B on both pathways
+        b.outcome(a == cue)
+        s = np.bincount(b._post, weights=net.w[b._k], minlength=b.nm)
+        assert np.allclose(s, s0, atol=1e-6) or (net.w[b._k] == 0).any()           # A: ONE sum, both pathways
+    w = b.weights()
+    assert 0 < w["direct_share"] < 1 and len(w["direct_cue"]) == 2
