@@ -64,6 +64,10 @@ mean paired difference -0.04 (negative only because of seed 109; without it +0.1
   and negative dopamine are almost equal (e.g. seed 100: +214 / -219), so with a reward baseline the net learning
   signal is small and dominated by bumps; that fits `forward` being suppressed. Not checked: how much of the
   positive dopamine is food vs. baseline rebound.
+  CORRECTION (2026-11-27, while writing `PROTOCOL_MAZE_SIGNAL.md`): `da_pos` / `da_neg` are summed AFTER the
+  baseline is subtracted, so near-equality is by construction and is not evidence about the balance. From the
+  constants the RAW balance is ~-5 to -7 (bumps) vs ~+0.05 to +0.2 (food) per 1000 steps - an estimate, to be
+  measured under that protocol.
 - Reading, as registered: the maze bottleneck is not reservoir or input crowding (both are now fixed on the bridge
   and the maze still fails). Remaining candidates: rare and delayed reward / credit over chains of actions. This is
   a hypothesis from the diagnostics, not a tested result.
