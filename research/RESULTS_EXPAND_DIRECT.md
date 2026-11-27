@@ -58,9 +58,12 @@ mean paired difference -0.04 (negative only because of seed 109; without it +0.1
   (choices become LESS decisive), and `forward` is chosen less (window on: e.g. 3761 vs 4011; seed 109 3233).
   No input took over a motor neuron: top-5 inputs hold 6-14% of a neuron's sum, no weight at w_max.
 - Unlike the bridge, H does not empty out: direct share 0.40-1.00 across seeds.
-- Reward is rare: food 0.3-0.7 per 1000 steps, i.e. ~6-14 meals per 20 000-step window, each reached by a chain
-  of moves whose eligibility (tau_c 200 ms, one step) has decayed by then. Pain on bumps comes every few steps.
-  So most dopamine the agent gets is the negative pain signal, which fits forward being suppressed.
+- Reward is rare, punishment is not: food 0.3-0.7 per 1000 steps (~6-14 meals per 20 000-step window), while
+  bumps are 105-143 per 1000 steps (about one every 8 steps; checked from `world.stats`). The eligibility trace
+  (tau_c 200 ms = 10 world steps of 20 ms) is shorter than the chain of moves that leads to a meal. Total positive
+  and negative dopamine are almost equal (e.g. seed 100: +214 / -219), so with a reward baseline the net learning
+  signal is small and dominated by bumps; that fits `forward` being suppressed. Not checked: how much of the
+  positive dopamine is food vs. baseline rebound.
 - Reading, as registered: the maze bottleneck is not reservoir or input crowding (both are now fixed on the bridge
   and the maze still fails). Remaining candidates: rare and delayed reward / credit over chains of actions. This is
   a hypothesis from the diagnostics, not a tested result.
