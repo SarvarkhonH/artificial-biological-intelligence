@@ -106,8 +106,13 @@ Registered readings that apply:
 
 - The +0.3 energy burst on waking from a faint passes through the same `da_food x gain x (1 - prev)` rule.
 - In C0 it delivers **+12.5 to +21.2 raw dopamine per window**. Food delivers **+1.6 to +6.4**.
-- So the largest positive learning signal the agent gets is "you just woke from a faint", not "you ate". It arrives in the same step as the faint dip of -0.5.
-- This was visible in the data, but the protocol did not register it as a metric or a cause. Testing it needs its own protocol.
+- CORRECTION (2026-11-28, after re-reading `abi/agent.py` `_dopamine`): the burst and the faint dip are computed in
+  the SAME call, in the same step, and summed. It is not a separate reward. Energy before waking is about 0, so the
+  burst is about +0.3 and the net signal of one faint is about -0.5 + 0.3 = -0.2.
+- So the real effect is that fainting, the event that ends survival, is punished about 2.5x more weakly than
+  intended. Its net size (-0.2) is smaller than one step on a hazard (-0.5).
+- An earlier wording said "the largest positive signal is waking from a faint". That was wrong; the net signal is
+  negative. Removing the burst would only make the faint dip -0.5. Only a small effect is expected; it is not tested.
 
 ## 7. Conclusion (honest)
 
@@ -118,7 +123,7 @@ Registered readings that apply:
   - The plasticity loop works on the signal it gets. Bump avoidance is learned 10/10 whenever the bump dip exists and vanishes without it.
   - The learned change is not tied to survival in this world.
   - No condition raises food intake above the frozen twin.
-- The registered "none" row points to representation, motor noise or the rule itself. Section 6 adds a fourth candidate (the faint-wake burst), not yet tested.
+- The registered "none" row points to representation, motor noise or the rule itself. Section 6 notes a weak faint signal (net -0.2), which is untested and expected to matter little.
 - Next step: the owner chooses. Any fix needs its own protocol and one run on seeds 0-9.
 
 ## Appendix: full seed-by-seed tables (verbatim output of `python -m benchmarks.maze_signal_report`)
