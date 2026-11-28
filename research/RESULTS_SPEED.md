@@ -5,8 +5,9 @@ Code: `benchmarks/speed.py`, tests `tests/test_speed.py`. Measured 2026-11-27 on
 4800H (8 cores / 16 threads), 16 GB RAM, GTX 1650 4 GB (driver 457.49).
 No learning result is drawn from these runs. No genome, mutation or reproduction code exists.
 
-**All numbers below were taken on a shared machine**: the maze diagnostic C0-C7 was using 2 cores the whole
-time. They are to be repeated on the idle machine; until then treat them as slightly pessimistic.
+**The main tables were taken on a shared machine**: the maze diagnostic C0-C7 was using 2 cores the whole
+time. The reference points were repeated on the idle machine on 2026-11-28; see "Idle-machine repeat" below.
+The outcome did not change.
 
 Unit: **OWS** = organism-world-step = one organism advanced by one world step (20 ms of brain time).
 Every point: 3 repetitions after a warm-up; median, with [min-max].
@@ -109,11 +110,38 @@ step (the B and A steps and input handling, in Python) about 35%; the world 8%.
 For scale: one maze life is 40 000 steps, so 1 billion OWS is 25 000 maze lives. The repetitions differed by
 under 5% at every point; the shared machine is the larger uncertainty and is not in these ranges.
 
+## Idle-machine repeat (2026-11-28, after the diagnostic ended; no other python process)
+Output: `results/abi_speed/idle_repeat.log`, `idle_ref2_{maze,bridge}_{a,b}.log`. Same commands as above.
+
+| point | shared | idle | change |
+|---|---|---|---|
+| A0 maze life, OWS/s (3 runs) | 299, 394, 392 | 462, 485, 483 | +23% |
+| A0 bridge life, 2 000 trials | 5.5-5.8 s | 5.3 s | about +5% |
+| current code, maze, 10 organisms, 1 process | 395 | 489 [488-491] | +24% |
+| current code, bridge, 10 organisms, 1 process | 3 616 | 3 988 [3 951-3 989] | +10% |
+| current code, maze, 2 processes at once | 321 + 319 = 640 | 356 + 356 = **712** | +11% |
+| current code, bridge, 2 processes at once | 5 715 | 2 853 + 2 847 = **5 700** | 0% |
+| batched CPU (torch 2.7.1), maze, 100 organisms | 364 | 393 [391-398] | +8% |
+| GPU, maze, 2 000 organisms | 4 150 | **3 878** [3 877-3 879] | -7% |
+| GPU, bridge, 30 000 organisms | 31 588 | **30 408** [30 407-30 411] | -4% |
+
+- The CPU numbers were pessimistic on the shared machine, as expected. The GPU numbers were not: on the idle
+  machine they are 4-7% lower. The cause was not investigated (temperature and clock state are candidates,
+  not measured). The two GPU sessions differ by more than the spread inside each one, so the honest range for
+  the maze brain is **3 900-4 150 OWS/s**.
+- Two processes at once do not double the rate: each maze process runs at 356 instead of 489 alone.
+- GPU against the two-process current code, idle against idle: maze 3 878 / 712 = **5.4x**; bridge
+  30 408 / 5 700 = **5.3x**. These replace the 6.5x and 5.5x above as the fairer figures.
+- Time for 1 billion OWS with the idle rates: maze, 1 process (483) 24 days; 2 processes (712) 16 days; GPU
+  (3 878) 3.0 days. Bridge GPU (30 408) 9.1 hours.
+- Not repeated on the idle machine: the full sweep, the x4 and quarter brains, the phase profile.
+
 ## Outcome against the thresholds fixed in the protocol (A5)
-- Threshold 2 000 OWS/s for the maze brain: **reached on the laptop's GPU (4 150)**, not reached by the current
-  code with 2 processes (640). Outcome: **GO-LOCAL**.
-- "GPU not worth it" (< 5x the two-process current code): not the case, 6.5x for the maze brain and 5.5x for
-  the bridge brain. Both are close to the line.
+- Threshold 2 000 OWS/s for the maze brain: **reached on the laptop's GPU (4 150 shared, 3 878 idle)**, not reached by
+  the current code with 2 processes (640 shared, 712 idle). Outcome: **GO-LOCAL**.
+- "GPU not worth it" (< 5x the two-process current code): not the case, but only just. Shared machine: 6.5x
+  (maze) and 5.5x (bridge). Idle machine: 5.4x and 5.3x. The margin over the line is within the difference
+  between the two sessions.
 - Nothing was rented or bought, and nothing in these numbers requires it.
 
 ## What these numbers do not show
