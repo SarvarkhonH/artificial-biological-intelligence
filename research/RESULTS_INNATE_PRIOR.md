@@ -32,3 +32,41 @@ faints/1k, window on (food/1k in brackets):
 - The step-0 result is valid for what V1 is, but V1 was the wrong proxy. Under the protocol rules a fix can only
   come as a dated deviation written before a new run. The owner decides whether to accept the stop or to register
   that deviation.
+
+## Step 1 (2026-11-28; under deviation D1; code 014292f; run `results/innate_step1/20261128-172623-step1`)
+- Frozen arm only (`exd_frozen` + prior), tuning seeds 100-109, window on decides.
+- The random numbers are the same layouts as C0 (identical to step 0's random column).
+
+| w_prior | prior_frozen < random | mean faints/1k | mean diff vs random | food/1k | dominance | bumps/1k | window off: mean, wins |
+|---|---|---|---|---|---|---|---|
+| 0.25 | 6/10 | 3.23 | +0.05 | 0.70 | 0.19 | 149 | 3.39, 3/10 |
+| 1 | 6/10 | 3.14 | -0.04 | 0.78 | 0.21 | 152 | 3.28, 5/10 |
+| **3** | **9/10** | **2.78** | **-0.40** | **1.05** | 0.28 | 149 | 3.11, 6/10 |
+| 6 | 8/10 | 2.90 | -0.28 | 0.92 | 0.41 | 149 | 2.82, 7/10 |
+
+Per seed (faints/1k, window on):
+
+| seed | random | 0.25 | 1 | 3 | 6 |
+|---|---|---|---|---|---|
+| 100 | 2.95 | 3.75 | 2.85 | 2.70 | 3.00 |
+| 101 | 3.10 | 3.05 | 2.90 | 2.80 | 2.85 |
+| 102 | 2.90 | 3.50 | 3.35 | 3.35 | 2.45 |
+| 103 | 3.10 | 3.00 | 3.15 | 2.75 | 2.80 |
+| 104 | 3.60 | 3.55 | 3.15 | 2.85 | 3.20 |
+| 105 | 3.20 | 3.30 | 3.70 | 3.05 | 2.80 |
+| 106 | 3.50 | 3.20 | 3.30 | 2.95 | 3.05 |
+| 107 | 2.65 | 2.90 | 3.00 | 2.45 | 2.00 |
+| 108 | 3.55 | 2.95 | 3.45 | 2.80 | 3.35 |
+| 109 | 3.20 | 3.10 | 2.50 | 2.10 | 3.45 |
+
+- **Registered decision** (`decision.json`):
+  - stop condition not met: w_prior 3 is below random on 9/10 seeds, and 6 on 8/10;
+  - **steps 2-3 run**;
+  - **chosen w_prior = 3** (lowest mean faints).
+- **Dominance at the chosen value: 0.28.** That is below 0.90, so a null (b) would be read as "learning fails", not as
+  "no room to learn".
+- For context (descriptive):
+  - the frozen C0 brain without the prior had 3.34 faints/1k and 0.58 food/1k on these seeds;
+  - the prior at 3 gives 2.78 and 1.05.
+  - So the prior roughly doubles intake, without any eat prior.
+- Nothing changes after this step. w_prior = 3 is now fixed for steps 2-3.
