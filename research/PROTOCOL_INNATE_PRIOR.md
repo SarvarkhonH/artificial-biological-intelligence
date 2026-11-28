@@ -100,6 +100,10 @@ session. The owner reviews it before anything starts.
 - Seeds 0-9 are used here for the first time by an ABI arm. Earlier only the reference arms ran on them (random,
   smell, oracle; RESULTS_RUNG1_WORLD, 2026-11-24). Their layouts do not depend on any hypothesis, so they remain
   valid evaluation seeds.
+  - **Note, 2026-11-28 (written before the C0 run on seeds 0-9):**
+    - `PROTOCOL_BUMP_CONFIRM.md` runs the C0 brain (no prior) on seeds 0-9 once.
+    - No H2 parameter or criterion is chosen from those numbers.
+    - H2's prior arms still use seeds 0-9 for the first time in step 3.
 
 ## Criteria (fixed now, judged on seeds 0-9 only)
 - **(a) The prior works:** `prior_frozen` has fewer faints/1k than random on >= 8/10 seeds, with a negative mean
