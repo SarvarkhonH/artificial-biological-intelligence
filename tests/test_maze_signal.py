@@ -21,7 +21,7 @@ def test_c0_is_the_rung1_life():
 
 def test_conditions_change_one_factor():
     from abi.agent_ba import D3
-    assert set(ms.CONDITIONS) == {f"C{i}" for i in range(8)}
+    assert {c for c in ms.CONDITIONS if c.startswith("C")} == {f"C{i}" for i in range(8)}   # P*: H2 grid
     lay = __import__("world.env", fromlist=["World"]).World(ms.world_config("C0"), seed=1).obs_layout
     base = ms.make_agent("C0", "exd_intero", 5, lay)
     for c, field, val in (("C4", "da_pain", 0.0), ("C5", "da_food", 0.0), ("C6", "tau_c", 2000.0)):

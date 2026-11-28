@@ -274,8 +274,9 @@ class ExpandAgent:
     """abi.agent_ba's D3 maze agent with sensory -> motor replaced by sensory -> H -> motor."""
 
     def __new__(cls, obs_layout, seed: int = 0, arm: str = "ex_intero", hc: HConfig | None = None,
-                cfg=None, bump_dip: bool = True):
-        """cfg / bump_dip: condition switches of research/PROTOCOL_MAZE_SIGNAL.md (defaults = D3, unchanged)."""
+                cfg=None, bump_dip: bool = True, prior: float = 0.0):
+        """cfg / bump_dip: condition switches of research/PROTOCOL_MAZE_SIGNAL.md (defaults = D3, unchanged).
+        prior: research/PROTOCOL_INNATE_PRIOR.md (H2, D1) innate visual-taxis prior on the direct path; 0 = C0."""
         from abi.agent import ABIAgent
         from abi.agent_ba import D3
         from abi.net import MODE_DA, MODE_NONE, Network, Plasticity
@@ -329,6 +330,8 @@ class ExpandAgent:
                                                                 minlength=self.n_mot) / np.maximum(s, 1e-9))),
                          top5_share=float(np.mean([np.sort(w[self._post == j])[-5:].sum() / max(s[j], 1e-9)
                                                    for j in range(self.n_mot)])))
+                if self.prior_mask is not None:                  # H2: prior synapses now / at birth
+                    r["prior_w_ratio"] = float(self.net.w[self.prior_mask].sum() / self.prior_w0.sum())
                 return r
 
         if arm not in MAZE_ARMS:
@@ -354,6 +357,21 @@ class ExpandAgent:
         w = [old.w[keep], w0, rng.uniform(0.0, hc.w_h_init, hc.n_h * nm)]   # ONE distribution, one call
         a, b, cc = h_inhibition(h0, h0 + hc.n_h, hc)
         net.set_synapses(np.concatenate(pre + a), np.concatenate(post + b), np.concatenate(w + cc))
+        ag.prior_mask = ag.prior_w0 = None
+        if prior:                                                 # H2 (PROTOCOL_INNATE_PRIOR.md, D1)
+            if not direct:
+                raise ValueError("the prior lives on the direct sensory -> motor path: use an exd_* arm")
+            from world.config import FORWARD, N_TYPES, T_FOOD, TURN_LEFT, TURN_RIGHT
+            n, j = obs_layout.n_rays, np.arange(obs_layout.n_rays)
+            centre = (n - 1) / 2
+            target = np.where(j < centre - 1.5, TURN_LEFT, np.where(j > centre + 1.5, TURN_RIGHT, FORWARD))
+            sens_pool = np.full(ns, -1)                           # pool each sensory neuron's prior goes to
+            for r in range(n):
+                sens_pool[ag.chan == n + r * N_TYPES + T_FOOD] = target[r]
+            sel = (net.syn_pre < ns) & (net.syn_post >= ns) & (net.syn_post < ns + nm)
+            sel[sel] = sens_pool[net.syn_pre[sel]] == ag.pool[net.syn_post[sel] - ns]
+            net.w[sel] = np.clip(net.w[sel] + prior, 0.0, c.w_max)
+            ag.prior_mask, ag.prior_w0 = sel, net.w[sel].copy()
         to_motor = (net.syn_post >= ns) & (net.syn_post < ns + nm)
         from_h = (net.syn_pre >= h0) & (net.syn_pre < h0 + hc.n_h)
         net.plastic = np.ascontiguousarray(to_motor & (from_h | ((net.syn_pre < ns) if direct else False)))

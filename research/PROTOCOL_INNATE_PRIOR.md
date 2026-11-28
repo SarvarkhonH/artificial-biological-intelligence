@@ -62,6 +62,24 @@ session. The owner reviews it before anything starts.
     candidate would be an eat prior through the H layer, which would need its own protocol.
 - Cost: 40 reflex lives, a few minutes.
 
+### Deviation D1 (2026-11-28, owner-approved, written BEFORE any step-1 code or run)
+- **Step 0 is dropped as an invalid proxy.** The reason is in the code, not in the numbers:
+  - `smell_reflex._choose` never returns `eat` while food is visible;
+  - so V1 could not eat food it saw (0 food in all 20 lives);
+  - the prior brain, by contrast, can pick `eat` through motor noise in every state.
+- **The gate is now step 1's own registered stop condition**, unchanged. It tests the real prior brain with its
+  real motor noise.
+- No new parameter. Criteria, seeds, grid and readings are unchanged.
+- Two definitions that the text left open are fixed here, before any run:
+  - **Prior synapses:** every direct synapse whose sensory neuron reads channel `n_rays + j*N_TYPES + T_FOOD`
+    (food type on ray j), going to a motor neuron of the pool given by the rule above. The new weight is
+    `clip(birth + w_prior, 0, w_max)`.
+  - **Preferred pool for the dominance probe:** the same as `smell_reflex`.
+    - Take the nearest visible food ray j (smallest ray distance).
+    - The preferred pool is left, right or forward by the rule above.
+    - The share is counted over steps where any food is visible.
+- Step 1 tuning numbers are run on window on, as registered. Window off is reported only.
+
 ## Step 1: choose w_prior (tuning seeds 100-109 only, frozen arm only)
 - Grid: w_prior ∈ {0.25, 1, 3, 6} (w_init = 0.1, w_max = 6).
 - `prior_frozen`, 10 seeds per value, window on.
