@@ -70,3 +70,21 @@ Per seed (faints/1k, window on):
   - the prior at 3 gives 2.78 and 1.05.
   - So the prior roughly doubles intake, without any eat prior.
 - Nothing changes after this step. w_prior = 3 is now fixed for steps 2-3.
+
+## Step 2 sanity (2026-11-28; code 014292f; run `results/maze_signal/20261128-183018-h2-step2-sanity`; seeds 100-101, w_prior 3)
+- No crash, and all probes are filled.
+- This step is reported only and changes nothing.
+
+| arm | seed | faints/1k on | random | food/1k | bumps/1k | dominance | prior weight at end / birth |
+|---|---|---|---|---|---|---|---|
+| frozen | 100 | 2.70 | 2.95 | 1.05 | 153 | 0.33 | 1.00 |
+| frozen | 101 | 2.80 | 3.10 | 1.00 | 146 | 0.24 | 1.00 |
+| learn | 100 | 3.05 | 2.95 | 0.80 | 117 | 0.21 | **0.013** |
+| learn | 101 | 3.15 | 3.10 | 0.70 | 111 | 0.25 | **0.014** |
+
+- **Observed, stated before step 3: in the learning arm, about 99% of the prior's weight is gone by the end of window on.**
+  - On both seeds, the learning arm faints more and eats less than its frozen twin.
+  - Bumps fall again (117 / 111 vs 153 / 146).
+- Not yet tested (hypothesis only): A shifts every plastic input onto a motor neuron by one common amount and then
+  clips at 0. Once the small weights sit at 0, the shift is paid by the large weights, which are the prior synapses.
+- This is two tuning seeds and is reported as such. Under the protocol, no parameter may change after step 1.
