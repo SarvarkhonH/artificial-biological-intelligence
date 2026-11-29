@@ -1,0 +1,38 @@
+{
+ "LIN/abi": {
+  "S20": {
+   "alpha": 0.03
+  },
+  "S100": {
+   "alpha": 0.1
+  }
+ },
+ "LIN/task": {
+  "S20": {
+   "alpha": 0.1
+  },
+  "S100": {
+   "alpha": 0.1
+  }
+ },
+ "DQN/abi": {
+  "S20": {
+   "lr": 0.001,
+   "updates_per_step": 1.0
+  },
+  "S100": {
+   "lr": 0.0003,
+   "updates_per_step": 1.0
+  }
+ },
+ "DQN/task": {
+  "S20": {
+   "lr": 0.001,
+   "updates_per_step": 1.0
+  },
+  "S100": {
+   "lr": 0.0003,
+   "updates_per_step": 1.0
+  }
+ }
+}

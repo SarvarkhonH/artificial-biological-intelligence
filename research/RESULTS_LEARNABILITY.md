@@ -64,3 +64,39 @@
 - ABI is not run on seeds 300-309, so the test makes no direct comparison with ABI.
 - After this check, the owner decides whether to continue or archive the ABI maze track. No other experiment is added.
 - The evolution-track session has offered to recompute the results table from the raw files before that decision.
+
+## Tuning (2026-11-29, seeds 200-203; code d1c4d18; run `results/learnability_tune/20261129-103013`)
+- 68 jobs finished: 16 settings x 4 seeds, plus 4 reference jobs. Every network output checked at a checkpoint is finite.
+- `results.json` SHA-256: `33c200663adfaeeaadfb2f57423bd93f9f4d16c12cce4c75fc880506e50bfb23`.
+- This table was recomputed from `results.json` separately from the selection code, and the choices match.
+- **These are tuning numbers, not evidence:** only 4 seeds, and the settings are chosen on them.
+- References (same evaluation): random 3.38 faints/1k (food 0.62), smell-reflex 2.30 (food 1.54).
+
+Mean evaluation faints/1k (food/1k in brackets). **Bold** = chosen:
+
+| learner | reward | setting | 20k | 100k |
+|---|---|---|---|---|
+| LIN | R-abi | alpha 0.003 | 3.49 (0.27) | 3.26 (0.33) |
+| LIN | R-abi | alpha 0.01 | 3.58 (0.32) | 2.85 (0.76) |
+| LIN | R-abi | alpha 0.03 | **3.03** (0.37) | 2.72 (0.74) |
+| LIN | R-abi | alpha 0.1 | 3.71 (0.18) | **2.64** (1.02) |
+| LIN | R-task | alpha 0.003 | 3.34 (0.33) | 3.03 (0.29) |
+| LIN | R-task | alpha 0.01 | 3.44 (0.31) | 2.83 (0.66) |
+| LIN | R-task | alpha 0.03 | 3.18 (0.45) | 3.03 (0.73) |
+| LIN | R-task | alpha 0.1 | **2.90** (0.80) | **2.35** (2.08) |
+| DQN | R-abi | lr 3e-4, 0.25 updates | 2.05 (1.40) | 0.91 (2.55) |
+| DQN | R-abi | lr 3e-4, 1 update | 1.91 (1.73) | **1.02** (2.50), fixed by D2 |
+| DQN | R-abi | lr 1e-3, 0.25 updates | 2.83 (0.70) | 2.50 (1.05) |
+| DQN | R-abi | lr 1e-3, 1 update | **1.72** (1.64) | 1.66 (2.12) |
+| DQN | R-task | lr 3e-4, 0.25 updates | 3.00 (0.57) | 2.02 (1.93) |
+| DQN | R-task | lr 3e-4, 1 update | 3.01 (0.73) | **1.51** (2.32), fixed by D2 |
+| DQN | R-task | lr 1e-3, 0.25 updates | 2.67 (1.00) | 1.13 (2.57) |
+| DQN | R-task | lr 1e-3, 1 update | **2.19** (1.27) | 2.35 (1.39) |
+
+- Without D2, tuning would have chosen other 100k settings for DQN: lr 3e-4 with 0.25 updates for R-abi (0.91), and
+  lr 1e-3 with 0.25 updates for R-task (1.13). D2 was committed before tuning, so it stands.
+- Single checkpoints vary a lot. For example, the four seeds of DQN R-abi (lr 1e-3, 1 update) at 100k give 2.62, 0.30,
+  0.42 and 3.30.
+- The frozen settings are in `benchmarks/learnability_settings.json`.
+- Test table: `python -m benchmarks.learnability_table <run>`. It was committed before the test and checked only on
+  fake data.
