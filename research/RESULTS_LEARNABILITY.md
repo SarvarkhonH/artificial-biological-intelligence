@@ -195,3 +195,40 @@ verdict.json agrees with this table: True
   - Better average faints do not mean more food on every seed: DQN R-abi at 20k eats more than random on 7/10.
 - As decided, no new tuning or experiment follows from this result here. The owner decides whether to continue or
   archive the ABI maze track.
+
+## Post-test correction (2026-11-29, written after the results were known)
+The numbers, pass/fail results, registered reading, protocol and code are unchanged. Where this section and the earlier
+text disagree, this section is correct.
+
+**Independent recheck.** The evolution-track session recomputed all 12 cells from `results.json` (the SHA-256 matches)
+with its own code. All cells match, and so do the reference and online rows.
+- The check was **not fully blind**. While looking at the git log, it saw the title of fcf2f69, which gives "9/12" and
+  the DQN R-abi 20k result. It computed every cell before opening the table, this reading or `verdict.json`.
+
+**Caveat it found, confirmed here in the code: R-abi learners also get the world's `fainted` flag.**
+- `benchmarks/learnability.py:116` passes `info["fainted"]` to the learner for **both** rewards.
+  - DQN uses it to cut the n-step return and the bootstrap.
+  - LIN uses it to drop the bootstrap and reset its traces.
+- In R-abi, the reward and the policy input come only from the observation. **The learning target does not.** ABI gets
+  no such flag: `abi/expand.py` reads it only for logging.
+- When the estimated future value is positive, cutting it at a faint acts as an extra cost for fainting, on top of
+  R-abi. **The size of this effect is unknown.** The flag may be inferable from the jump in energy and pain, but that
+  was not tested.
+- "A faint ends the return" was registered, so this is not a deviation and no cell changes. But the protocol says R-task
+  uses the flags "for the reward only", and it calls them privileged only for R-task. The cautious table also names only
+  R-task. All of these miss the flag's use in the learning target. I wrote this design and missed it. The other
+  session's earlier review missed it too.
+
+**Wording corrections:**
+1. "DQN passes with exactly this signal": **the reward is the same, but the learning target also uses the `fainted`
+   flag.** This limit applies to all four passing R-abi cells, including LIN at 500k.
+2. "'ABI's reward signal cannot guide learning' is not supported" holds only for R-abi **plus** that flag.
+3. The registered reading ("ABI's reward ... enough", "the gap is in our brain or rule") stays verbatim, but **the
+   result does not establish either part**. It does not show that R-abi alone is enough, or where the gap is.
+4. "This maze cannot be learned from these senses is refuted" should say: **learning was shown with these
+   observations as policy input, plus the faint flag during training.** Evaluation uses frozen weights and no flag.
+5. The docstring in `baselines/standard_learners.py` ("exactly ABI's observation ... and nothing else") is true only of
+   the policy input. The run's code is left unchanged on purpose, so this is where it is corrected.
+6. The title of fcf2f69 ("DQN with ABI's reward passes") has the same limit as point 1.
+
+No rerun without the flag is planned: the owner decided that no new experiment follows this test.
