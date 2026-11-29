@@ -47,3 +47,20 @@
 - Even here, the hand-written smell-reflex eats at least as much as DQN on 2 of 3 seeds (about 20 vs 14 and 16). On seed
   215, DQN is slightly ahead (19.6 vs 19.0).
 - Next, as registered: settings on seeds 200-203.
+
+## Cautious readings (2026-11-29, written while tuning ran; no `results/learnability_test` run existed)
+- **Source:** the evolution-track session relayed its summary of a text the owner sent there, after the protocol
+  commit (6449c45). The owner did not send this text to this session.
+- The registered readings table and the verdict code are unchanged. The test report will put the registered reading
+  and this cautious one side by side. The conclusion will go no further than the cautious one.
+
+| registered outcome | cautious reading |
+|---|---|
+| some R-abi pair learns at 20 000 | Learning is possible with that algorithm, this reward and this world. Something may be missing in ABI's mechanism. It does not show where the gap is |
+| only R-task learns at 20 000 | Reward design may affect learning. R-task uses the world's `ate` and `fainted` flags, which ABI does not get, so this is not a fair comparison with ABI |
+| learns only at 100 000 or 500 000 | Sample efficiency may be the problem. It does not show that ABI would learn with that many steps |
+| no pair learns | Learning was not shown for these algorithms under these test conditions. It does not show that the world cannot be learned |
+
+- ABI is not run on seeds 300-309, so the test makes no direct comparison with ABI.
+- After this check, the owner decides whether to continue or archive the ABI maze track. No other experiment is added.
+- The evolution-track session has offered to recompute the results table from the raw files before that decision.

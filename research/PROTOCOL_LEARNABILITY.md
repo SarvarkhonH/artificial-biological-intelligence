@@ -129,3 +129,8 @@ Time box: 2 days. Whatever the result, no new ABI mechanism is tried in this maz
   before the run it affects.
 - If the test does not fit in the time box, it is reported as incomplete. Budgets or seeds are not dropped
   after looking at results.
+
+## Owner decision (2026-11-29; given in this session while tuning ran, before any test run)
+- After the test on seeds 300-309, no new tuning chain is started, whatever the result.
+- All 12 registered cells (learner x reward x budget) are reported, not only the best one.
+- Criteria, seeds, settings rules and the readings table above are unchanged.
