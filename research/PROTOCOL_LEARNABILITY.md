@@ -54,6 +54,18 @@ Time box: 2 days. Whatever the result, no new ABI mechanism is tried in this maz
   maze.
 - The control validates only DQN with R-task. LIN and R-abi rest on unit tests.
 
+### Deviation D1 (2026-11-29, after control attempt 1 failed 2/3, BEFORE any diagnosis run)
+- The failure is diagnosed on the control seeds 210-212 only. Nothing is run on seeds 200-203 or 300-309.
+- The first diagnosis is fixed now:
+  - (i) the attempt-1 setting again, with evaluations at 20k, 40k, 60k, 80k and 100k. The 100k numbers must equal
+    attempt 1's, which checks reproducibility. The curve shows whether the policy never learns or is unstable;
+  - (ii) the same with lr 3e-4, the other learning rate in the registered grid.
+- **Stricter than before:** seeds 210-212 are now used for debugging, so they cannot validate a changed learner.
+  - Any change is written as its own dated deviation, then validated on **fresh seeds 213-215**, run once for that
+    change, with the same 1.5x on 3/3 seeds.
+  - If that run fails, the instrument is "not validated" and the check stops. There is no second set of fresh seeds.
+- Any change to DQN applies to every later stage, and it is frozen before tuning starts.
+
 ## Settings grid (seeds 200-203, 100 000 steps, both rewards)
 - LIN: step size in {0.003, 0.01, 0.03, 0.1}.
 - DQN: learning rate in {3e-4, 1e-3} x updates per step in {0.25, 1}.
