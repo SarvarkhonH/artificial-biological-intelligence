@@ -82,6 +82,16 @@ This table lists the main ones. Each protocol and report also lists its own devi
 - Commit dates come from the author's own computer. They are **not an independent timestamp**, because the
   experiments were not pushed as they happened.
 
-## 6. What happens next
-No new experiment or code is approved. The archived maze track can be reopened only as described in
-[ARCHIVE_MAZE.md](ARCHIVE_MAZE.md).
+## 6. Owner's decision, 2026-11-29
+- **The old ABI architecture is archived.** Work will not continue by trying to fix it. Its code, results and failed
+  experiments are kept.
+- **The ABI + evolution question is archived too.** It is no longer an active candidate. It was never run, and none
+  of its stop rules was triggered.
+- **The wider goal remains:** research towards artificial biological intelligence. Any new approach is separate,
+  and will not assume spiking neurons, STDP or dopamine in advance.
+- This does not prove that the old architecture cannot work. Its failure to show foraging is also **not evidence for
+  any new approach**, which must pass its own tests.
+- The decision does not cancel the registered rung-1 rule in
+  [PROTOCOL_RUNG1_WORLD.md](PROTOCOL_RUNG1_WORLD.md), including its 2027-01-05 date.
+- No new experiment or code is approved. The maze track can be reopened only as described in
+  [ARCHIVE_MAZE.md](ARCHIVE_MAZE.md).

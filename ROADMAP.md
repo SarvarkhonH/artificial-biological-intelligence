@@ -1,5 +1,8 @@
 # ABI roadmap
 
+> **Archived on 2026-11-29, along with this architecture.** The roadmap is kept as a record. Its "next" and
+> "planned" steps are no longer active.
+
 Each rung: (1) reproduce a known biological result, (2) solve a task in the world, (3) beat baselines and
 ablations, (4) report the energy bill (spikes, synaptic events, wall-clock).
 

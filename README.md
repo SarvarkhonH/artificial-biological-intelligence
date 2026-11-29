@@ -4,7 +4,9 @@
 synapses that learn by local biological rules, needs (hunger, pain) that make learning necessary, and a body
 that lives in a world. No datasets, no pretrained models, no backpropagation.
 
-> **Status (2026-11-29): research prototype. The maze track is archived.**
+> **Status (2026-11-29): research prototype. This architecture is archived** (spiking neurons, STDP and dopamine),
+> including the maze track. The code and results are kept. The wider research goal continues separately.
+>
 > - ABI learned a simple two-cue, two-action task and its reversal (10/10 seeds; 0/10 with plasticity off).
 >   This reproduces a known effect.
 > - **ABI was not shown to learn to find food in the maze.** The one confirmed maze result is narrow: fewer wall
