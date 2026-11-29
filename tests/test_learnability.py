@@ -116,9 +116,21 @@ def test_verdict_needs_all_three_conditions():
 
 
 def test_seed_sets_are_separate_and_jobs_cover_every_cell():
-    sets = [set(lb.TEST_SEEDS), set(lb.TUNE_SEEDS), set(lb.CONTROL_SEEDS), {900}, set(range(10)), set(range(100, 110))]
+    sets = [set(lb.TEST_SEEDS), set(lb.TUNE_SEEDS), set(lb.CONTROL_SEEDS), set(lb.DEBUG_SEEDS), {900}, set(range(10)), set(range(100, 110))]
     assert sum(map(len, sets)) == len(set().union(*sets))
     s = {f"{a}/{r}": {"S20": g[0], "S100": g[1] if a == "DQN" else g[0]} for a, g in lb.GRID.items() for r in lb.REWARDS}
     got = [(j["algo"], j["reward"], b, j["seed"]) for j in lb.test_jobs(s) if j["algo"] != "REF" for b in j["budgets"]]
     want = {(a, r, b, sd) for a in lb.GRID for r in lb.REWARDS for b in lb.BUDGETS for sd in lb.TEST_SEEDS}
     assert len(got) == len(set(got)) and set(got) == want
+
+
+def test_d2_dqn_s100_is_the_validated_setting_even_if_tuning_prefers_another():
+    assert lb.DQN_VALIDATED in lb.GRID["DQN"]
+    res = [dict(algo=a, reward=r, setting=g, seed=0,
+                checkpoints={b: {"faints_1k": float(i)} for b in ("20000", "100000")})
+           for a, grid in lb.GRID.items() for r in lb.REWARDS for i, g in enumerate(grid)]
+    c = lb.choose(res)                                                  # the first setting always looks best
+    for r in lb.REWARDS:
+        assert c[f"DQN/{r}"]["S100"] == lb.DQN_VALIDATED
+        assert c[f"DQN/{r}"]["S20"] == lb.GRID["DQN"][0] != lb.DQN_VALIDATED
+        assert c[f"LIN/{r}"]["S100"] == c[f"LIN/{r}"]["S20"] == lb.GRID["LIN"][0]

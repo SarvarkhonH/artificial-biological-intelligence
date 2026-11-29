@@ -1,7 +1,7 @@
 """Runner for research/PROTOCOL_LEARNABILITY.md (6449c45): can a standard learner learn the C0 maze?
 
     python -m benchmarks.learnability smoke      # seed 900: crash and speed only
-    python -m benchmarks.learnability control    # positive control, seeds 210-212 (must pass before tune)
+    python -m benchmarks.learnability control    # D2: positive control on fresh seeds 213-215, once (must pass before tune)
     python -m benchmarks.learnability tune       # seeds 200-203, writes the chosen settings (then commit them)
     python -m benchmarks.learnability test       # seeds 300-309, once, needs the committed settings
 """
@@ -25,7 +25,9 @@ SETTINGS = ROOT / "benchmarks" / "learnability_settings.json"
 CODE = ["benchmarks/learnability.py", "benchmarks/learnability_settings.json", "baselines/standard_learners.py",
         "benchmarks/maze_signal.py", "world", "common"]
 WORKERS, EVAL_STEPS, EVAL_EPS, ABI_STEPS = 2, 50_000, 0.05, 20_000
-TEST_SEEDS, TUNE_SEEDS, CONTROL_SEEDS = list(range(300, 310)), list(range(200, 204)), [210, 211, 212]
+TEST_SEEDS, TUNE_SEEDS, CONTROL_SEEDS = list(range(300, 310)), list(range(200, 204)), [213, 214, 215]
+DEBUG_SEEDS = [210, 211, 212]                              # attempt 1 + D1 diagnosis; never validate on these
+DQN_VALIDATED = {"lr": 3e-4, "updates_per_step": 1.0}      # D2: control setting = DQN's fixed S100
 BUDGETS = (20_000, 100_000, 500_000)
 REWARDS = ("abi", "task")
 GRID = {"LIN": [{"alpha": v} for v in (0.003, 0.01, 0.03, 0.1)],
@@ -180,6 +182,8 @@ def choose(res: list[dict]) -> dict:
                       for b in ("20000", "100000")} for s in grid]
             pick = {k: grid[min(range(len(grid)), key=lambda i: (table[i][b], i))]
                     for k, b in (("S20", "20000"), ("S100", "100000"))}
+            if algo == "DQN":
+                pick["S100"] = dict(DQN_VALIDATED)                     # D2: not chosen by tuning
             out[f"{algo}/{rew}"] = dict(**pick, table=[dict(setting=s, **t) for s, t in zip(grid, table)])
     return out
 
@@ -257,17 +261,20 @@ def main() -> None:
         if root.exists() and any(root.iterdir()):
             raise SystemExit("a test run already exists: seeds 300-309 are run once")
     if stage == "tune":
-        done = sorted((RESULTS / "learnability_control").glob("*/verdict.json"))
-        if not done or not json.loads(done[-1].read_text())["passes"]:
-            raise SystemExit("the positive control has not passed")
-    run = new_run(f"learnability_{stage}", {"stage": stage, "eval_steps": EVAL_STEPS, "grid": GRID})
+        done = sorted((RESULTS / "learnability_control").glob("*-D2/verdict.json"))
+        if len(done) != 1 or not json.loads(done[0].read_text())["passes"]:
+            raise SystemExit("the D2 positive control has not passed")
+    if stage == "control" and list((RESULTS / "learnability_control").glob("*-D2")):
+        raise SystemExit("the D2 control already ran: seeds 213-215 are used once")
+    run = new_run(f"learnability_{stage}", {"stage": stage, "eval_steps": EVAL_STEPS, "grid": GRID},
+                  "D2" if stage == "control" else "")
     print(run, flush=True)
     if stage == "smoke":
         run_all([dict(algo=a, reward="abi", world="maze", seed=900, setting=GRID[a][-1], budgets=[5_000])
                  for a in GRID] + refs("maze", [900]), run)
     elif stage == "control":
         jobs = [dict(algo="DQN", reward="task", world="easy", seed=s, budgets=[100_000],
-                     setting={"lr": 1e-3, "updates_per_step": 1.0}) for s in CONTROL_SEEDS]
+                     setting=dict(DQN_VALIDATED)) for s in CONTROL_SEEDS]
         v = control_verdict(run_all(jobs + refs("easy", CONTROL_SEEDS), run))
         write_json(run / "verdict.json", v)
         print(json.dumps(v, indent=1))

@@ -66,6 +66,29 @@ Time box: 2 days. Whatever the result, no new ABI mechanism is tried in this maz
   - If that run fails, the instrument is "not validated" and the check stops. There is no second set of fresh seeds.
 - Any change to DQN applies to every later stage, and it is frozen before tuning starts.
 
+### Deviation D2 (2026-11-29, after the D1 diagnosis, BEFORE any run on seeds 213-215, 200-203 or 300-309)
+- What the diagnosis showed (numbers in `RESULTS_LEARNABILITY.md`):
+  - attempt 1 reproduces exactly;
+  - at lr 1e-3, DQN learns but is unstable. On seed 210, food/1k rises to 12.8 at 60k and falls to 6.0 at 100k. No
+    code bug was found. "Unstable" describes the curve; the cause was not isolated;
+  - at lr 3e-4, all 3 debugging seeds are at least 4x random at 100k. At 20k only 2/3 reach 1.5x, while lr 1e-3
+    reaches 1.5x on 3/3.
+- **Changes** (learner code unchanged, no new parameter):
+  1. The control setting is now DQN, lr 3e-4, 1 update per step. Its one validation run is on **fresh seeds 213-215**,
+     with the same pass rule.
+  2. **DQN's S100 is fixed to exactly that setting** for both rewards, and is no longer chosen by tuning. So the long
+     budgets never use a DQN setting that failed the control or was never tested in it.
+  3. DQN's S20 is still chosen from the full grid, because lr 1e-3 did better at 20k. LIN is unchanged.
+- **Limits that remain, stated now:**
+  - the control validates DQN only with R-task, only in the easy world, and only at 100k. The 20k and 500k budgets
+    are not validated;
+  - so a DQN null at 20k is weak evidence. The third reading ("too little experience") is at most "consistent with";
+  - single checkpoints are noisy. The test scores one checkpoint per budget, as registered.
+- If the 213-215 run fails, the check stops with "instrument not validated".
+- Record: commit 8e6586f is titled "D2", but it holds only the D1 diagnosis results and script. The edit script that
+  should have added this text and the code failed, and the commit still went through. No run used it. This commit
+  adds D2.
+
 ## Settings grid (seeds 200-203, 100 000 steps, both rewards)
 - LIN: step size in {0.003, 0.01, 0.03, 0.1}.
 - DQN: learning rate in {3e-4, 1e-3} x updates per step in {0.25, 1}.
