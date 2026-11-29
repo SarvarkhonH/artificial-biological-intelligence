@@ -1,0 +1,44 @@
+{
+  "experiment": "abi_bridge",
+  "created": "20261125-222058",
+  "git_commit": "d4c49c458a1435ed80f8d66ac42a547d3bfe045e",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "arms": [
+      "external",
+      "on",
+      "off"
+    ],
+    "conds": [
+      "base",
+      "F1_p0.5",
+      "F1_p0.2",
+      "F1_p0.05",
+      "F2a_j1",
+      "F2a_j2",
+      "F2a_j5",
+      "F2b_k2",
+      "F2b_k3",
+      "F2b_k5",
+      "F3_n0",
+      "F3_n8",
+      "F3_n32",
+      "F3_n128",
+      "F4_m5"
+    ],
+    "workers": 2,
+    "eval": true,
+    "tag": ""
+  }
+}

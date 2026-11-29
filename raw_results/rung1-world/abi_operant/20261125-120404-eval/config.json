@@ -1,0 +1,30 @@
+{
+  "experiment": "abi_operant",
+  "created": "20261125-120404",
+  "git_commit": "17b847e28edd1e788207a17713d85d08adbe9c15",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "arms": [
+      "on",
+      "off",
+      "random",
+      "external"
+    ],
+    "workers": 2,
+    "eval": true,
+    "set": [],
+    "no_inhibition": false,
+    "tag": "eval"
+  }
+}

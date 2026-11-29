@@ -1,0 +1,170 @@
+[
+  {
+    "algo": "DQN",
+    "reward": "task",
+    "world": "easy",
+    "seed": 213,
+    "budgets": [
+      100000
+    ],
+    "setting": {
+      "lr": 0.0003,
+      "updates_per_step": 1.0
+    },
+    "checkpoints": {
+      "100000": {
+        "faints_1k": 0.0,
+        "food_1k": 14.08,
+        "bumps_1k": 0.0,
+        "actions": [
+          0.143,
+          0.156,
+          0.528,
+          0.104,
+          0.07
+        ],
+        "finite": true
+      }
+    },
+    "untrained": null,
+    "online_20k": {
+      "faints_1k": 0.2,
+      "food_1k": 7.3,
+      "bumps_1k": 41.95
+    },
+    "wall_s": 234.93034680001438
+  },
+  {
+    "algo": "DQN",
+    "reward": "task",
+    "world": "easy",
+    "seed": 214,
+    "budgets": [
+      100000
+    ],
+    "setting": {
+      "lr": 0.0003,
+      "updates_per_step": 1.0
+    },
+    "checkpoints": {
+      "100000": {
+        "faints_1k": 0.06,
+        "food_1k": 15.74,
+        "bumps_1k": 165.32,
+        "actions": [
+          0.404,
+          0.052,
+          0.096,
+          0.271,
+          0.176
+        ],
+        "finite": true
+      }
+    },
+    "untrained": null,
+    "online_20k": {
+      "faints_1k": 0.2,
+      "food_1k": 7.15,
+      "bumps_1k": 47.8
+    },
+    "wall_s": 235.6260617999942
+  },
+  {
+    "algo": "REF",
+    "world": "easy",
+    "seed": 213,
+    "random": {
+      "faints_1k": 0.52,
+      "food_1k": 4.28,
+      "bumps_1k": 49.18
+    },
+    "smell": {
+      "faints_1k": 0.0,
+      "food_1k": 20.02,
+      "bumps_1k": 0.0
+    },
+    "random_online_20k": {
+      "faints_1k": 0.45,
+      "food_1k": 4.55,
+      "bumps_1k": 46.05
+    },
+    "wall_s": 6.0161831000004895
+  },
+  {
+    "algo": "REF",
+    "world": "easy",
+    "seed": 214,
+    "random": {
+      "faints_1k": 0.6,
+      "food_1k": 4.24,
+      "bumps_1k": 49.76
+    },
+    "smell": {
+      "faints_1k": 0.0,
+      "food_1k": 20.0,
+      "bumps_1k": 0.0
+    },
+    "random_online_20k": {
+      "faints_1k": 0.4,
+      "food_1k": 4.4,
+      "bumps_1k": 55.45
+    },
+    "wall_s": 6.139470499998424
+  },
+  {
+    "algo": "REF",
+    "world": "easy",
+    "seed": 215,
+    "random": {
+      "faints_1k": 0.44,
+      "food_1k": 4.54,
+      "bumps_1k": 50.74
+    },
+    "smell": {
+      "faints_1k": 0.1,
+      "food_1k": 19.02,
+      "bumps_1k": 0.0
+    },
+    "random_online_20k": {
+      "faints_1k": 0.35,
+      "food_1k": 4.25,
+      "bumps_1k": 61.9
+    },
+    "wall_s": 5.982140999985859
+  },
+  {
+    "algo": "DQN",
+    "reward": "task",
+    "world": "easy",
+    "seed": 215,
+    "budgets": [
+      100000
+    ],
+    "setting": {
+      "lr": 0.0003,
+      "updates_per_step": 1.0
+    },
+    "checkpoints": {
+      "100000": {
+        "faints_1k": 0.0,
+        "food_1k": 19.62,
+        "bumps_1k": 13.5,
+        "actions": [
+          0.017,
+          0.087,
+          0.086,
+          0.796,
+          0.014
+        ],
+        "finite": true
+      }
+    },
+    "untrained": null,
+    "online_20k": {
+      "faints_1k": 0.2,
+      "food_1k": 7.2,
+      "bumps_1k": 111.05
+    },
+    "wall_s": 209.58023860002868
+  }
+]

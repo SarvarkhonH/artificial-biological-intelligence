@@ -1,0 +1,24 @@
+BA F3_n8   external seed   0  learn 0.99 reversal 0.98  w[A] 3.99,0.00 w[B] 0.00,3.93  (278s)
+BA F3_n8   external seed   1  learn 0.99 reversal 0.98  w[A] 4.00,0.00 w[B] 0.00,3.94  (276s)
+BA F3_n8   external seed   2  learn 0.94 reversal 0.96  w[A] 3.96,0.01 w[B] 0.00,3.97  (255s)
+BA F3_n8   external seed   3  learn 1.00 reversal 0.99  w[A] 3.97,0.00 w[B] 0.00,3.54  (254s)
+BA F3_n8   external seed   4  learn 0.98 reversal 0.96  w[A] 4.00,0.01 w[B] 0.00,4.00  (244s)
+BA F3_n8   external seed   5  learn 0.99 reversal 1.00  w[A] 4.00,0.00 w[B] 0.00,3.85  (240s)
+BA F3_n8   external seed   6  learn 0.99 reversal 1.00  w[A] 4.00,0.00 w[B] 0.00,3.94  (256s)
+BA F3_n8   external seed   7  learn 0.99 reversal 0.97  w[A] 4.00,0.00 w[B] 0.00,4.00  (277s)
+BA F3_n8   external seed   8  learn 0.97 reversal 0.98  w[A] 3.99,0.00 w[B] 0.00,3.51  (242s)
+BA F3_n8   external seed   9  learn 1.00 reversal 0.98  w[A] 3.81,0.00 w[B] 0.00,4.00  (276s)
+BA F3_n0   external seed   0  learn 0.97 reversal 0.97  w[A] 3.98,0.01 w[B] 0.00,3.99  (236s)
+BA F3_n0   external seed   1  learn 1.00 reversal 0.98  w[A] 4.00,0.00 w[B] 0.00,3.87  (272s)
+BA F3_n0   external seed   2  learn 1.00 reversal 0.98  w[A] 3.26,0.01 w[B] 0.00,4.00  (244s)
+BA F3_n0   external seed   3  learn 0.97 reversal 1.00  w[A] 3.80,0.00 w[B] 0.00,3.44  (278s)
+BA F3_n0   external seed   4  learn 1.00 reversal 1.00  w[A] 4.00,0.00 w[B] 0.01,4.00  (252s)
+BA F3_n0   external seed   5  learn 1.00 reversal 0.96  w[A] 2.89,0.00 w[B] 0.00,3.63  (269s)
+BA F3_n0   external seed   6  learn 0.97 reversal 1.00  w[A] 4.00,0.00 w[B] 0.01,3.82  (236s)
+BA F3_n0   external seed   7  learn 1.00 reversal 0.99  w[A] 3.83,0.00 w[B] 0.00,3.75  (260s)
+BA F3_n0   external seed   8  learn 0.99 reversal 1.00  w[A] 4.00,0.00 w[B] 0.00,3.28  (236s)
+BA F3_n0   external seed   9  learn 0.97 reversal 1.00  w[A] 3.16,0.01 w[B] 0.00,4.00  (271s)
+
+== BA/F3_n8/external      learn 0.98 at criterion 10/10   reversal 0.98 10/10
+== BA/F3_n0/external      learn 0.99 at criterion 10/10   reversal 0.99 10/10
+C:\Users\USER\Desktop\abi\results\abi_fix_pairs\20261126-161437

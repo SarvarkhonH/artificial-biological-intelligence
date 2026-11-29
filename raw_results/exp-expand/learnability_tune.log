@@ -1,0 +1,235 @@
+C:\Users\USER\Desktop\abi-wt-expand\results\learnability_tune\20261129-103013
+[1/68] DQN abi {'lr': 0.0003, 'updates_per_step': 0.25} seed 200  faints/food per 1k  20000: 2.18/1.16 100000: 1.16/2.20  (86s)
+[2/68] DQN abi {'lr': 0.0003, 'updates_per_step': 0.25} seed 201  faints/food per 1k  20000: 0.82/2.88 100000: 1.02/3.06  (87s)
+[3/68] DQN abi {'lr': 0.0003, 'updates_per_step': 0.25} seed 202  faints/food per 1k  20000: 2.76/0.56 100000: 0.48/2.80  (73s)
+[4/68] DQN abi {'lr': 0.0003, 'updates_per_step': 0.25} seed 203  faints/food per 1k  20000: 2.44/1.00 100000: 0.98/2.16  (73s)
+[5/68] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 200  faints/food per 1k  20000: 1.84/1.34 100000: 0.46/2.76  (244s)
+[6/68] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 201  faints/food per 1k  20000: 0.84/3.46 100000: 0.28/3.92  (244s)
+[7/68] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 202  faints/food per 1k  20000: 2.28/1.16 100000: 2.34/1.20  (297s)
+[8/68] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 203  faints/food per 1k  20000: 2.66/0.98 100000: 0.98/2.14  (297s)
+[9/68] DQN abi {'lr': 0.001, 'updates_per_step': 0.25} seed 200  faints/food per 1k  20000: 2.46/0.84 100000: 2.74/0.96  (107s)
+[10/68] DQN abi {'lr': 0.001, 'updates_per_step': 0.25} seed 201  faints/food per 1k  20000: 2.98/0.80 100000: 2.04/1.24  (108s)
+[11/68] DQN abi {'lr': 0.001, 'updates_per_step': 0.25} seed 202  faints/food per 1k  20000: 3.50/0.26 100000: 2.24/1.30  (91s)
+[12/68] DQN abi {'lr': 0.001, 'updates_per_step': 0.25} seed 203  faints/food per 1k  20000: 2.36/0.90 100000: 2.96/0.72  (91s)
+[13/68] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 200  faints/food per 1k  20000: 0.78/2.42 100000: 2.62/1.14  (335s)
+[14/68] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 201  faints/food per 1k  20000: 2.32/1.12 100000: 0.30/3.82  (335s)
+[15/68] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 202  faints/food per 1k  20000: 1.32/2.10 100000: 0.42/2.90  (354s)
+[16/68] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 203  faints/food per 1k  20000: 2.44/0.92 100000: 3.30/0.62  (354s)
+[17/68] DQN task {'lr': 0.0003, 'updates_per_step': 0.25} seed 200  faints/food per 1k  20000: 2.30/0.96 100000: 2.56/1.04  (99s)
+[18/68] DQN task {'lr': 0.0003, 'updates_per_step': 0.25} seed 201  faints/food per 1k  20000: 3.52/0.24 100000: 1.62/3.58  (99s)
+[19/68] DQN task {'lr': 0.0003, 'updates_per_step': 0.25} seed 202  faints/food per 1k  20000: 2.90/0.74 100000: 2.90/0.82  (96s)
+[20/68] DQN task {'lr': 0.0003, 'updates_per_step': 0.25} seed 203  faints/food per 1k  20000: 3.28/0.36 100000: 1.00/2.28  (97s)
+[21/68] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 200  faints/food per 1k  20000: 3.16/0.72 100000: 0.36/2.80  (335s)
+[22/68] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 201  faints/food per 1k  20000: 2.82/0.80 100000: 1.18/3.56  (335s)
+[23/68] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 202  faints/food per 1k  20000: 3.38/0.48 100000: 2.02/1.60  (337s)
+[24/68] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 203  faints/food per 1k  20000: 2.66/0.92 100000: 2.46/1.32  (336s)
+[25/68] DQN task {'lr': 0.001, 'updates_per_step': 0.25} seed 201  faints/food per 1k  20000: 3.16/0.22 100000: 0.86/3.92  (98s)
+[26/68] DQN task {'lr': 0.001, 'updates_per_step': 0.25} seed 200  faints/food per 1k  20000: 2.28/0.92 100000: 1.14/1.94  (99s)
+[27/68] DQN task {'lr': 0.001, 'updates_per_step': 0.25} seed 202  faints/food per 1k  20000: 0.90/2.40 100000: 1.82/1.92  (100s)
+[28/68] DQN task {'lr': 0.001, 'updates_per_step': 0.25} seed 203  faints/food per 1k  20000: 4.34/0.46 100000: 0.68/2.50  (100s)
+[29/68] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 200  faints/food per 1k  20000: 2.84/0.54 100000: 2.30/1.32  (315s)
+[30/68] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 201  faints/food per 1k  20000: 0.28/3.62 100000: 1.72/1.56  (315s)
+[31/68] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 202  faints/food per 1k  20000: 2.52/0.72 100000: 3.64/0.74  (302s)
+[32/68] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 203  faints/food per 1k  20000: 3.12/0.20 100000: 1.74/1.94  (302s)
+[33/68] LIN abi {'alpha': 0.003} seed 200  faints/food per 1k  20000: 3.56/0.32 100000: 2.72/0.52  (14s)
+[34/68] LIN abi {'alpha': 0.003} seed 201  faints/food per 1k  20000: 3.58/0.30 100000: 3.42/0.46  (14s)
+[35/68] LIN abi {'alpha': 0.003} seed 202  faints/food per 1k  20000: 3.16/0.12 100000: 3.80/0.12  (14s)
+[36/68] LIN abi {'alpha': 0.003} seed 203  faints/food per 1k  20000: 3.64/0.34 100000: 3.08/0.20  (14s)
+[37/68] LIN abi {'alpha': 0.01} seed 200  faints/food per 1k  20000: 3.56/0.32 100000: 3.56/0.36  (14s)
+[38/68] LIN abi {'alpha': 0.01} seed 201  faints/food per 1k  20000: 3.44/0.42 100000: 3.04/0.44  (14s)
+[39/68] LIN abi {'alpha': 0.01} seed 202  faints/food per 1k  20000: 3.78/0.14 100000: 3.78/0.16  (19s)
+[40/68] LIN abi {'alpha': 0.01} seed 203  faints/food per 1k  20000: 3.52/0.40 100000: 1.00/2.06  (21s)
+[41/68] LIN abi {'alpha': 0.03} seed 200  faints/food per 1k  20000: 2.98/0.28 100000: 3.74/0.16  (19s)
+[42/68] LIN abi {'alpha': 0.03} seed 201  faints/food per 1k  20000: 2.68/0.54 100000: 0.64/2.66  (17s)
+[43/68] LIN abi {'alpha': 0.03} seed 202  faints/food per 1k  20000: 3.30/0.54 100000: 3.20/0.12  (14s)
+[44/68] LIN abi {'alpha': 0.03} seed 203  faints/food per 1k  20000: 3.16/0.12 100000: 3.30/0.02  (14s)
+[45/68] LIN abi {'alpha': 0.1} seed 200  faints/food per 1k  20000: 3.80/0.10 100000: 2.96/0.52  (21s)
+[46/68] LIN abi {'alpha': 0.1} seed 201  faints/food per 1k  20000: 3.68/0.20 100000: 1.08/2.94  (22s)
+[47/68] LIN abi {'alpha': 0.1} seed 202  faints/food per 1k  20000: 3.78/0.18 100000: 3.18/0.32  (19s)
+[48/68] LIN abi {'alpha': 0.1} seed 203  faints/food per 1k  20000: 3.58/0.24 100000: 3.32/0.32  (18s)
+[49/68] LIN task {'alpha': 0.003} seed 200  faints/food per 1k  20000: 2.98/0.30 100000: 2.78/0.46  (21s)
+[50/68] LIN task {'alpha': 0.003} seed 201  faints/food per 1k  20000: 2.78/0.48 100000: 3.06/0.22  (22s)
+[51/68] LIN task {'alpha': 0.003} seed 202  faints/food per 1k  20000: 4.66/0.20 100000: 3.18/0.16  (21s)
+[52/68] LIN task {'alpha': 0.003} seed 203  faints/food per 1k  20000: 2.92/0.36 100000: 3.10/0.30  (24s)
+[53/68] LIN task {'alpha': 0.01} seed 200  faints/food per 1k  20000: 3.76/0.14 100000: 2.56/0.72  (21s)
+[54/68] LIN task {'alpha': 0.01} seed 201  faints/food per 1k  20000: 3.44/0.42 100000: 3.48/0.16  (19s)
+[55/68] LIN task {'alpha': 0.01} seed 202  faints/food per 1k  20000: 2.84/0.44 100000: 2.06/1.64  (20s)
+[56/68] LIN task {'alpha': 0.01} seed 203  faints/food per 1k  20000: 3.72/0.24 100000: 3.20/0.10  (21s)
+[57/68] LIN task {'alpha': 0.03} seed 200  faints/food per 1k  20000: 2.60/0.62 100000: 3.46/0.46  (25s)
+[58/68] LIN task {'alpha': 0.03} seed 201  faints/food per 1k  20000: 3.22/0.30 100000: 3.10/0.30  (26s)
+[59/68] LIN task {'alpha': 0.03} seed 202  faints/food per 1k  20000: 3.28/0.60 100000: 2.74/1.56  (26s)
+[60/68] LIN task {'alpha': 0.03} seed 203  faints/food per 1k  20000: 3.62/0.28 100000: 2.80/0.60  (26s)
+[61/68] LIN task {'alpha': 0.1} seed 200  faints/food per 1k  20000: 2.52/0.68 100000: 2.74/1.18  (26s)
+[62/68] LIN task {'alpha': 0.1} seed 201  faints/food per 1k  20000: 3.84/0.08 100000: 0.34/5.96  (25s)
+[63/68] LIN task {'alpha': 0.1} seed 202  faints/food per 1k  20000: 2.56/0.80 100000: 3.92/0.14  (27s)
+[64/68] LIN task {'alpha': 0.1} seed 203  faints/food per 1k  20000: 2.68/1.64 100000: 2.38/1.04  (26s)
+[65/68] REF   seed 200  faints/food per 1k  random 3.28/0.68  (12s)
+[66/68] REF   seed 201  faints/food per 1k  random 3.46/0.64  (11s)
+[67/68] REF   seed 202  faints/food per 1k  random 3.30/0.64  (12s)
+[68/68] REF   seed 203  faints/food per 1k  random 3.46/0.52  (11s)
+{
+ "LIN/abi": {
+  "S20": {
+   "alpha": 0.03
+  },
+  "S100": {
+   "alpha": 0.1
+  },
+  "table": [
+   {
+    "setting": {
+     "alpha": 0.003
+    },
+    "20000": 3.4850000000000003,
+    "100000": 3.2550000000000003
+   },
+   {
+    "setting": {
+     "alpha": 0.01
+    },
+    "20000": 3.5749999999999997,
+    "100000": 2.8449999999999998
+   },
+   {
+    "setting": {
+     "alpha": 0.03
+    },
+    "20000": 3.0300000000000002,
+    "100000": 2.7199999999999998
+   },
+   {
+    "setting": {
+     "alpha": 0.1
+    },
+    "20000": 3.71,
+    "100000": 2.6350000000000002
+   }
+  ]
+ },
+ "LIN/task": {
+  "S20": {
+   "alpha": 0.1
+  },
+  "S100": {
+   "alpha": 0.1
+  },
+  "table": [
+   {
+    "setting": {
+     "alpha": 0.003
+    },
+    "20000": 3.335,
+    "100000": 3.03
+   },
+   {
+    "setting": {
+     "alpha": 0.01
+    },
+    "20000": 3.44,
+    "100000": 2.825
+   },
+   {
+    "setting": {
+     "alpha": 0.03
+    },
+    "20000": 3.1799999999999997,
+    "100000": 3.0250000000000004
+   },
+   {
+    "setting": {
+     "alpha": 0.1
+    },
+    "20000": 2.9,
+    "100000": 2.3449999999999998
+   }
+  ]
+ },
+ "DQN/abi": {
+  "S20": {
+   "lr": 0.001,
+   "updates_per_step": 1.0
+  },
+  "S100": {
+   "lr": 0.0003,
+   "updates_per_step": 1.0
+  },
+  "table": [
+   {
+    "setting": {
+     "lr": 0.0003,
+     "updates_per_step": 0.25
+    },
+    "20000": 2.05,
+    "100000": 0.9099999999999999
+   },
+   {
+    "setting": {
+     "lr": 0.0003,
+     "updates_per_step": 1.0
+    },
+    "20000": 1.905,
+    "100000": 1.0150000000000001
+   },
+   {
+    "setting": {
+     "lr": 0.001,
+     "updates_per_step": 0.25
+    },
+    "20000": 2.8249999999999997,
+    "100000": 2.495
+   },
+   {
+    "setting": {
+     "lr": 0.001,
+     "updates_per_step": 1.0
+    },
+    "20000": 1.7149999999999999,
+    "100000": 1.66
+   }
+  ]
+ },
+ "DQN/task": {
+  "S20": {
+   "lr": 0.001,
+   "updates_per_step": 1.0
+  },
+  "S100": {
+   "lr": 0.0003,
+   "updates_per_step": 1.0
+  },
+  "table": [
+   {
+    "setting": {
+     "lr": 0.0003,
+     "updates_per_step": 0.25
+    },
+    "20000": 3.0,
+    "100000": 2.02
+   },
+   {
+    "setting": {
+     "lr": 0.0003,
+     "updates_per_step": 1.0
+    },
+    "20000": 3.005,
+    "100000": 1.505
+   },
+   {
+    "setting": {
+     "lr": 0.001,
+     "updates_per_step": 0.25
+    },
+    "20000": 2.67,
+    "100000": 1.125
+   },
+   {
+    "setting": {
+     "lr": 0.001,
+     "updates_per_step": 1.0
+    },
+    "20000": 2.1900000000000004,
+    "100000": 2.35
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+F3_n128  external seed 100  learn 0.45 reversal 0.46  H active 0.057 [0.006,0.177]  mot/trial 23  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.12  (365s)
+F3_n128  external seed 101  learn 0.56 reversal 0.53  H active 0.058 [0.001,0.182]  mot/trial 23  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.14  (358s)
+F3_n128  external seed 102  learn 0.50 reversal 0.60  H active 0.058 [0.003,0.190]  mot/trial 24  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.13  (369s)
+== F3_n128/external: learn mean 0.50, >= 0.80 on 0/1
+C:\Users\USER\Desktop\abi-wt-expand\results\abi_expand\20261127-092818-step2-n128-seed102

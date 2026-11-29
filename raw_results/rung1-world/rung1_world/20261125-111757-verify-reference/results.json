@@ -1,0 +1,2042 @@
+[
+  {
+    "arm": "random",
+    "seed": 0,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 734,
+          "hazard_steps": 112
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 666,
+          "hazard_steps": 63
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 649,
+          "hazard_steps": 47
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 705,
+          "hazard_steps": 23
+        }
+      ],
+      "faints": 66,
+      "food": 15,
+      "random_faints": 69,
+      "random_food": 10
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 670,
+          "hazard_steps": 12
+        },
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 717,
+          "hazard_steps": 36
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 699,
+          "hazard_steps": 13
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 717,
+          "hazard_steps": 15
+        }
+      ],
+      "faints": 74,
+      "food": 7,
+      "random_faints": 67,
+      "random_food": 14
+    },
+    "wall_s": 3.024371399995289,
+    "rates": {
+      "faints_per_1k_on": 3.3000000000000003,
+      "food_per_1k_on": 0.75,
+      "random_faints_per_1k_on": 3.45,
+      "faints_q_on": [
+        3.2,
+        3.4000000000000004,
+        3.2,
+        3.4000000000000004
+      ],
+      "food_q_on": [
+        0.8,
+        0.8,
+        0.8,
+        0.6000000000000001
+      ],
+      "faints_per_1k_off": 3.7,
+      "food_per_1k_off": 0.35000000000000003,
+      "random_faints_per_1k_off": 3.35,
+      "faints_q_off": [
+        3.6,
+        4.2,
+        3.2,
+        3.8000000000000003
+      ],
+      "food_q_off": [
+        0.4,
+        0.0,
+        0.6000000000000001,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 1,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 13,
+          "food": 4,
+          "bumps": 699,
+          "hazard_steps": 26
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 717,
+          "hazard_steps": 29
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 685,
+          "hazard_steps": 46
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 717,
+          "hazard_steps": 48
+        }
+      ],
+      "faints": 64,
+      "food": 14,
+      "random_faints": 60,
+      "random_food": 15
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 3,
+          "bumps": 722,
+          "hazard_steps": 115
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 753,
+          "hazard_steps": 69
+        },
+        {
+          "faints": 19,
+          "food": 3,
+          "bumps": 691,
+          "hazard_steps": 66
+        },
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 691,
+          "hazard_steps": 36
+        }
+      ],
+      "faints": 69,
+      "food": 17,
+      "random_faints": 71,
+      "random_food": 9
+    },
+    "wall_s": 3.0745192999893334,
+    "rates": {
+      "faints_per_1k_on": 3.2,
+      "food_per_1k_on": 0.7000000000000001,
+      "random_faints_per_1k_on": 3.0,
+      "faints_q_on": [
+        2.6,
+        3.0,
+        3.4000000000000004,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        0.8,
+        1.0,
+        0.6000000000000001,
+        0.4
+      ],
+      "faints_per_1k_off": 3.45,
+      "food_per_1k_off": 0.8500000000000001,
+      "random_faints_per_1k_off": 3.5500000000000003,
+      "faints_q_off": [
+        4.0,
+        3.2,
+        3.8000000000000003,
+        2.8000000000000003
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        1.0,
+        0.6000000000000001,
+        1.2000000000000002
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 2,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 12,
+          "food": 5,
+          "bumps": 684,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 671,
+          "hazard_steps": 27
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 673,
+          "hazard_steps": 22
+        },
+        {
+          "faints": 14,
+          "food": 5,
+          "bumps": 693,
+          "hazard_steps": 17
+        }
+      ],
+      "faints": 59,
+      "food": 17,
+      "random_faints": 61,
+      "random_food": 14
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 715,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 686,
+          "hazard_steps": 35
+        },
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 706,
+          "hazard_steps": 9
+        },
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 694,
+          "hazard_steps": 25
+        }
+      ],
+      "faints": 73,
+      "food": 7,
+      "random_faints": 66,
+      "random_food": 14
+    },
+    "wall_s": 2.8276162999973167,
+    "rates": {
+      "faints_per_1k_on": 2.95,
+      "food_per_1k_on": 0.8500000000000001,
+      "random_faints_per_1k_on": 3.0500000000000003,
+      "faints_q_on": [
+        2.4000000000000004,
+        3.2,
+        3.4000000000000004,
+        2.8000000000000003
+      ],
+      "food_q_on": [
+        1.0,
+        0.8,
+        0.6000000000000001,
+        1.0
+      ],
+      "faints_per_1k_off": 3.6500000000000004,
+      "food_per_1k_off": 0.35000000000000003,
+      "random_faints_per_1k_off": 3.3000000000000003,
+      "faints_q_off": [
+        3.2,
+        3.8000000000000003,
+        3.4000000000000004,
+        4.2
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        0.4,
+        0.4,
+        0.0
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 3,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 1,
+          "bumps": 735,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 20,
+          "food": 2,
+          "bumps": 733,
+          "hazard_steps": 64
+        },
+        {
+          "faints": 19,
+          "food": 0,
+          "bumps": 682,
+          "hazard_steps": 26
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 682,
+          "hazard_steps": 30
+        }
+      ],
+      "faints": 71,
+      "food": 7,
+      "random_faints": 62,
+      "random_food": 14
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 695,
+          "hazard_steps": 44
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 716,
+          "hazard_steps": 34
+        },
+        {
+          "faints": 21,
+          "food": 1,
+          "bumps": 733,
+          "hazard_steps": 72
+        },
+        {
+          "faints": 20,
+          "food": 0,
+          "bumps": 723,
+          "hazard_steps": 16
+        }
+      ],
+      "faints": 78,
+      "food": 5,
+      "random_faints": 74,
+      "random_food": 6
+    },
+    "wall_s": 2.817414100005408,
+    "rates": {
+      "faints_per_1k_on": 3.5500000000000003,
+      "food_per_1k_on": 0.35000000000000003,
+      "random_faints_per_1k_on": 3.1,
+      "faints_q_on": [
+        3.2,
+        4.0,
+        3.8000000000000003,
+        3.2
+      ],
+      "food_q_on": [
+        0.2,
+        0.4,
+        0.0,
+        0.8
+      ],
+      "faints_per_1k_off": 3.9000000000000004,
+      "food_per_1k_off": 0.25,
+      "random_faints_per_1k_off": 3.7,
+      "faints_q_off": [
+        4.2,
+        3.2,
+        4.2,
+        4.0
+      ],
+      "food_q_off": [
+        0.0,
+        0.8,
+        0.2,
+        0.0
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 4,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 0,
+          "bumps": 711,
+          "hazard_steps": 15
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 704,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 659,
+          "hazard_steps": 22
+        },
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 643,
+          "hazard_steps": 74
+        }
+      ],
+      "faints": 71,
+      "food": 7,
+      "random_faints": 66,
+      "random_food": 13
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 706,
+          "hazard_steps": 41
+        },
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 706,
+          "hazard_steps": 47
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 670,
+          "hazard_steps": 74
+        },
+        {
+          "faints": 18,
+          "food": 1,
+          "bumps": 737,
+          "hazard_steps": 4
+        }
+      ],
+      "faints": 74,
+      "food": 8,
+      "random_faints": 70,
+      "random_food": 13
+    },
+    "wall_s": 2.8764179999998305,
+    "rates": {
+      "faints_per_1k_on": 3.5500000000000003,
+      "food_per_1k_on": 0.35000000000000003,
+      "random_faints_per_1k_on": 3.3000000000000003,
+      "faints_q_on": [
+        3.4000000000000004,
+        3.6,
+        3.2,
+        4.0
+      ],
+      "food_q_on": [
+        0.0,
+        0.4,
+        0.8,
+        0.2
+      ],
+      "faints_per_1k_off": 3.7,
+      "food_per_1k_off": 0.4,
+      "random_faints_per_1k_off": 3.5,
+      "faints_q_off": [
+        3.8000000000000003,
+        4.0,
+        3.4000000000000004,
+        3.6
+      ],
+      "food_q_off": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 5,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 14,
+          "food": 3,
+          "bumps": 727,
+          "hazard_steps": 20
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 715,
+          "hazard_steps": 21
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 653,
+          "hazard_steps": 15
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 677,
+          "hazard_steps": 51
+        }
+      ],
+      "faints": 66,
+      "food": 11,
+      "random_faints": 68,
+      "random_food": 11
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 14,
+          "food": 5,
+          "bumps": 671,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 10,
+          "food": 9,
+          "bumps": 702,
+          "hazard_steps": 16
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 717,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 12,
+          "food": 7,
+          "bumps": 717,
+          "hazard_steps": 17
+        }
+      ],
+      "faints": 52,
+      "food": 25,
+      "random_faints": 67,
+      "random_food": 10
+    },
+    "wall_s": 2.907267699993099,
+    "rates": {
+      "faints_per_1k_on": 3.3000000000000003,
+      "food_per_1k_on": 0.55,
+      "random_faints_per_1k_on": 3.4000000000000004,
+      "faints_q_on": [
+        2.8000000000000003,
+        3.4000000000000004,
+        3.6,
+        3.4000000000000004
+      ],
+      "food_q_on": [
+        0.6000000000000001,
+        0.6000000000000001,
+        0.4,
+        0.6000000000000001
+      ],
+      "faints_per_1k_off": 2.6,
+      "food_per_1k_off": 1.25,
+      "random_faints_per_1k_off": 3.35,
+      "faints_q_off": [
+        2.8000000000000003,
+        2.0,
+        3.2,
+        2.4000000000000004
+      ],
+      "food_q_off": [
+        1.0,
+        1.8,
+        0.8,
+        1.4000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 6,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 14,
+          "food": 2,
+          "bumps": 734,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 683,
+          "hazard_steps": 22
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 721,
+          "hazard_steps": 41
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 716,
+          "hazard_steps": 23
+        }
+      ],
+      "faints": 63,
+      "food": 13,
+      "random_faints": 57,
+      "random_food": 17
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 683,
+          "hazard_steps": 45
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 724,
+          "hazard_steps": 59
+        },
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 721,
+          "hazard_steps": 51
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 777,
+          "hazard_steps": 31
+        }
+      ],
+      "faints": 71,
+      "food": 13,
+      "random_faints": 57,
+      "random_food": 19
+    },
+    "wall_s": 2.8390475000051083,
+    "rates": {
+      "faints_per_1k_on": 3.1500000000000004,
+      "food_per_1k_on": 0.65,
+      "random_faints_per_1k_on": 2.85,
+      "faints_q_on": [
+        2.8000000000000003,
+        3.2,
+        3.6,
+        3.0
+      ],
+      "food_q_on": [
+        0.4,
+        0.8,
+        0.6000000000000001,
+        0.8
+      ],
+      "faints_per_1k_off": 3.5500000000000003,
+      "food_per_1k_off": 0.65,
+      "random_faints_per_1k_off": 2.85,
+      "faints_q_off": [
+        3.2,
+        3.4000000000000004,
+        4.0,
+        3.6
+      ],
+      "food_q_off": [
+        1.0,
+        0.8,
+        0.2,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 7,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 1,
+          "bumps": 667,
+          "hazard_steps": 21
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 700,
+          "hazard_steps": 62
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 677,
+          "hazard_steps": 59
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 702,
+          "hazard_steps": 44
+        }
+      ],
+      "faints": 69,
+      "food": 11,
+      "random_faints": 67,
+      "random_food": 9
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 5,
+          "bumps": 672,
+          "hazard_steps": 25
+        },
+        {
+          "faints": 18,
+          "food": 0,
+          "bumps": 643,
+          "hazard_steps": 41
+        },
+        {
+          "faints": 12,
+          "food": 7,
+          "bumps": 701,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 678,
+          "hazard_steps": 33
+        }
+      ],
+      "faints": 63,
+      "food": 16,
+      "random_faints": 68,
+      "random_food": 12
+    },
+    "wall_s": 2.804535199989914,
+    "rates": {
+      "faints_per_1k_on": 3.45,
+      "food_per_1k_on": 0.55,
+      "random_faints_per_1k_on": 3.35,
+      "faints_q_on": [
+        3.2,
+        3.6,
+        3.2,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        0.2,
+        0.6000000000000001,
+        1.0,
+        0.4
+      ],
+      "faints_per_1k_off": 3.1500000000000004,
+      "food_per_1k_off": 0.8,
+      "random_faints_per_1k_off": 3.4000000000000004,
+      "faints_q_off": [
+        3.4000000000000004,
+        3.6,
+        2.4000000000000004,
+        3.2
+      ],
+      "food_q_off": [
+        1.0,
+        0.0,
+        1.4000000000000001,
+        0.8
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 8,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 700,
+          "hazard_steps": 83
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 759,
+          "hazard_steps": 34
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 670,
+          "hazard_steps": 25
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 710,
+          "hazard_steps": 20
+        }
+      ],
+      "faints": 67,
+      "food": 12,
+      "random_faints": 65,
+      "random_food": 12
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 717,
+          "hazard_steps": 53
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 729,
+          "hazard_steps": 17
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 735,
+          "hazard_steps": 7
+        },
+        {
+          "faints": 18,
+          "food": 1,
+          "bumps": 721,
+          "hazard_steps": 4
+        }
+      ],
+      "faints": 76,
+      "food": 4,
+      "random_faints": 65,
+      "random_food": 11
+    },
+    "wall_s": 2.7191467999946326,
+    "rates": {
+      "faints_per_1k_on": 3.35,
+      "food_per_1k_on": 0.6000000000000001,
+      "random_faints_per_1k_on": 3.25,
+      "faints_q_on": [
+        3.2,
+        3.4000000000000004,
+        3.6,
+        3.2
+      ],
+      "food_q_on": [
+        0.6000000000000001,
+        0.6000000000000001,
+        0.4,
+        0.8
+      ],
+      "faints_per_1k_off": 3.8000000000000003,
+      "food_per_1k_off": 0.2,
+      "random_faints_per_1k_off": 3.25,
+      "faints_q_off": [
+        4.0,
+        3.8000000000000003,
+        3.8000000000000003,
+        3.6
+      ],
+      "food_q_off": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ]
+    }
+  },
+  {
+    "arm": "random",
+    "seed": 9,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 2,
+          "bumps": 681,
+          "hazard_steps": 59
+        },
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 737,
+          "hazard_steps": 18
+        },
+        {
+          "faints": 12,
+          "food": 7,
+          "bumps": 726,
+          "hazard_steps": 28
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 648,
+          "hazard_steps": 49
+        }
+      ],
+      "faints": 68,
+      "food": 11,
+      "random_faints": 66,
+      "random_food": 15
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 726,
+          "hazard_steps": 54
+        },
+        {
+          "faints": 14,
+          "food": 5,
+          "bumps": 710,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 679,
+          "hazard_steps": 20
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 698,
+          "hazard_steps": 25
+        }
+      ],
+      "faints": 67,
+      "food": 12,
+      "random_faints": 71,
+      "random_food": 8
+    },
+    "wall_s": 2.717881100004888,
+    "rates": {
+      "faints_per_1k_on": 3.4000000000000004,
+      "food_per_1k_on": 0.55,
+      "random_faints_per_1k_on": 3.3000000000000003,
+      "faints_q_on": [
+        3.2,
+        4.2,
+        2.4000000000000004,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        0.4,
+        0.0,
+        1.4000000000000001,
+        0.4
+      ],
+      "faints_per_1k_off": 3.35,
+      "food_per_1k_off": 0.6000000000000001,
+      "random_faints_per_1k_off": 3.5500000000000003,
+      "faints_q_off": [
+        3.8000000000000003,
+        2.8000000000000003,
+        3.8000000000000003,
+        3.0
+      ],
+      "food_q_off": [
+        0.4,
+        1.0,
+        0.2,
+        0.8
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 0,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 13,
+          "food": 4,
+          "bumps": 11,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 28,
+          "hazard_steps": 2
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 211,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 369,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 58,
+      "food": 20,
+      "random_faints": 69,
+      "random_food": 10
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 13,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 22,
+          "food": 0,
+          "bumps": 184,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 358,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 3,
+          "bumps": 641,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 79,
+      "food": 7,
+      "random_faints": 67,
+      "random_food": 14
+    },
+    "wall_s": 3.546384699991904,
+    "rates": {
+      "faints_per_1k_on": 2.9000000000000004,
+      "food_per_1k_on": 1.0,
+      "random_faints_per_1k_on": 3.45,
+      "faints_q_on": [
+        2.6,
+        2.8000000000000003,
+        3.2,
+        3.0
+      ],
+      "food_q_on": [
+        0.8,
+        1.2000000000000002,
+        1.0,
+        1.0
+      ],
+      "faints_per_1k_off": 3.95,
+      "food_per_1k_off": 0.35000000000000003,
+      "random_faints_per_1k_off": 3.35,
+      "faints_q_off": [
+        4.0,
+        4.4,
+        3.6,
+        3.8000000000000003
+      ],
+      "food_q_off": [
+        0.2,
+        0.0,
+        0.6000000000000001,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 1,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 11,
+          "food": 6,
+          "bumps": 307,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 4,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 24,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 14,
+          "food": 5,
+          "bumps": 487,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 57,
+      "food": 20,
+      "random_faints": 60,
+      "random_food": 15
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 22,
+          "food": 0,
+          "bumps": 275,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 491,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 165,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 12,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 74,
+      "food": 10,
+      "random_faints": 71,
+      "random_food": 9
+    },
+    "wall_s": 3.5157221000117715,
+    "rates": {
+      "faints_per_1k_on": 2.85,
+      "food_per_1k_on": 1.0,
+      "random_faints_per_1k_on": 3.0,
+      "faints_q_on": [
+        2.2,
+        3.2,
+        3.2,
+        2.8000000000000003
+      ],
+      "food_q_on": [
+        1.2000000000000002,
+        0.8,
+        1.0,
+        1.0
+      ],
+      "faints_per_1k_off": 3.7,
+      "food_per_1k_off": 0.5,
+      "random_faints_per_1k_off": 3.5500000000000003,
+      "faints_q_off": [
+        4.4,
+        3.6,
+        3.6,
+        3.2
+      ],
+      "food_q_off": [
+        0.0,
+        0.6000000000000001,
+        0.4,
+        1.0
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 2,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 398,
+          "hazard_steps": 3
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 196,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 203,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 306,
+          "hazard_steps": 3
+        }
+      ],
+      "faints": 62,
+      "food": 18,
+      "random_faints": 61,
+      "random_food": 14
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 2,
+          "food": 16,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 11,
+          "food": 9,
+          "bumps": 293,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 0,
+          "food": 16,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 11,
+          "food": 9,
+          "bumps": 8,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 24,
+      "food": 50,
+      "random_faints": 66,
+      "random_food": 14
+    },
+    "wall_s": 3.457424499996705,
+    "rates": {
+      "faints_per_1k_on": 3.1,
+      "food_per_1k_on": 0.9,
+      "random_faints_per_1k_on": 3.0500000000000003,
+      "faints_q_on": [
+        3.0,
+        3.4000000000000004,
+        2.8000000000000003,
+        3.2
+      ],
+      "food_q_on": [
+        0.8,
+        0.8,
+        1.2000000000000002,
+        0.8
+      ],
+      "faints_per_1k_off": 1.2000000000000002,
+      "food_per_1k_off": 2.5,
+      "random_faints_per_1k_off": 3.3000000000000003,
+      "faints_q_off": [
+        0.4,
+        2.2,
+        0.0,
+        2.2
+      ],
+      "food_q_off": [
+        3.2,
+        1.8,
+        3.2,
+        1.8
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 3,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 10,
+          "food": 8,
+          "bumps": 526,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 91,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 14,
+          "food": 7,
+          "bumps": 606,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 20,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 54,
+      "food": 25,
+      "random_faints": 62,
+      "random_food": 14
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 3,
+          "bumps": 341,
+          "hazard_steps": 2
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 166,
+          "hazard_steps": 1
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 165,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 19,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 77,
+      "food": 7,
+      "random_faints": 74,
+      "random_food": 6
+    },
+    "wall_s": 3.293200300002354,
+    "rates": {
+      "faints_per_1k_on": 2.7,
+      "food_per_1k_on": 1.25,
+      "random_faints_per_1k_on": 3.1,
+      "faints_q_on": [
+        2.0,
+        2.8000000000000003,
+        2.8000000000000003,
+        3.2
+      ],
+      "food_q_on": [
+        1.6,
+        1.2000000000000002,
+        1.4000000000000001,
+        0.8
+      ],
+      "faints_per_1k_off": 3.85,
+      "food_per_1k_off": 0.35000000000000003,
+      "random_faints_per_1k_off": 3.7,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.8000000000000003,
+        3.8000000000000003,
+        4.0
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        0.2,
+        0.4,
+        0.2
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 4,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 7,
+          "food": 10,
+          "bumps": 11,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 0,
+          "food": 17,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 12,
+          "food": 8,
+          "bumps": 333,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 4,
+          "food": 13,
+          "bumps": 6,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 23,
+      "food": 48,
+      "random_faints": 66,
+      "random_food": 13
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 76,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 414,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 9,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 20,
+          "food": 2,
+          "bumps": 507,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 75,
+      "food": 9,
+      "random_faints": 70,
+      "random_food": 13
+    },
+    "wall_s": 3.529643500005477,
+    "rates": {
+      "faints_per_1k_on": 1.1500000000000001,
+      "food_per_1k_on": 2.4000000000000004,
+      "random_faints_per_1k_on": 3.3000000000000003,
+      "faints_q_on": [
+        1.4000000000000001,
+        0.0,
+        2.4000000000000004,
+        0.8
+      ],
+      "food_q_on": [
+        2.0,
+        3.4000000000000004,
+        1.6,
+        2.6
+      ],
+      "faints_per_1k_off": 3.75,
+      "food_per_1k_off": 0.45,
+      "random_faints_per_1k_off": 3.5,
+      "faints_q_off": [
+        3.6,
+        3.8000000000000003,
+        3.6,
+        4.0
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 5,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 208,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 28,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 3,
+          "food": 16,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 0,
+          "food": 17,
+          "bumps": 0,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 37,
+      "food": 38,
+      "random_faints": 68,
+      "random_food": 11
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 7,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 11,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 12,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 17,
+          "hazard_steps": 1
+        }
+      ],
+      "faints": 65,
+      "food": 15,
+      "random_faints": 67,
+      "random_food": 10
+    },
+    "wall_s": 3.5134186999930535,
+    "rates": {
+      "faints_per_1k_on": 1.85,
+      "food_per_1k_on": 1.9000000000000001,
+      "random_faints_per_1k_on": 3.4000000000000004,
+      "faints_q_on": [
+        3.0,
+        3.8000000000000003,
+        0.6000000000000001,
+        0.0
+      ],
+      "food_q_on": [
+        0.8,
+        0.2,
+        3.2,
+        3.4000000000000004
+      ],
+      "faints_per_1k_off": 3.25,
+      "food_per_1k_off": 0.75,
+      "random_faints_per_1k_off": 3.35,
+      "faints_q_off": [
+        3.4000000000000004,
+        3.0,
+        3.2,
+        3.4000000000000004
+      ],
+      "food_q_off": [
+        0.4,
+        1.0,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 6,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 11,
+          "food": 6,
+          "bumps": 24,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 211,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 421,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 826,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 62,
+      "food": 17,
+      "random_faints": 57,
+      "random_food": 17
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 488,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 12,
+          "food": 7,
+          "bumps": 7,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 7,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 14,
+          "hazard_steps": 1
+        }
+      ],
+      "faints": 60,
+      "food": 20,
+      "random_faints": 57,
+      "random_food": 19
+    },
+    "wall_s": 3.413173499997356,
+    "rates": {
+      "faints_per_1k_on": 3.1,
+      "food_per_1k_on": 0.8500000000000001,
+      "random_faints_per_1k_on": 2.85,
+      "faints_q_on": [
+        2.2,
+        3.2,
+        3.6,
+        3.4000000000000004
+      ],
+      "food_q_on": [
+        1.2000000000000002,
+        1.0,
+        0.6000000000000001,
+        0.6000000000000001
+      ],
+      "faints_per_1k_off": 3.0,
+      "food_per_1k_off": 1.0,
+      "random_faints_per_1k_off": 2.85,
+      "faints_q_off": [
+        3.2,
+        2.4000000000000004,
+        3.0,
+        3.4000000000000004
+      ],
+      "food_q_off": [
+        1.0,
+        1.4000000000000001,
+        1.0,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 7,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 9,
+          "food": 9,
+          "bumps": 14,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 0,
+          "food": 16,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 9,
+          "food": 11,
+          "bumps": 187,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 4,
+          "food": 13,
+          "bumps": 5,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 22,
+      "food": 49,
+      "random_faints": 67,
+      "random_food": 9
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 18,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 5,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 20,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 9,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 71,
+      "food": 11,
+      "random_faints": 68,
+      "random_food": 12
+    },
+    "wall_s": 3.5577316999988398,
+    "rates": {
+      "faints_per_1k_on": 1.1,
+      "food_per_1k_on": 2.45,
+      "random_faints_per_1k_on": 3.35,
+      "faints_q_on": [
+        1.8,
+        0.0,
+        1.8,
+        0.8
+      ],
+      "food_q_on": [
+        1.8,
+        3.2,
+        2.2,
+        2.6
+      ],
+      "faints_per_1k_off": 3.5500000000000003,
+      "food_per_1k_off": 0.55,
+      "random_faints_per_1k_off": 3.4000000000000004,
+      "faints_q_off": [
+        3.6,
+        3.2,
+        3.8000000000000003,
+        3.6
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        0.6000000000000001,
+        0.4,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 8,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 12,
+          "food": 5,
+          "bumps": 24,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 36,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 11,
+          "food": 8,
+          "bumps": 31,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 19,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 59,
+      "food": 19,
+      "random_faints": 65,
+      "random_food": 12
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 4,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 11,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 8,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 10,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 70,
+      "food": 13,
+      "random_faints": 65,
+      "random_food": 11
+    },
+    "wall_s": 3.2665083999891067,
+    "rates": {
+      "faints_per_1k_on": 2.95,
+      "food_per_1k_on": 0.9500000000000001,
+      "random_faints_per_1k_on": 3.25,
+      "faints_q_on": [
+        2.4000000000000004,
+        3.2,
+        2.2,
+        4.0
+      ],
+      "food_q_on": [
+        1.0,
+        1.0,
+        1.6,
+        0.2
+      ],
+      "faints_per_1k_off": 3.5,
+      "food_per_1k_off": 0.65,
+      "random_faints_per_1k_off": 3.25,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.6,
+        3.6,
+        3.0
+      ],
+      "food_q_off": [
+        0.4,
+        0.6000000000000001,
+        0.6000000000000001,
+        1.0
+      ]
+    }
+  },
+  {
+    "arm": "smell",
+    "seed": 9,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 1,
+          "bumps": 231,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 7,
+          "food": 12,
+          "bumps": 7,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 0,
+          "food": 17,
+          "bumps": 0,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 191,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 43,
+      "food": 32,
+      "random_faints": 66,
+      "random_food": 15
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 12,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 17,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 16,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 4,
+          "food": 14,
+          "bumps": 0,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 52,
+      "food": 27,
+      "random_faints": 71,
+      "random_food": 8
+    },
+    "wall_s": 3.4507420000009006,
+    "rates": {
+      "faints_per_1k_on": 2.15,
+      "food_per_1k_on": 1.6,
+      "random_faints_per_1k_on": 3.3000000000000003,
+      "faints_q_on": [
+        3.4000000000000004,
+        1.4000000000000001,
+        0.0,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        0.2,
+        2.4000000000000004,
+        3.4000000000000004,
+        0.4
+      ],
+      "faints_per_1k_off": 2.6,
+      "food_per_1k_off": 1.35,
+      "random_faints_per_1k_off": 3.5500000000000003,
+      "faints_q_off": [
+        2.8000000000000003,
+        3.6,
+        3.2,
+        0.8
+      ],
+      "food_q_off": [
+        1.2000000000000002,
+        0.6000000000000001,
+        0.8,
+        2.8000000000000003
+      ]
+    }
+  }
+]

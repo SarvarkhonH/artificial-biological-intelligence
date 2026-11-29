@@ -1,0 +1,37 @@
+{
+  "test": 1,
+  "name": "survival",
+  "seed": 4,
+  "quick": false,
+  "steps": 20000,
+  "raw": {
+    "on": {
+      "faints": 23,
+      "food": 48,
+      "random_faints": 66,
+      "random_food": 13
+    },
+    "off": {
+      "faints": 75,
+      "food": 9,
+      "random_faints": 70,
+      "random_food": 13
+    }
+  },
+  "metrics": {
+    "faints_per_1k_on": 1.1500000000000001,
+    "food_per_1k_on": 2.4000000000000004,
+    "random_faints_per_1k_on": 3.3000000000000003,
+    "faint_reduction_on": 0.6515151515151515,
+    "faints_per_1k_off": 3.75,
+    "food_per_1k_off": 0.45,
+    "random_faints_per_1k_off": 3.5,
+    "faint_reduction_off": -0.0714285714285714
+  },
+  "pass_smell_off": false,
+  "pass": false,
+  "criterion": "faints/1k (smell on) <= 0.1 x random on same layout",
+  "agent": "smell",
+  "wall_s": 3.7935823000007076,
+  "life_steps": 40000
+}

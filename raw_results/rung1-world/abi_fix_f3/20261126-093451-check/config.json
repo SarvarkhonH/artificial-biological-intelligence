@@ -1,0 +1,19 @@
+{
+  "experiment": "abi_fix_f3",
+  "created": "20261126-093451",
+  "git_commit": "51953ddae8a5f523c636f45cbad86126b22dcb75",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "only": [
+      "B/F3_n8/external",
+      "A/F3_n8/external",
+      "C/F3_n8/external"
+    ],
+    "workers": 2,
+    "eval": false,
+    "tag": "check"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "experiment": "maze_signal",
+  "created": "20261127-190722",
+  "git_commit": "f1f0de3339854698c928c7160ce7f0f61bfd41bb",
+  "config": {
+    "conds": [
+      "C0"
+    ],
+    "arms": [
+      "exd_intero",
+      "exd_frozen"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "tag": "C0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-172421",
+  "git_commit": "f69987316446a8541b6021f66d7a71e1d1e330d7",
+  "config": {
+    "arms": [
+      "abi_intero"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "d4-full",
+    "set": [
+      "motor_bias=1.5",
+      "motor_sigma=0.5",
+      "motor_sigma_pool=5",
+      "w_inh=3",
+      "baseline_tau=500",
+      "a_minus=0",
+      "da_tonic=0",
+      "tau_c=200"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+base     external seed 100  learn 0.92 reversal 0.89  H active 0.043 [0.003,0.043]  mot/trial 49  w[A] 0.42,0.00 w[B] 0.00,0.41 (cells [259, 256])  w0 0.97  (322s)
+base     external seed 101  learn 0.84 reversal 0.92  H active 0.059 [0.004,0.067]  mot/trial 49  w[A] 0.41,0.00 w[B] 0.00,0.51 (cells [288, 224])  w0 0.97  (263s)
+base     external seed 102  learn 0.89 reversal 0.85  H active 0.056 [0.003,0.057]  mot/trial 49  w[A] 0.44,0.00 w[B] 0.00,0.45 (cells [260, 259])  w0 0.97  (243s)
+base     external seed 103  learn 0.89 reversal 0.95  H active 0.049 [0.002,0.052]  mot/trial 51  w[A] 0.44,0.00 w[B] 0.00,0.37 (cells [252, 289])  w0 0.96  (190s)
+base     external seed 104  learn 0.85 reversal 0.93  H active 0.051 [0.001,0.058]  mot/trial 50  w[A] 0.42,0.00 w[B] 0.00,0.43 (cells [282, 257])  w0 0.97  (177s)
+base     external seed 105  learn 0.90 reversal 0.90  H active 0.047 [0.003,0.054]  mot/trial 48  w[A] 0.42,0.00 w[B] 0.00,0.42 (cells [271, 257])  w0 0.97  (181s)
+base     external seed 106  learn 0.85 reversal 0.91  H active 0.062 [0.003,0.073]  mot/trial 48  w[A] 0.42,0.00 w[B] 0.00,0.39 (cells [260, 276])  w0 0.97  (178s)
+base     external seed 107  learn 0.92 reversal 0.90  H active 0.045 [0.003,0.046]  mot/trial 48  w[A] 0.41,0.00 w[B] 0.00,0.43 (cells [262, 264])  w0 0.97  (170s)
+base     external seed 108  learn 0.92 reversal 0.90  H active 0.044 [0.003,0.046]  mot/trial 47  w[A] 0.42,0.00 w[B] 0.00,0.39 (cells [250, 275])  w0 0.97  (172s)
+base     external seed 109  learn 0.95 reversal 0.93  H active 0.048 [0.002,0.056]  mot/trial 48  w[A] 0.41,0.00 w[B] 0.00,0.43 (cells [266, 259])  w0 0.98  (179s)
+base     off      seed 100  learn 0.45 reversal 0.52  H active 0.043 [0.003,0.043]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [259, 256])  w0 0.00  (90s)
+base     off      seed 101  learn 0.57 reversal 0.47  H active 0.059 [0.004,0.067]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [288, 224])  w0 0.00  (88s)
+base     off      seed 102  learn 0.47 reversal 0.51  H active 0.056 [0.003,0.057]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [260, 259])  w0 0.00  (91s)
+base     off      seed 103  learn 0.47 reversal 0.42  H active 0.049 [0.002,0.052]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [252, 289])  w0 0.00  (88s)
+base     off      seed 104  learn 0.51 reversal 0.53  H active 0.051 [0.001,0.058]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [282, 257])  w0 0.00  (89s)
+base     off      seed 105  learn 0.52 reversal 0.55  H active 0.047 [0.003,0.054]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [271, 257])  w0 0.00  (88s)
+base     off      seed 106  learn 0.49 reversal 0.39  H active 0.062 [0.003,0.073]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [260, 276])  w0 0.00  (89s)
+base     off      seed 107  learn 0.54 reversal 0.46  H active 0.045 [0.003,0.046]  mot/trial 22  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [262, 264])  w0 0.00  (86s)
+base     off      seed 108  learn 0.54 reversal 0.43  H active 0.044 [0.003,0.046]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [250, 275])  w0 0.00  (89s)
+base     off      seed 109  learn 0.41 reversal 0.53  H active 0.048 [0.002,0.056]  mot/trial 22  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [266, 259])  w0 0.00  (88s)
+== base/external: learn mean 0.89, >= 0.80 on 10/10
+== base/off: learn mean 0.50, >= 0.80 on 0/10
+C:\Users\USER\Desktop\abi-wt-expand\results\abi_expand\20261126-211523-step1-base

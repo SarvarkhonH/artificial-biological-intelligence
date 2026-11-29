@@ -1,0 +1,12 @@
+{
+  "experiment": "abi_speed",
+  "created": "20261127-204450",
+  "git_commit": "9b0687f65cedb4961c568a24a7ae30cdb8d36bf2",
+  "config": {
+    "cmd": "sweep",
+    "gpu_python": "",
+    "budget": 8.0,
+    "timeout": 600.0,
+    "tag": "cpu-shared"
+  }
+}

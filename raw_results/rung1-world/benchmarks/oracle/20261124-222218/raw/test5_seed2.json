@@ -1,0 +1,57 @@
+{
+  "test": 5,
+  "name": "object_permanence",
+  "seed": 2,
+  "quick": true,
+  "beyond_rat": true,
+  "trials": [
+    {
+      "side": 1,
+      "seen": true,
+      "choice": 1,
+      "correct": true,
+      "found": true,
+      "steps": 38,
+      "fainted": false
+    },
+    {
+      "side": 0,
+      "seen": true,
+      "choice": 0,
+      "correct": true,
+      "found": true,
+      "steps": 38,
+      "fainted": false
+    },
+    {
+      "side": 0,
+      "seen": true,
+      "choice": 0,
+      "correct": true,
+      "found": true,
+      "steps": 38,
+      "fainted": false
+    },
+    {
+      "side": 1,
+      "seen": true,
+      "choice": 1,
+      "correct": true,
+      "found": true,
+      "steps": 38,
+      "fainted": false
+    }
+  ],
+  "metrics": {
+    "correct_rate": 1.0,
+    "chance": 0.5,
+    "choice_rate": 1.0,
+    "found_rate": 1.0,
+    "seen_at_onset": 1.0
+  },
+  "pass": true,
+  "criterion": "correct choice rate >= 0.8 (chance 0.5)",
+  "agent": "oracle",
+  "wall_s": 0.046740200003114296,
+  "life_steps": 168
+}

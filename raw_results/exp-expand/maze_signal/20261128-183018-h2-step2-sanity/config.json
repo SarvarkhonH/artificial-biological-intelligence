@@ -1,0 +1,21 @@
+{
+  "experiment": "maze_signal",
+  "created": "20261128-183018",
+  "git_commit": "68abdfdec5d2a041faf713f2f579ac2dd469ad1c",
+  "config": {
+    "conds": [
+      "P3"
+    ],
+    "arms": [
+      "exd_intero",
+      "exd_frozen"
+    ],
+    "seeds": [
+      100,
+      101
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "tag": "h2-step2-sanity"
+  }
+}

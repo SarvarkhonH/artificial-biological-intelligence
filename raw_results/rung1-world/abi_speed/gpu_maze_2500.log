@@ -1,0 +1,1 @@
+{"impl": "torch", "device": "cuda", "dtype": "f32", "size": "maze", "P": 2500, "neurons": 773, "plastic_synapses": 64800, "torch": "2.7.1+cu118", "threads": 2, "error": "out of memory", "rss_peak_mb": 2267.796875}

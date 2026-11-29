@@ -1,0 +1,262 @@
+{
+  "BA/n0_j0/external": {
+    "n": 10,
+    "learn": {
+      "mean": 0.9870000000000001,
+      "median": 0.995,
+      "per_seed": [
+        0.97,
+        1.0,
+        1.0,
+        0.97,
+        1.0,
+        1.0,
+        0.97,
+        1.0,
+        0.99,
+        0.97
+      ],
+      "at_criterion": 10,
+      "rewards_mean": 975.9,
+      "holds_at_end": 10,
+      "trials_to_criterion": [
+        50,
+        50,
+        100,
+        50,
+        50,
+        100,
+        50,
+        50,
+        50,
+        100
+      ]
+    },
+    "reversal": {
+      "mean": 0.9879999999999999,
+      "median": 0.995,
+      "per_seed": [
+        0.97,
+        0.98,
+        0.98,
+        1.0,
+        1.0,
+        0.96,
+        1.0,
+        0.99,
+        1.0,
+        1.0
+      ],
+      "at_criterion": 10,
+      "rewards_mean": 932.2,
+      "holds_at_end": 10,
+      "trials_to_criterion": [
+        150,
+        150,
+        100,
+        150,
+        150,
+        100,
+        150,
+        150,
+        150,
+        150
+      ]
+    }
+  },
+  "BA/n0_j1/external": {
+    "n": 10,
+    "learn": {
+      "mean": 0.8969999999999999,
+      "median": 0.925,
+      "per_seed": [
+        0.72,
+        0.76,
+        0.88,
+        0.96,
+        0.95,
+        0.94,
+        1.0,
+        0.91,
+        0.91,
+        0.94
+      ],
+      "at_criterion": 8,
+      "rewards_mean": 821.2,
+      "holds_at_end": 8,
+      "trials_to_criterion": [
+        50,
+        900,
+        250,
+        200,
+        350,
+        200,
+        100,
+        250,
+        150,
+        600
+      ]
+    },
+    "reversal": {
+      "mean": 0.8989999999999998,
+      "median": 0.895,
+      "per_seed": [
+        0.96,
+        0.99,
+        0.97,
+        0.85,
+        0.78,
+        0.85,
+        0.89,
+        0.87,
+        0.9,
+        0.93
+      ],
+      "at_criterion": 9,
+      "rewards_mean": 730.6,
+      "holds_at_end": 9,
+      "trials_to_criterion": [
+        500,
+        550,
+        300,
+        450,
+        350,
+        500,
+        500,
+        500,
+        450,
+        350
+      ]
+    }
+  },
+  "BA/n0_j2/external": {
+    "n": 10,
+    "learn": {
+      "mean": 0.679,
+      "median": 0.7,
+      "per_seed": [
+        0.57,
+        0.47,
+        0.75,
+        0.9,
+        0.54,
+        0.65,
+        0.88,
+        0.87,
+        0.88,
+        0.28
+      ],
+      "at_criterion": 4,
+      "rewards_mean": 644.0,
+      "holds_at_end": 4,
+      "trials_to_criterion": [
+        null,
+        null,
+        500,
+        100,
+        100,
+        200,
+        150,
+        250,
+        150,
+        null
+      ]
+    },
+    "reversal": {
+      "mean": 0.8310000000000001,
+      "median": 0.9,
+      "per_seed": [
+        0.93,
+        0.55,
+        0.79,
+        0.96,
+        0.96,
+        0.7,
+        0.64,
+        0.98,
+        0.91,
+        0.89
+      ],
+      "at_criterion": 6,
+      "rewards_mean": 660.9,
+      "holds_at_end": 6,
+      "trials_to_criterion": [
+        300,
+        null,
+        450,
+        400,
+        350,
+        850,
+        350,
+        450,
+        400,
+        700
+      ]
+    }
+  },
+  "BA/n0_j5/external": {
+    "n": 10,
+    "learn": {
+      "mean": 0.647,
+      "median": 0.62,
+      "per_seed": [
+        0.52,
+        0.62,
+        0.48,
+        0.83,
+        0.6,
+        0.62,
+        0.75,
+        0.39,
+        0.72,
+        0.94
+      ],
+      "at_criterion": 2,
+      "rewards_mean": 549.7,
+      "holds_at_end": 2,
+      "trials_to_criterion": [
+        null,
+        null,
+        null,
+        850,
+        700,
+        null,
+        150,
+        null,
+        500,
+        550
+      ]
+    },
+    "reversal": {
+      "mean": 0.458,
+      "median": 0.36,
+      "per_seed": [
+        0.78,
+        0.69,
+        0.14,
+        0.39,
+        0.27,
+        0.26,
+        0.33,
+        0.91,
+        0.52,
+        0.29
+      ],
+      "at_criterion": 1,
+      "rewards_mean": 490.1,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        200,
+        450,
+        null,
+        null,
+        null,
+        null,
+        null,
+        50,
+        300,
+        null
+      ]
+    }
+  }
+}

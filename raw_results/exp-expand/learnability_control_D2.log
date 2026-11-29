@@ -1,0 +1,27 @@
+C:\Users\USER\Desktop\abi-wt-expand\results\learnability_control\20261129-102232-D2
+[1/6] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 213  faints/food per 1k  100000: 0.00/14.08  (235s)
+[2/6] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 214  faints/food per 1k  100000: 0.06/15.74  (236s)
+[3/6] REF   seed 213  faints/food per 1k  random 0.52/4.28  (6s)
+[4/6] REF   seed 214  faints/food per 1k  random 0.60/4.24  (6s)
+[5/6] REF   seed 215  faints/food per 1k  random 0.44/4.54  (6s)
+[6/6] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 215  faints/food per 1k  100000: 0.00/19.62  (210s)
+{
+ "rows": [
+  {
+   "seed": 213,
+   "learner": 14.08,
+   "random": 4.28
+  },
+  {
+   "seed": 214,
+   "learner": 15.74,
+   "random": 4.24
+  },
+  {
+   "seed": 215,
+   "learner": 19.62,
+   "random": 4.54
+  }
+ ],
+ "passes": true
+}

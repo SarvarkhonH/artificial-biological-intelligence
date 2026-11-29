@@ -1,0 +1,1 @@
+{"impl": "ref", "device": "cpu", "dtype": "f64", "size": "maze", "P": 10, "neurons": 773, "plastic_synapses": 64800, "ows_per_s": 318.782673100765, "ows_min": 309.4970332746267, "ows_max": 322.74958182697833, "steps_per_rep": [310, 319, 323], "spikes_per_neuron_hz": 22.3796043420163, "syn_events_per_ows": 32052.69032921811, "rss_peak_mb": 143.140625}

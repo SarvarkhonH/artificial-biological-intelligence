@@ -1,0 +1,8 @@
+T/base     external seed 100  learn 0.63 reversal 0.96  correct 842 rewards 842  w [[0.0, 0.0], [6.307633961722625e-05, 0.20059794055929256]]  (7s)
+T/base     external seed 101  learn 0.85 reversal 0.77  correct 835 rewards 835  w [[1.9580895420071391, 0.24383143522546605], [0.11106280726697651, 0.2228184825895421]]  (6s)
+T/F2a_j2   external seed 100  learn 0.89 reversal 0.67  correct 676 rewards 674  w [[3.8220999302480063, 0.6058223496877123], [0.3542647887300233, 2.7654358609045433]]  (5s)
+T/F2a_j2   external seed 101  learn 0.78 reversal 0.70  correct 706 rewards 704  w [[4.0, 2.769104694399665], [0.265356325769003, 1.8608740783446396]]  (6s)
+
+== T/base/external      learn mean 0.74 median 0.74 at criterion 1/2   reversal 1/2   rewards in learn 838
+== T/F2a_j2/external    learn mean 0.83 median 0.83 at criterion 1/2   reversal 0/2   rewards in learn 689
+C:\Users\USER\Desktop\abi\results\abi_fix_f2a\20261126-162624-check

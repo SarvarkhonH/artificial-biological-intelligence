@@ -1,0 +1,345 @@
+{
+  "test": 6,
+  "name": "serial_reversal",
+  "seed": 1,
+  "quick": true,
+  "phases": [
+    {
+      "phase": "acquisition",
+      "side": 1,
+      "errors": 7,
+      "reached": false,
+      "n_trials": 12,
+      "trials": [
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 69
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 12
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": true,
+          "steps": 28
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        }
+      ]
+    },
+    {
+      "phase": "reversal1",
+      "side": 0,
+      "errors": 12,
+      "reached": false,
+      "n_trials": 12,
+      "trials": [
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 51
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 36
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 93
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 32
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 1
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 37
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 33
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 29
+        }
+      ]
+    },
+    {
+      "phase": "reversal2",
+      "side": 1,
+      "errors": 7,
+      "reached": false,
+      "n_trials": 12,
+      "trials": [
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 19
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 30
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 79
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 49
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 38
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": true,
+          "found": false,
+          "steps": 100
+        }
+      ]
+    },
+    {
+      "phase": "reversal3",
+      "side": 0,
+      "errors": 12,
+      "reached": false,
+      "n_trials": 12,
+      "trials": [
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 35
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 1
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 62
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 30
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 33
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 35
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 29
+        },
+        {
+          "choice": 1,
+          "correct": false,
+          "found": false,
+          "steps": 37
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 12
+        },
+        {
+          "choice": null,
+          "correct": false,
+          "found": false,
+          "steps": 100
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "errors_acquisition": 7.0,
+    "errors_reversal1": 12.0,
+    "errors_reversal2": 7.0,
+    "errors_reversal3": 12.0,
+    "all_reached": 0.0,
+    "rev3_over_rev1": 1.0
+  },
+  "pass": false,
+  "criterion": "all phases reach 9/10; errors rev3 <= 0.6 x rev1 or <= 2",
+  "agent": "smell",
+  "wall_s": 0.15362300000197138,
+  "life_steps": 3210
+}

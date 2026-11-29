@@ -1,0 +1,21 @@
+{
+  "experiment": "abi_bridge",
+  "created": "20261125-174106",
+  "git_commit": "20615b033ff966dfe84befdad64be76837587e48",
+  "config": {
+    "seeds": [
+      100
+    ],
+    "arms": [
+      "external"
+    ],
+    "conds": [
+      "F3_n128",
+      "base",
+      "F4_m5"
+    ],
+    "workers": 2,
+    "eval": false,
+    "tag": "debug"
+  }
+}

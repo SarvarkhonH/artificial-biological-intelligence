@@ -1,0 +1,425 @@
+C:\Users\USER\Desktop\abi-wt-expand\results\learnability_test\20261129-113143
+[1/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 300  faints/food per 1k  100000: 2.54/0.80 500000: 2.32/1.28  (1514s)
+[2/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 301  faints/food per 1k  100000: 0.26/2.90 500000: 0.20/3.08  (1514s)
+[3/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 303  faints/food per 1k  100000: 1.96/1.52 500000: 0.96/2.50  (1482s)
+[4/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 302  faints/food per 1k  100000: 0.44/2.74 500000: 0.36/2.76  (1502s)
+[5/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 305  faints/food per 1k  100000: 0.96/3.54 500000: 0.10/4.38  (1551s)
+[6/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 304  faints/food per 1k  100000: 0.40/2.68 500000: 0.14/2.82  (1607s)
+[7/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 306  faints/food per 1k  100000: 1.60/1.62 500000: 1.64/1.62  (1525s)
+[8/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 307  faints/food per 1k  100000: 1.28/2.28 500000: 0.08/3.14  (1519s)
+[9/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 309  faints/food per 1k  100000: 1.50/1.76 500000: 1.94/1.32  (1274s)
+[10/80] DQN abi {'lr': 0.0003, 'updates_per_step': 1.0} seed 308  faints/food per 1k  100000: 0.96/2.48 500000: 0.94/2.36  (1320s)
+[11/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 300  faints/food per 1k  100000: 0.16/4.30 500000: 2.10/1.48  (1489s)
+[12/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 301  faints/food per 1k  100000: 0.68/2.76 500000: 1.24/2.16  (1481s)
+[13/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 302  faints/food per 1k  100000: 1.44/2.04 500000: 0.88/2.60  (1507s)
+[14/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 303  faints/food per 1k  100000: 2.44/1.18 500000: 1.06/2.44  (1546s)
+[15/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 304  faints/food per 1k  100000: 1.18/2.66 500000: 0.88/3.50  (1773s)
+[16/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 305  faints/food per 1k  100000: 2.30/2.02 500000: 1.06/2.98  (1778s)
+[17/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 306  faints/food per 1k  100000: 1.24/2.26 500000: 1.94/1.48  (1659s)
+[18/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 307  faints/food per 1k  100000: 0.90/2.98 500000: 0.40/3.64  (1657s)
+[19/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 308  faints/food per 1k  100000: 0.66/2.90 500000: 0.78/2.72  (1754s)
+[20/80] DQN task {'lr': 0.0003, 'updates_per_step': 1.0} seed 309  faints/food per 1k  100000: 2.18/1.64 500000: 0.72/2.46  (1755s)
+[21/80] LIN abi {'alpha': 0.1} seed 300  faints/food per 1k  100000: 3.20/0.26 500000: 0.08/6.16  (80s)
+[22/80] LIN abi {'alpha': 0.1} seed 301  faints/food per 1k  100000: 3.56/0.08 500000: 0.10/3.18  (86s)
+[23/80] LIN abi {'alpha': 0.1} seed 302  faints/food per 1k  100000: 2.84/0.42 500000: 1.22/2.06  (86s)
+[24/80] LIN abi {'alpha': 0.1} seed 303  faints/food per 1k  100000: 1.92/1.58 500000: 1.76/1.72  (90s)
+[25/80] LIN abi {'alpha': 0.1} seed 304  faints/food per 1k  100000: 3.52/0.06 500000: 3.10/0.62  (87s)
+[26/80] LIN abi {'alpha': 0.1} seed 305  faints/food per 1k  100000: 1.08/2.32 500000: 0.10/6.08  (79s)
+[27/80] LIN abi {'alpha': 0.1} seed 306  faints/food per 1k  100000: 3.30/0.26 500000: 0.32/2.90  (70s)
+[28/80] LIN abi {'alpha': 0.1} seed 307  faints/food per 1k  100000: 3.48/0.28 500000: 0.12/3.14  (66s)
+[29/80] LIN abi {'alpha': 0.1} seed 308  faints/food per 1k  100000: 3.62/0.14 500000: 1.76/1.40  (65s)
+[30/80] LIN abi {'alpha': 0.1} seed 309  faints/food per 1k  100000: 3.40/0.36 500000: 2.60/0.92  (49s)
+[31/80] LIN task {'alpha': 0.1} seed 300  faints/food per 1k  20000: 3.62/0.32 100000: 2.64/1.30 500000: 1.40/1.74  (51s)
+[32/80] LIN task {'alpha': 0.1} seed 301  faints/food per 1k  20000: 2.82/0.42 100000: 3.96/0.86 500000: 0.08/3.14  (57s)
+[33/80] LIN task {'alpha': 0.1} seed 302  faints/food per 1k  20000: 3.66/0.52 100000: 2.12/1.56 500000: 1.56/1.94  (57s)
+[34/80] LIN task {'alpha': 0.1} seed 303  faints/food per 1k  20000: 2.10/1.08 100000: 3.34/0.62 500000: 0.06/3.20  (55s)
+[35/80] LIN task {'alpha': 0.1} seed 304  faints/food per 1k  20000: 1.58/1.86 100000: 2.38/0.88 500000: 0.46/2.82  (54s)
+[36/80] LIN task {'alpha': 0.1} seed 305  faints/food per 1k  20000: 1.26/3.78 100000: 1.16/4.06 500000: 4.32/0.48  (54s)
+[37/80] LIN task {'alpha': 0.1} seed 306  faints/food per 1k  20000: 3.64/0.26 100000: 2.74/0.72 500000: 2.12/1.98  (54s)
+[38/80] LIN task {'alpha': 0.1} seed 307  faints/food per 1k  20000: 2.18/0.98 100000: 4.06/0.88 500000: 0.86/2.58  (53s)
+[39/80] LIN task {'alpha': 0.1} seed 308  faints/food per 1k  20000: 2.46/0.78 100000: 0.50/2.80 500000: 2.68/1.22  (60s)
+[40/80] LIN task {'alpha': 0.1} seed 309  faints/food per 1k  20000: 1.64/1.60 100000: 0.38/2.96 500000: 2.36/0.82  (82s)
+[41/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 300  faints/food per 1k  20000: 2.54/0.84  (70s)
+[42/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 301  faints/food per 1k  20000: 1.18/2.16  (60s)
+[43/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 302  faints/food per 1k  20000: 1.62/1.78  (57s)
+[44/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 303  faints/food per 1k  20000: 1.64/1.64  (46s)
+[45/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 304  faints/food per 1k  20000: 1.58/1.94  (46s)
+[46/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 305  faints/food per 1k  20000: 2.66/1.26  (45s)
+[47/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 306  faints/food per 1k  20000: 2.98/0.42  (45s)
+[48/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 307  faints/food per 1k  20000: 1.46/2.10  (47s)
+[49/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 308  faints/food per 1k  20000: 2.88/0.38  (47s)
+[50/80] DQN abi {'lr': 0.001, 'updates_per_step': 1.0} seed 309  faints/food per 1k  20000: 1.96/1.42  (46s)
+[51/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 300  faints/food per 1k  20000: 1.98/1.22  (46s)
+[52/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 301  faints/food per 1k  20000: 2.56/1.18  (48s)
+[53/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 302  faints/food per 1k  20000: 2.12/1.38  (48s)
+[54/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 303  faints/food per 1k  20000: 1.76/1.68  (48s)
+[55/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 304  faints/food per 1k  20000: 0.62/2.70  (49s)
+[56/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 305  faints/food per 1k  20000: 2.08/1.70  (49s)
+[57/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 306  faints/food per 1k  20000: 1.14/2.10  (49s)
+[58/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 307  faints/food per 1k  20000: 1.48/2.00  (48s)
+[59/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 308  faints/food per 1k  20000: 2.98/0.66  (49s)
+[60/80] LIN abi {'alpha': 0.03} seed 300  faints/food per 1k  20000: 3.00/0.26  (5s)
+[61/80] LIN abi {'alpha': 0.03} seed 301  faints/food per 1k  20000: 3.34/0.42  (5s)
+[62/80] LIN abi {'alpha': 0.03} seed 302  faints/food per 1k  20000: 2.08/1.52  (5s)
+[63/80] LIN abi {'alpha': 0.03} seed 303  faints/food per 1k  20000: 3.66/0.20  (4s)
+[64/80] LIN abi {'alpha': 0.03} seed 304  faints/food per 1k  20000: 3.78/0.14  (7s)
+[65/80] LIN abi {'alpha': 0.03} seed 305  faints/food per 1k  20000: 3.84/0.08  (7s)
+[66/80] LIN abi {'alpha': 0.03} seed 306  faints/food per 1k  20000: 3.06/0.22  (8s)
+[67/80] LIN abi {'alpha': 0.03} seed 307  faints/food per 1k  20000: 2.86/0.38  (7s)
+[68/80] DQN task {'lr': 0.001, 'updates_per_step': 1.0} seed 309  faints/food per 1k  20000: 2.80/0.66  (59s)
+[69/80] LIN abi {'alpha': 0.03} seed 308  faints/food per 1k  20000: 2.90/0.36  (8s)
+[70/80] LIN abi {'alpha': 0.03} seed 309  faints/food per 1k  20000: 3.00/0.26  (8s)
+[71/80] REF   seed 300  faints/food per 1k  random 2.70/1.12  (11s)
+[72/80] REF   seed 301  faints/food per 1k  random 3.14/0.74  (11s)
+[73/80] REF   seed 302  faints/food per 1k  random 3.34/0.56  (11s)
+[74/80] REF   seed 303  faints/food per 1k  random 3.38/0.64  (11s)
+[75/80] REF   seed 304  faints/food per 1k  random 3.20/0.70  (11s)
+[76/80] REF   seed 305  faints/food per 1k  random 3.46/0.74  (11s)
+[77/80] REF   seed 306  faints/food per 1k  random 3.60/0.46  (11s)
+[78/80] REF   seed 307  faints/food per 1k  random 3.62/0.32  (11s)
+[79/80] REF   seed 308  faints/food per 1k  random 3.16/0.76  (11s)
+[80/80] REF   seed 309  faints/food per 1k  random 3.22/0.70  (8s)
+{
+ "reading": "R-abi learns at 20000: the gap is in our brain or rule",
+ "weak": false,
+ "learns": [
+  "LIN/abi/500000",
+  "LIN/task/100000",
+  "LIN/task/500000",
+  "DQN/abi/20000",
+  "DQN/abi/100000",
+  "DQN/abi/500000",
+  "DQN/task/20000",
+  "DQN/task/100000",
+  "DQN/task/500000"
+ ],
+ "cells": {
+  "LIN/abi/20000": {
+   "wins": 5,
+   "mean_diff": -0.13000000000000012,
+   "ci": [
+    -0.5493722631918648,
+    0.2893722631918646
+   ],
+   "ratio": 0.9603900060938451,
+   "learns": false,
+   "faints": [
+    3.0,
+    3.34,
+    2.08,
+    3.66,
+    3.78,
+    3.84,
+    3.06,
+    2.86,
+    2.9,
+    3.0
+   ],
+   "mean": 3.1519999999999997,
+   "food": 0.384,
+   "finite": true
+  },
+  "LIN/abi/100000": {
+   "wins": 5,
+   "mean_diff": -0.2900000000000001,
+   "ci": [
+    -0.9681319478998169,
+    0.3881319478998167
+   ],
+   "ratio": 0.9116392443631932,
+   "learns": false,
+   "faints": [
+    3.2,
+    3.56,
+    2.84,
+    1.92,
+    3.52,
+    1.08,
+    3.3,
+    3.48,
+    3.62,
+    3.4
+   ],
+   "mean": 2.992,
+   "food": 0.576,
+   "finite": true
+  },
+  "LIN/abi/500000": {
+   "wins": 10,
+   "mean_diff": -2.166,
+   "ci": [
+    -3.0244988561857236,
+    -1.3075011438142763
+   ],
+   "ratio": 0.34003656307129804,
+   "learns": true,
+   "faints": [
+    0.08,
+    0.1,
+    1.22,
+    1.76,
+    3.1,
+    0.1,
+    0.32,
+    0.12,
+    1.76,
+    2.6
+   ],
+   "mean": 1.116,
+   "food": 2.818,
+   "finite": true
+  },
+  "LIN/task/20000": {
+   "wins": 7,
+   "mean_diff": -0.786,
+   "ci": [
+    -1.5028648105802067,
+    -0.06913518941979335
+   ],
+   "ratio": 0.7605118829981719,
+   "learns": false,
+   "faints": [
+    3.62,
+    2.82,
+    3.66,
+    2.1,
+    1.58,
+    1.26,
+    3.64,
+    2.18,
+    2.46,
+    1.64
+   ],
+   "mean": 2.496,
+   "food": 1.1599999999999997,
+   "finite": true
+  },
+  "LIN/task/100000": {
+   "wins": 8,
+   "mean_diff": -0.9540000000000001,
+   "ci": [
+    -1.8806629512161581,
+    -0.027337048783842022
+   ],
+   "ratio": 0.7093235831809872,
+   "learns": true,
+   "faints": [
+    2.64,
+    3.96,
+    2.12,
+    3.34,
+    2.38,
+    1.16,
+    2.74,
+    4.06,
+    0.5,
+    0.38
+   ],
+   "mean": 2.328,
+   "food": 1.6640000000000001,
+   "finite": true
+  },
+  "LIN/task/500000": {
+   "wins": 9,
+   "mean_diff": -1.6920000000000002,
+   "ci": [
+    -2.6350646066267522,
+    -0.7489353933732479
+   ],
+   "ratio": 0.4844606946983546,
+   "learns": true,
+   "faints": [
+    1.4,
+    0.08,
+    1.56,
+    0.06,
+    0.46,
+    4.32,
+    2.12,
+    0.86,
+    2.68,
+    2.36
+   ],
+   "mean": 1.5899999999999999,
+   "food": 1.9919999999999998,
+   "finite": true
+  },
+  "DQN/abi/20000": {
+   "wins": 10,
+   "mean_diff": -1.2320000000000002,
+   "ci": [
+    -1.7465011841880598,
+    -0.7174988158119407
+   ],
+   "ratio": 0.6246191346739792,
+   "learns": true,
+   "faints": [
+    2.54,
+    1.18,
+    1.62,
+    1.64,
+    1.58,
+    2.66,
+    2.98,
+    1.46,
+    2.88,
+    1.96
+   ],
+   "mean": 2.05,
+   "food": 1.3940000000000001,
+   "finite": true
+  },
+  "DQN/abi/100000": {
+   "wins": 10,
+   "mean_diff": -2.0919999999999996,
+   "ci": [
+    -2.6926916081292216,
+    -1.4913083918707775
+   ],
+   "ratio": 0.36258379037172456,
+   "learns": true,
+   "faints": [
+    2.54,
+    0.26,
+    0.44,
+    1.96,
+    0.4,
+    0.96,
+    1.6,
+    1.28,
+    0.96,
+    1.5
+   ],
+   "mean": 1.19,
+   "food": 2.232,
+   "finite": true
+  },
+  "DQN/abi/500000": {
+   "wins": 10,
+   "mean_diff": -2.414,
+   "ci": [
+    -3.1231450771716727,
+    -1.7048549228283274
+   ],
+   "ratio": 0.2644728823887873,
+   "learns": true,
+   "faints": [
+    2.32,
+    0.2,
+    0.36,
+    0.96,
+    0.14,
+    0.1,
+    1.64,
+    0.08,
+    0.94,
+    1.94
+   ],
+   "mean": 0.868,
+   "food": 2.526,
+   "finite": true
+  },
+  "DQN/task/20000": {
+   "wins": 10,
+   "mean_diff": -1.3299999999999998,
+   "ci": [
+    -1.9462805613057164,
+    -0.7137194386942834
+   ],
+   "ratio": 0.5947592931139549,
+   "learns": true,
+   "faints": [
+    1.98,
+    2.56,
+    2.12,
+    1.76,
+    0.62,
+    2.08,
+    1.14,
+    1.48,
+    2.98,
+    2.8
+   ],
+   "mean": 1.952,
+   "food": 1.528,
+   "finite": true
+  },
+  "DQN/task/100000": {
+   "wins": 10,
+   "mean_diff": -1.964,
+   "ci": [
+    -2.449740692810127,
+    -1.4782593071898729
+   ],
+   "ratio": 0.4015843997562462,
+   "learns": true,
+   "faints": [
+    0.16,
+    0.68,
+    1.44,
+    2.44,
+    1.18,
+    2.3,
+    1.24,
+    0.9,
+    0.66,
+    2.18
+   ],
+   "mean": 1.318,
+   "food": 2.4739999999999998,
+   "finite": true
+  },
+  "DQN/task/500000": {
+   "wins": 10,
+   "mean_diff": -2.176,
+   "ci": [
+    -2.666725359254074,
+    -1.6852746407459263
+   ],
+   "ratio": 0.3369896404631322,
+   "learns": true,
+   "faints": [
+    2.1,
+    1.24,
+    0.88,
+    1.06,
+    0.88,
+    1.06,
+    1.94,
+    0.4,
+    0.78,
+    0.72
+   ],
+   "mean": 1.1059999999999999,
+   "food": 2.5460000000000003,
+   "finite": true
+  }
+ },
+ "random": [
+  2.7,
+  3.14,
+  3.34,
+  3.38,
+  3.2,
+  3.46,
+  3.6,
+  3.62,
+  3.16,
+  3.22
+ ],
+ "random_mean": 3.282,
+ "random_food": 0.674,
+ "smell": {
+  "wins": 7,
+  "mean_diff": -0.6300000000000001,
+  "ci": [
+   -1.4020773673758062,
+   0.142077367375806
+  ],
+  "ratio": 0.8080438756855576,
+  "learns": false,
+  "mean": 2.652,
+  "food": 1.2639999999999998
+ },
+ "random_online_20k": 3.2949999999999995
+}

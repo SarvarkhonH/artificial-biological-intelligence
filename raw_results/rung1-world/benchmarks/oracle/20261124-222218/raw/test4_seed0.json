@@ -1,0 +1,59 @@
+{
+  "test": 4,
+  "name": "latent_learning",
+  "seed": 0,
+  "quick": true,
+  "groups": {
+    "explorer": {
+      "steps": [
+        300,
+        117,
+        103,
+        103
+      ],
+      "ttc": 3,
+      "score": 520.0,
+      "reached": true
+    },
+    "control_age_matched": {
+      "steps": [
+        195,
+        103,
+        103,
+        103
+      ],
+      "ttc": 3,
+      "score": 401.0,
+      "reached": true
+    },
+    "control_newborn": {
+      "steps": [
+        195,
+        103,
+        103,
+        103
+      ],
+      "ttc": 3,
+      "score": 401.0,
+      "reached": true
+    }
+  },
+  "metrics": {
+    "optimal_steps": 103.0,
+    "criterion_steps": 154.5,
+    "explorer_score": 520.0,
+    "explorer_ttc": 3.0,
+    "control_score": 401.0,
+    "control_ttc": 3.0,
+    "newborn_score": 401.0,
+    "newborn_ttc": 3.0,
+    "score_ratio": 1.2967581047381547,
+    "score_ratio_newborn": 1.2967581047381547
+  },
+  "pass": false,
+  "solvable": true,
+  "criterion": "explorer steps-to-criterion <= 0.75 x age-matched control",
+  "agent": "oracle",
+  "wall_s": 1.0155993000007584,
+  "life_steps": 1123
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-114200",
+  "git_commit": "1fc9f158de5c847d3958db7f1534bc724e88abfc",
+  "config": {
+    "arms": [
+      "abi_intero",
+      "abi_intero_noinh"
+    ],
+    "seeds": [
+      100,
+      101
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "tune3",
+    "set": [
+      "motor_bias=1.5",
+      "motor_sigma=0.5",
+      "motor_sigma_pool=5",
+      "w_inh=3",
+      "a_minus=0",
+      "da_tonic=0",
+      "tau_c=200",
+      "w_max=20",
+      "da_food=5"
+    ]
+  }
+}

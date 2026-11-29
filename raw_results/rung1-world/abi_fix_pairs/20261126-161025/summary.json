@@ -1,0 +1,21 @@
+{
+  "BA/F3_n8/external": {
+    "n": 2,
+    "learn": {
+      "mean": 0.985,
+      "per_seed": [
+        0.99,
+        0.98
+      ],
+      "at_criterion": 2
+    },
+    "reversal": {
+      "mean": 1.0,
+      "per_seed": [
+        1.0,
+        1.0
+      ],
+      "at_criterion": 2
+    }
+  }
+}

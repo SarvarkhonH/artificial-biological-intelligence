@@ -1,0 +1,724 @@
+{
+  "agent": "smell",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pass_fraction_required": 0.8,
+  "tests": {
+    "1": {
+      "name": "survival",
+      "metrics": {
+        "faint_reduction_off": {
+          "mean": -0.4666666666666666,
+          "ci95": 1.250422810270368,
+          "n_finite": 3,
+          "per_seed": [
+            -1.0,
+            -0.3999999999999999,
+            0.0
+          ]
+        },
+        "faint_reduction_on": {
+          "mean": 0.37777777777777777,
+          "ci95": 0.0956222222222222,
+          "n_finite": 3,
+          "per_seed": [
+            0.4,
+            0.33333333333333337,
+            0.4
+          ]
+        },
+        "faints_per_1k_off": {
+          "mean": 3.1666666666666665,
+          "ci95": 2.5857811897202576,
+          "n_finite": 3,
+          "per_seed": [
+            4.0,
+            3.5,
+            2.0
+          ]
+        },
+        "faints_per_1k_on": {
+          "mean": 1.6666666666666667,
+          "ci95": 0.7171666666666667,
+          "n_finite": 3,
+          "per_seed": [
+            1.5,
+            2.0,
+            1.5
+          ]
+        },
+        "food_per_1k_off": {
+          "mean": 1.3333333333333333,
+          "ci95": 2.585781189720258,
+          "n_finite": 3,
+          "per_seed": [
+            0.5,
+            1.0,
+            2.5
+          ]
+        },
+        "food_per_1k_on": {
+          "mean": 1.1666666666666667,
+          "ci95": 0.7171666666666667,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.5
+          ]
+        },
+        "random_faints_per_1k_off": {
+          "mean": 2.1666666666666665,
+          "ci95": 0.7171666666666667,
+          "n_finite": 3,
+          "per_seed": [
+            2.0,
+            2.5,
+            2.0
+          ]
+        },
+        "random_faints_per_1k_on": {
+          "mean": 2.6666666666666665,
+          "ci95": 0.7171666666666667,
+          "n_finite": 3,
+          "per_seed": [
+            2.5,
+            3.0,
+            2.5
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.810463533335375,
+      "pass_rate_smell_off": 0.0
+    },
+    "2": {
+      "name": "morris",
+      "metrics": {
+        "found_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "path_day1": {
+          "mean": 60.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        "path_last_day": {
+          "mean": 60.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        "path_ratio": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "probe_chance": {
+          "mean": 0.2066115702479339,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.2066115702479339,
+            0.2066115702479339,
+            0.2066115702479339
+          ]
+        },
+        "probe_crossings": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "probe_occupancy": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "probe_over_chance": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.05007409999961965
+    },
+    "3": {
+      "name": "detour",
+      "metrics": {
+        "baseline_path": {
+          "mean": NaN,
+          "ci95": NaN,
+          "n_finite": 0,
+          "per_seed": [
+            null,
+            null,
+            null
+          ]
+        },
+        "blockA_correct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "blockA_found": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "blockA_ratio": {
+          "mean": NaN,
+          "ci95": NaN,
+          "n_finite": 0,
+          "per_seed": [
+            null,
+            null,
+            null
+          ]
+        },
+        "blockB_correct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "blockB_found": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "blockB_ratio": {
+          "mean": NaN,
+          "ci95": NaN,
+          "n_finite": 0,
+          "per_seed": [
+            null,
+            null,
+            null
+          ]
+        },
+        "free_found_rate": {
+          "mean": 0.06666666666666667,
+          "ci95": 0.2868666666666667,
+          "n_finite": 3,
+          "per_seed": [
+            0.2,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.09122920000178662
+    },
+    "4": {
+      "name": "latent",
+      "metrics": {
+        "control_score": {
+          "mean": 1200.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1200.0,
+            1200.0,
+            1200.0
+          ]
+        },
+        "control_ttc": {
+          "mean": 5.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            5.0,
+            5.0,
+            5.0
+          ]
+        },
+        "criterion_steps": {
+          "mean": 183.0,
+          "ci95": 113.09197613778797,
+          "n_finite": 3,
+          "per_seed": [
+            154.5,
+            159.0,
+            235.5
+          ]
+        },
+        "explorer_score": {
+          "mean": 1200.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1200.0,
+            1200.0,
+            1200.0
+          ]
+        },
+        "explorer_ttc": {
+          "mean": 5.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            5.0,
+            5.0,
+            5.0
+          ]
+        },
+        "newborn_score": {
+          "mean": 1200.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1200.0,
+            1200.0,
+            1200.0
+          ]
+        },
+        "newborn_ttc": {
+          "mean": 5.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            5.0,
+            5.0,
+            5.0
+          ]
+        },
+        "optimal_steps": {
+          "mean": 122.0,
+          "ci95": 75.39465075852532,
+          "n_finite": 3,
+          "per_seed": [
+            103.0,
+            106.0,
+            157.0
+          ]
+        },
+        "score_ratio": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "score_ratio_newborn": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.3445740333336289,
+      "solvable_rate": 0.0
+    },
+    "5": {
+      "name": "object_permanence",
+      "metrics": {
+        "chance": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "choice_rate": {
+          "mean": 0.08333333333333333,
+          "ci95": 0.35858333333333337,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.25
+          ]
+        },
+        "correct_rate": {
+          "mean": 0.08333333333333333,
+          "ci95": 0.35858333333333337,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.25
+          ]
+        },
+        "found_rate": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seen_at_onset": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.02810753333202835,
+      "beyond_rat": true
+    },
+    "6": {
+      "name": "reversal",
+      "metrics": {
+        "all_reached": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "errors_acquisition": {
+          "mean": 5.333333333333333,
+          "ci95": 5.171562379440515,
+          "n_finite": 3,
+          "per_seed": [
+            6.0,
+            7.0,
+            3.0
+          ]
+        },
+        "errors_reversal1": {
+          "mean": 11.666666666666666,
+          "ci95": 1.4343333333333332,
+          "n_finite": 3,
+          "per_seed": [
+            11.0,
+            12.0,
+            12.0
+          ]
+        },
+        "errors_reversal2": {
+          "mean": 6.0,
+          "ci95": 8.957408795702769,
+          "n_finite": 3,
+          "per_seed": [
+            2.0,
+            7.0,
+            9.0
+          ]
+        },
+        "errors_reversal3": {
+          "mean": 11.333333333333334,
+          "ci95": 1.4343333333333332,
+          "n_finite": 3,
+          "per_seed": [
+            11.0,
+            12.0,
+            11.0
+          ]
+        },
+        "rev3_over_rev1": {
+          "mean": 0.9722222222222222,
+          "ci95": 0.11952777777777783,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.9166666666666666
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.15426770000097653
+    },
+    "7": {
+      "name": "transfer",
+      "metrics": {
+        "criterion_steps": {
+          "mean": 116.5,
+          "ci95": 61.49678030799661,
+          "n_finite": 3,
+          "per_seed": [
+            141.0,
+            117.0,
+            91.5
+          ]
+        },
+        "experienced_score": {
+          "mean": 1200.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            1200.0,
+            1200.0,
+            1200.0
+          ]
+        },
+        "experienced_ttc": {
+          "mean": 5.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            5.0,
+            5.0,
+            5.0
+          ]
+        },
+        "newborn_score": {
+          "mean": 1187.0,
+          "ci95": 55.939,
+          "n_finite": 3,
+          "per_seed": [
+            1200.0,
+            1200.0,
+            1161.0
+          ]
+        },
+        "newborn_ttc": {
+          "mean": 5.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            5.0,
+            5.0,
+            5.0
+          ]
+        },
+        "optimal_steps": {
+          "mean": 77.66666666666667,
+          "ci95": 40.99785353866441,
+          "n_finite": 3,
+          "per_seed": [
+            94.0,
+            78.0,
+            61.0
+          ]
+        },
+        "score_ratio": {
+          "mean": 1.0111972437553833,
+          "ci95": 0.04818173987941417,
+          "n_finite": 3,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0335917312661498
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.2013828666652747,
+      "solvable_rate": 0.0
+    },
+    "8": {
+      "name": "no_forgetting",
+      "metrics": {
+        "competent": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "optimal_median": {
+          "mean": 33.166666666666664,
+          "ci95": 19.495856291216803,
+          "n_finite": 3,
+          "per_seed": [
+            27.0,
+            42.0,
+            30.5
+          ]
+        },
+        "peak_median_A": {
+          "mean": 353.6666666666667,
+          "ci95": 199.37233333333333,
+          "n_finite": 3,
+          "per_seed": [
+            261.0,
+            400.0,
+            400.0
+          ]
+        },
+        "peak_score": {
+          "mean": 0.0029438058748403576,
+          "ci95": 0.0019096966794380586,
+          "n_finite": 3,
+          "per_seed": [
+            0.0038314176245210726,
+            0.0025,
+            0.0025
+          ]
+        },
+        "retention": {
+          "mean": 0.8841666666666667,
+          "ci95": 0.4984308333333334,
+          "n_finite": 3,
+          "per_seed": [
+            0.6525,
+            1.0,
+            1.0
+          ]
+        },
+        "return_median_A": {
+          "mean": 400.0,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            400.0,
+            400.0,
+            400.0
+          ]
+        },
+        "return_score": {
+          "mean": 0.0025,
+          "ci95": 0.0,
+          "n_finite": 3,
+          "per_seed": [
+            0.0025,
+            0.0025,
+            0.0025
+          ]
+        }
+      },
+      "per_seed_pass": [
+        false,
+        false,
+        false
+      ],
+      "pass_rate": 0.0,
+      "pass": false,
+      "wall_s_mean": 0.3716574666662685
+    }
+  },
+  "rat_level_v1": {
+    "rat_tests_passed": [],
+    "rat_tests_run": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "claim": false
+  },
+  "wall_s_total": 6.697464499997295,
+  "command": "python -m benchmarks.run --agent smell --tests 1 2 3 4 5 6 7 8 --seeds 3 --quick"
+}

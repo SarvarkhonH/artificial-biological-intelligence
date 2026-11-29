@@ -1,0 +1,112 @@
+{
+  "experiment": "learnability_diagnosis",
+  "created": "20261129-100717",
+  "git_commit": "1dbf49f646038f712a0aab404f94f0167889552a",
+  "config": {
+    "deviation": "D1",
+    "jobs": [
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 210,
+        "setting": {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      },
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 211,
+        "setting": {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      },
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 212,
+        "setting": {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      },
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 210,
+        "setting": {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      },
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 211,
+        "setting": {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      },
+      {
+        "algo": "DQN",
+        "reward": "task",
+        "world": "easy",
+        "seed": 212,
+        "setting": {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        "budgets": [
+          20000,
+          40000,
+          60000,
+          80000,
+          100000
+        ]
+      }
+    ]
+  }
+}

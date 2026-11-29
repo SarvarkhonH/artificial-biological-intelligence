@@ -1,0 +1,17 @@
+{
+  "experiment": "abi_fix_pairs",
+  "created": "20261126-161025",
+  "git_commit": "245b01b7ba92fd9179d7ee26fcf2f98ee02ba036",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "only": [
+      "BA/F3_n8/external"
+    ],
+    "workers": 2,
+    "eval": false,
+    "tag": ""
+  }
+}

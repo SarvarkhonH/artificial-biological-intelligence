@@ -1,0 +1,82 @@
+[
+  {
+    "algo": "LIN",
+    "reward": "abi",
+    "world": "maze",
+    "seed": 900,
+    "setting": {
+      "alpha": 0.1
+    },
+    "budgets": [
+      5000
+    ],
+    "checkpoints": {
+      "5000": {
+        "faints_1k": 3.54,
+        "food_1k": 0.32,
+        "bumps_1k": 4.5,
+        "actions": [
+          0.01,
+          0.934,
+          0.01,
+          0.01,
+          0.036
+        ],
+        "finite": true
+      }
+    },
+    "untrained": null,
+    "wall_s": 4.104044499981683
+  },
+  {
+    "algo": "REF",
+    "world": "maze",
+    "seed": 900,
+    "random": {
+      "faints_1k": 3.38,
+      "food_1k": 0.62,
+      "bumps_1k": 142.54
+    },
+    "smell": {
+      "faints_1k": 1.56,
+      "food_1k": 2.14,
+      "bumps_1k": 2.62
+    },
+    "random_online_20k": {
+      "faints_1k": 3.2,
+      "food_1k": 0.7,
+      "bumps_1k": 142.75
+    },
+    "wall_s": 6.284058599965647
+  },
+  {
+    "algo": "DQN",
+    "reward": "abi",
+    "world": "maze",
+    "seed": 900,
+    "setting": {
+      "lr": 0.001,
+      "updates_per_step": 1.0
+    },
+    "budgets": [
+      5000
+    ],
+    "checkpoints": {
+      "5000": {
+        "faints_1k": 2.04,
+        "food_1k": 1.38,
+        "bumps_1k": 10.92,
+        "actions": [
+          0.018,
+          0.248,
+          0.249,
+          0.123,
+          0.362
+        ],
+        "finite": true
+      }
+    },
+    "untrained": null,
+    "wall_s": 19.351259300019592
+  }
+]

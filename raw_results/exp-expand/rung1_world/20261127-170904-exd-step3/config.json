@@ -1,0 +1,29 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261127-170904",
+  "git_commit": "37596383fd631a46ab6860ba3c9ad5b9593e65b1",
+  "config": {
+    "arms": [
+      "exd_intero",
+      "exd_frozen"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "exd-step3",
+    "set": []
+  }
+}

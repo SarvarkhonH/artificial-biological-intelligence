@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "seed": 213,
+      "learner": 14.08,
+      "random": 4.28
+    },
+    {
+      "seed": 214,
+      "learner": 15.74,
+      "random": 4.24
+    },
+    {
+      "seed": 215,
+      "learner": 19.62,
+      "random": 4.54
+    }
+  ],
+  "passes": true
+}

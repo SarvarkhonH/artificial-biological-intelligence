@@ -1,0 +1,184 @@
+P0.25 seed 100  faints/1k 3.75 (random 2.95)  food/1k 0.30  dominance 0.21  (184s)
+P0.25 seed 101  faints/1k 3.05 (random 3.10)  food/1k 0.65  dominance 0.20  (184s)
+P0.25 seed 103  faints/1k 3.00 (random 3.10)  food/1k 0.85  dominance 0.19  (186s)
+P0.25 seed 102  faints/1k 3.50 (random 2.90)  food/1k 0.55  dominance 0.19  (187s)
+P0.25 seed 104  faints/1k 3.55 (random 3.60)  food/1k 0.70  dominance 0.22  (184s)
+P0.25 seed 105  faints/1k 3.30 (random 3.20)  food/1k 0.60  dominance 0.19  (185s)
+P0.25 seed 106  faints/1k 3.20 (random 3.50)  food/1k 0.70  dominance 0.18  (178s)
+P0.25 seed 107  faints/1k 2.90 (random 2.65)  food/1k 0.90  dominance 0.21  (179s)
+P0.25 seed 108  faints/1k 2.95 (random 3.55)  food/1k 0.85  dominance 0.17  (185s)
+P0.25 seed 109  faints/1k 3.10 (random 3.20)  food/1k 0.90  dominance 0.18  (187s)
+P1    seed 100  faints/1k 2.85 (random 2.95)  food/1k 0.95  dominance 0.23  (189s)
+P1    seed 101  faints/1k 2.90 (random 3.10)  food/1k 0.85  dominance 0.20  (190s)
+P1    seed 102  faints/1k 3.35 (random 2.90)  food/1k 0.60  dominance 0.19  (182s)
+P1    seed 103  faints/1k 3.15 (random 3.10)  food/1k 0.70  dominance 0.23  (182s)
+P1    seed 104  faints/1k 3.15 (random 3.60)  food/1k 0.80  dominance 0.21  (214s)
+P1    seed 105  faints/1k 3.70 (random 3.20)  food/1k 0.50  dominance 0.21  (215s)
+P1    seed 106  faints/1k 3.30 (random 3.50)  food/1k 0.70  dominance 0.21  (219s)
+P1    seed 107  faints/1k 3.00 (random 2.65)  food/1k 0.70  dominance 0.19  (219s)
+P1    seed 108  faints/1k 3.45 (random 3.55)  food/1k 0.45  dominance 0.22  (208s)
+P1    seed 109  faints/1k 2.50 (random 3.20)  food/1k 1.50  dominance 0.25  (208s)
+P3    seed 100  faints/1k 2.70 (random 2.95)  food/1k 1.05  dominance 0.33  (191s)
+P3    seed 101  faints/1k 2.80 (random 3.10)  food/1k 1.00  dominance 0.24  (192s)
+P3    seed 102  faints/1k 3.35 (random 2.90)  food/1k 0.75  dominance 0.26  (200s)
+P3    seed 103  faints/1k 2.75 (random 3.10)  food/1k 1.10  dominance 0.31  (200s)
+P3    seed 104  faints/1k 2.85 (random 3.60)  food/1k 0.95  dominance 0.29  (202s)
+P3    seed 105  faints/1k 3.05 (random 3.20)  food/1k 0.75  dominance 0.25  (204s)
+P3    seed 106  faints/1k 2.95 (random 3.50)  food/1k 0.85  dominance 0.29  (185s)
+P3    seed 107  faints/1k 2.45 (random 2.65)  food/1k 1.30  dominance 0.28  (185s)
+P3    seed 108  faints/1k 2.80 (random 3.55)  food/1k 0.90  dominance 0.29  (173s)
+P3    seed 109  faints/1k 2.10 (random 3.20)  food/1k 1.85  dominance 0.29  (172s)
+P6    seed 100  faints/1k 3.00 (random 2.95)  food/1k 0.90  dominance 0.44  (178s)
+P6    seed 101  faints/1k 2.85 (random 3.10)  food/1k 0.95  dominance 0.47  (180s)
+P6    seed 102  faints/1k 2.45 (random 2.90)  food/1k 1.30  dominance 0.42  (201s)
+P6    seed 103  faints/1k 2.80 (random 3.10)  food/1k 0.95  dominance 0.42  (202s)
+P6    seed 104  faints/1k 3.20 (random 3.60)  food/1k 0.75  dominance 0.38  (187s)
+P6    seed 105  faints/1k 2.80 (random 3.20)  food/1k 0.95  dominance 0.44  (186s)
+P6    seed 106  faints/1k 3.05 (random 3.50)  food/1k 0.75  dominance 0.35  (174s)
+P6    seed 107  faints/1k 2.00 (random 2.65)  food/1k 1.65  dominance 0.42  (175s)
+P6    seed 108  faints/1k 3.35 (random 3.55)  food/1k 0.55  dominance 0.40  (174s)
+P6    seed 109  faints/1k 3.45 (random 3.20)  food/1k 0.45  dominance 0.41  (174s)
+C:\Users\USER\Desktop\abi-wt-expand\results\innate_step1\20261128-172623-step1
+{
+ "rows": {
+  "0.25": {
+   "faints": [
+    3.75,
+    3.0500000000000003,
+    3.5,
+    3.0,
+    3.5500000000000003,
+    3.3000000000000003,
+    3.2,
+    2.9000000000000004,
+    2.95,
+    3.1
+   ],
+   "random": [
+    2.95,
+    3.1,
+    2.9000000000000004,
+    3.1,
+    3.6,
+    3.2,
+    3.5,
+    2.6500000000000004,
+    3.5500000000000003,
+    3.2
+   ],
+   "wins": 6,
+   "mean": 3.2299999999999995,
+   "mean_diff": 0.05499999999999998,
+   "food": 0.7,
+   "dominance": 0.1934278634415001,
+   "bumps": 149.41,
+   "off_faints": 3.3899999999999997,
+   "off_wins": 3
+  },
+  "1": {
+   "faints": [
+    2.85,
+    2.9000000000000004,
+    3.35,
+    3.1500000000000004,
+    3.1500000000000004,
+    3.7,
+    3.3000000000000003,
+    3.0,
+    3.45,
+    2.5
+   ],
+   "random": [
+    2.95,
+    3.1,
+    2.9000000000000004,
+    3.1,
+    3.6,
+    3.2,
+    3.5,
+    2.6500000000000004,
+    3.5500000000000003,
+    3.2
+   ],
+   "wins": 6,
+   "mean": 3.1350000000000002,
+   "mean_diff": -0.039999999999999994,
+   "food": 0.7750000000000001,
+   "dominance": 0.21375867827856165,
+   "bumps": 151.52,
+   "off_faints": 3.28,
+   "off_wins": 5
+  },
+  "3": {
+   "faints": [
+    2.7,
+    2.8000000000000003,
+    3.35,
+    2.75,
+    2.85,
+    3.0500000000000003,
+    2.95,
+    2.45,
+    2.8000000000000003,
+    2.1
+   ],
+   "random": [
+    2.95,
+    3.1,
+    2.9000000000000004,
+    3.1,
+    3.6,
+    3.2,
+    3.5,
+    2.6500000000000004,
+    3.5500000000000003,
+    3.2
+   ],
+   "wins": 9,
+   "mean": 2.7800000000000002,
+   "mean_diff": -0.395,
+   "food": 1.05,
+   "dominance": 0.2837061058408862,
+   "bumps": 148.54999999999998,
+   "off_faints": 3.1100000000000003,
+   "off_wins": 6
+  },
+  "6": {
+   "faints": [
+    3.0,
+    2.85,
+    2.45,
+    2.8000000000000003,
+    3.2,
+    2.8000000000000003,
+    3.0500000000000003,
+    2.0,
+    3.35,
+    3.45
+   ],
+   "random": [
+    2.95,
+    3.1,
+    2.9000000000000004,
+    3.1,
+    3.6,
+    3.2,
+    3.5,
+    2.6500000000000004,
+    3.5500000000000003,
+    3.2
+   ],
+   "wins": 8,
+   "mean": 2.895,
+   "mean_diff": -0.28,
+   "food": 0.9199999999999999,
+   "dominance": 0.4141922521770445,
+   "bumps": 149.01,
+   "off_faints": 2.8150000000000004,
+   "off_wins": 7
+  }
+ },
+ "chosen": 3.0,
+ "steps_2_3_run": true,
+ "chosen_dominance_above_0_90": false
+}

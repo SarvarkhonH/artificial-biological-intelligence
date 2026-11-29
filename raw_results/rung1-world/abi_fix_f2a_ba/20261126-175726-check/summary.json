@@ -1,0 +1,68 @@
+{
+  "BA/base/external": {
+    "n": 2,
+    "learn": {
+      "mean": 0.565,
+      "median": 0.565,
+      "per_seed": [
+        0.5,
+        0.63
+      ],
+      "at_criterion": 0,
+      "rewards_mean": 517.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null,
+        null
+      ]
+    },
+    "reversal": {
+      "mean": 0.535,
+      "median": 0.535,
+      "per_seed": [
+        0.56,
+        0.51
+      ],
+      "at_criterion": 0,
+      "rewards_mean": 528.5,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null,
+        null
+      ]
+    }
+  },
+  "BA/F2a_j2/external": {
+    "n": 2,
+    "learn": {
+      "mean": 0.46499999999999997,
+      "median": 0.46499999999999997,
+      "per_seed": [
+        0.44,
+        0.49
+      ],
+      "at_criterion": 0,
+      "rewards_mean": 481.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null,
+        null
+      ]
+    },
+    "reversal": {
+      "mean": 0.54,
+      "median": 0.54,
+      "per_seed": [
+        0.49,
+        0.59
+      ],
+      "at_criterion": 0,
+      "rewards_mean": 518.5,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null,
+        null
+      ]
+    }
+  }
+}

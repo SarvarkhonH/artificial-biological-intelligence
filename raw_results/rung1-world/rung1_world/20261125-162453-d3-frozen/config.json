@@ -1,0 +1,33 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-162453",
+  "git_commit": "207c320428f7b9a495a2ab49655ada7b15c4d291",
+  "config": {
+    "arms": [
+      "abi_frozen"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "d3-frozen",
+    "set": [
+      "motor_bias=1.5",
+      "motor_sigma=0.5",
+      "motor_sigma_pool=5",
+      "w_inh=3"
+    ]
+  }
+}

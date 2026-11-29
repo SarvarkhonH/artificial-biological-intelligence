@@ -1,0 +1,27 @@
+{
+  "experiment": "abi_operant",
+  "created": "20261125-120004",
+  "git_commit": "8acc2cea1bf167e6c216b7bbaff8f1abddadc27e",
+  "config": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103
+    ],
+    "arms": [
+      "on"
+    ],
+    "workers": 2,
+    "eval": false,
+    "set": [
+      "a_minus=0",
+      "da_tonic=0",
+      "tau_c=200",
+      "baseline_tau=20",
+      "da_fixed=0.1",
+      "da_food=5"
+    ],
+    "tag": "tune"
+  }
+}

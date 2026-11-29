@@ -1,0 +1,21 @@
+{
+  "experiment": "abi_pavlov",
+  "created": "20261124-124745",
+  "git_commit": "b5bf1b498e9be288730349b2e57b302e9d32ba03",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "arms": [
+      "paired",
+      "unpaired",
+      "no_dopamine",
+      "sated",
+      "no_tonic"
+    ],
+    "trials": 60,
+    "workers": 2
+  }
+}

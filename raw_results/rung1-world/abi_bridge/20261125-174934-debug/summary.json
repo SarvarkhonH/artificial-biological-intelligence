@@ -1,0 +1,2252 @@
+{
+  "base/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.99,
+      "per_seed": [
+        0.99
+      ],
+      "at_criterion": 1,
+      "final_mean": 1.0,
+      "rewards_mean": 974.0,
+      "n_correct_mean": 974.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.76,
+        0.96,
+        0.98,
+        0.96,
+        0.96,
+        0.98,
+        0.98,
+        0.98,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98,
+        1.0,
+        1.0,
+        0.98,
+        0.98,
+        0.98,
+        1.0
+      ]
+    },
+    "reversal": {
+      "mean": 0.99,
+      "per_seed": [
+        0.99
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.98,
+      "rewards_mean": 936.0,
+      "n_correct_mean": 936.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.28,
+        0.82,
+        0.86,
+        0.92,
+        0.96,
+        0.98,
+        0.98,
+        1.0,
+        0.94,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98
+      ]
+    }
+  },
+  "base/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 492.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 504.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F1_p0.5/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.87,
+      "per_seed": [
+        0.87
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.86,
+      "rewards_mean": 396.0,
+      "n_correct_mean": 792.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.48,
+        0.8,
+        0.76,
+        0.84,
+        0.74,
+        0.78,
+        0.72,
+        0.82,
+        0.7,
+        0.78,
+        0.72,
+        0.84,
+        0.9,
+        0.76,
+        0.72,
+        0.88,
+        0.94,
+        0.92,
+        0.88,
+        0.86
+      ]
+    },
+    "reversal": {
+      "mean": 0.8,
+      "per_seed": [
+        0.8
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.8,
+      "rewards_mean": 377.0,
+      "n_correct_mean": 783.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        250
+      ],
+      "curve_mean": [
+        0.24,
+        0.36,
+        0.76,
+        0.74,
+        0.92,
+        0.94,
+        0.78,
+        0.96,
+        0.92,
+        1.0,
+        0.94,
+        0.82,
+        0.9,
+        0.8,
+        0.8,
+        0.72,
+        0.72,
+        0.74,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "F1_p0.5/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 246.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 254.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F1_p0.2/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.96,
+      "per_seed": [
+        0.96
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.96,
+      "rewards_mean": 163.0,
+      "n_correct_mean": 819.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        200
+      ],
+      "curve_mean": [
+        0.38,
+        0.52,
+        0.66,
+        0.82,
+        0.74,
+        0.84,
+        0.86,
+        0.82,
+        0.86,
+        0.8,
+        0.9,
+        0.82,
+        0.86,
+        0.92,
+        0.92,
+        0.94,
+        0.84,
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    "reversal": {
+      "mean": 0.76,
+      "per_seed": [
+        0.76
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.74,
+      "rewards_mean": 126.0,
+      "n_correct_mean": 650.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        550
+      ],
+      "curve_mean": [
+        0.14,
+        0.2,
+        0.24,
+        0.36,
+        0.46,
+        0.48,
+        0.66,
+        0.64,
+        0.7,
+        0.78,
+        0.88,
+        0.8,
+        0.9,
+        0.9,
+        0.94,
+        0.8,
+        0.78,
+        0.82,
+        0.78,
+        0.74
+      ]
+    }
+  },
+  "F1_p0.2/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 94.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 113.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F1_p0.05/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.76,
+      "per_seed": [
+        0.76
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.72,
+      "rewards_mean": 34.0,
+      "n_correct_mean": 592.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        950
+      ],
+      "curve_mean": [
+        0.42,
+        0.56,
+        0.46,
+        0.54,
+        0.58,
+        0.52,
+        0.58,
+        0.68,
+        0.56,
+        0.58,
+        0.58,
+        0.66,
+        0.46,
+        0.64,
+        0.66,
+        0.52,
+        0.62,
+        0.7,
+        0.8,
+        0.72
+      ]
+    },
+    "reversal": {
+      "mean": 0.65,
+      "per_seed": [
+        0.65
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.6,
+      "rewards_mean": 29.0,
+      "n_correct_mean": 497.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.28,
+        0.44,
+        0.44,
+        0.28,
+        0.26,
+        0.36,
+        0.4,
+        0.46,
+        0.42,
+        0.5,
+        0.5,
+        0.54,
+        0.6,
+        0.56,
+        0.64,
+        0.66,
+        0.78,
+        0.52,
+        0.7,
+        0.6
+      ]
+    }
+  },
+  "F1_p0.05/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 29.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 28.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2a_j1/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.94,
+      "per_seed": [
+        0.94
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.98,
+      "rewards_mean": 843.0,
+      "n_correct_mean": 844.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        150
+      ],
+      "curve_mean": [
+        0.52,
+        0.54,
+        0.8,
+        0.72,
+        0.68,
+        0.86,
+        0.84,
+        0.92,
+        0.82,
+        0.96,
+        0.88,
+        0.84,
+        0.9,
+        0.94,
+        0.98,
+        0.98,
+        0.9,
+        0.92,
+        0.9,
+        0.98
+      ]
+    },
+    "reversal": {
+      "mean": 0.84,
+      "per_seed": [
+        0.84
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.9,
+      "rewards_mean": 643.0,
+      "n_correct_mean": 643.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        500
+      ],
+      "curve_mean": [
+        0.2,
+        0.34,
+        0.58,
+        0.7,
+        0.5,
+        0.4,
+        0.6,
+        0.5,
+        0.68,
+        0.82,
+        0.8,
+        0.82,
+        0.7,
+        0.7,
+        0.78,
+        0.68,
+        0.62,
+        0.76,
+        0.78,
+        0.9
+      ]
+    }
+  },
+  "F2a_j1/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 491.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 504.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2a_j2/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.97,
+      "per_seed": [
+        0.97
+      ],
+      "at_criterion": 1,
+      "final_mean": 1.0,
+      "rewards_mean": 625.0,
+      "n_correct_mean": 627.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        750
+      ],
+      "curve_mean": [
+        0.36,
+        0.34,
+        0.54,
+        0.48,
+        0.28,
+        0.4,
+        0.48,
+        0.64,
+        0.66,
+        0.5,
+        0.54,
+        0.58,
+        0.56,
+        0.74,
+        0.88,
+        0.78,
+        0.9,
+        0.94,
+        0.94,
+        1.0
+      ]
+    },
+    "reversal": {
+      "mean": 0.83,
+      "per_seed": [
+        0.83
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.8,
+      "rewards_mean": 758.0,
+      "n_correct_mean": 756.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        250
+      ],
+      "curve_mean": [
+        0.18,
+        0.46,
+        0.44,
+        0.72,
+        0.92,
+        0.98,
+        0.92,
+        0.88,
+        0.92,
+        0.92,
+        0.74,
+        0.84,
+        0.94,
+        0.94,
+        0.82,
+        0.62,
+        0.46,
+        0.76,
+        0.86,
+        0.8
+      ]
+    }
+  },
+  "F2a_j2/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 491.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 504.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2a_j5/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.43,
+      "per_seed": [
+        0.43
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.4,
+      "rewards_mean": 495.0,
+      "n_correct_mean": 497.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.34,
+        0.42,
+        0.48,
+        0.56,
+        0.32,
+        0.4,
+        0.28,
+        0.26,
+        0.36,
+        0.36,
+        0.68,
+        0.7,
+        0.7,
+        0.78,
+        0.56,
+        0.66,
+        0.6,
+        0.62,
+        0.46,
+        0.4
+      ]
+    },
+    "reversal": {
+      "mean": 0.64,
+      "per_seed": [
+        0.64
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.6,
+      "rewards_mean": 624.0,
+      "n_correct_mean": 626.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        150
+      ],
+      "curve_mean": [
+        0.78,
+        0.66,
+        0.8,
+        0.78,
+        0.76,
+        0.66,
+        0.64,
+        0.64,
+        0.78,
+        0.6,
+        0.5,
+        0.46,
+        0.52,
+        0.52,
+        0.46,
+        0.52,
+        0.7,
+        0.46,
+        0.68,
+        0.6
+      ]
+    }
+  },
+  "F2a_j5/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 490.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 503.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2b_k2/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.87,
+      "per_seed": [
+        0.87
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.9,
+      "rewards_mean": 335.0,
+      "n_correct_mean": 770.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.52,
+        0.82,
+        0.8,
+        0.9,
+        0.72,
+        0.78,
+        0.68,
+        0.72,
+        0.8,
+        0.84,
+        0.86,
+        0.82,
+        0.76,
+        0.66,
+        0.66,
+        0.78,
+        0.7,
+        0.84,
+        0.84,
+        0.9
+      ]
+    },
+    "reversal": {
+      "mean": 0.97,
+      "per_seed": [
+        0.97
+      ],
+      "at_criterion": 1,
+      "final_mean": 1.0,
+      "rewards_mean": 377.0,
+      "n_correct_mean": 809.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        350
+      ],
+      "curve_mean": [
+        0.22,
+        0.24,
+        0.46,
+        0.58,
+        0.7,
+        0.78,
+        0.84,
+        0.92,
+        0.86,
+        0.94,
+        1.0,
+        0.9,
+        0.96,
+        0.96,
+        0.96,
+        0.92,
+        1.0,
+        1.0,
+        0.94,
+        1.0
+      ]
+    }
+  },
+  "F2b_k2/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 161.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 168.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2b_k3/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.74,
+      "per_seed": [
+        0.74
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.72,
+      "rewards_mean": 187.0,
+      "n_correct_mean": 747.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        300
+      ],
+      "curve_mean": [
+        0.5,
+        0.62,
+        0.72,
+        0.64,
+        0.58,
+        0.86,
+        0.84,
+        0.78,
+        0.74,
+        1.0,
+        0.9,
+        0.82,
+        0.72,
+        0.72,
+        0.78,
+        0.68,
+        0.8,
+        0.76,
+        0.76,
+        0.72
+      ]
+    },
+    "reversal": {
+      "mean": 0.98,
+      "per_seed": [
+        0.98
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.98,
+      "rewards_mean": 172.0,
+      "n_correct_mean": 685.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        600
+      ],
+      "curve_mean": [
+        0.4,
+        0.42,
+        0.28,
+        0.34,
+        0.32,
+        0.38,
+        0.32,
+        0.64,
+        0.64,
+        0.74,
+        0.78,
+        0.88,
+        0.96,
+        0.82,
+        0.88,
+        0.96,
+        0.98,
+        1.0,
+        0.98,
+        0.98
+      ]
+    }
+  },
+  "F2b_k3/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 73.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 81.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F2b_k5/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.7,
+      "per_seed": [
+        0.7
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.76,
+      "rewards_mean": 56.0,
+      "n_correct_mean": 672.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        900
+      ],
+      "curve_mean": [
+        0.4,
+        0.52,
+        0.5,
+        0.68,
+        0.62,
+        0.62,
+        0.6,
+        0.64,
+        0.72,
+        0.74,
+        0.76,
+        0.78,
+        0.76,
+        0.7,
+        0.76,
+        0.74,
+        0.7,
+        0.8,
+        0.64,
+        0.76
+      ]
+    },
+    "reversal": {
+      "mean": 0.29,
+      "per_seed": [
+        0.29
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 0.0,
+      "n_correct_mean": 272.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.24,
+        0.16,
+        0.2,
+        0.36,
+        0.32,
+        0.22,
+        0.3,
+        0.3,
+        0.38,
+        0.32,
+        0.34,
+        0.2,
+        0.24,
+        0.34,
+        0.26,
+        0.22,
+        0.2,
+        0.26,
+        0.24,
+        0.34
+      ]
+    }
+  },
+  "F2b_k5/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 17.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 21.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F3_n0/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.99,
+      "per_seed": [
+        0.99
+      ],
+      "at_criterion": 1,
+      "final_mean": 1.0,
+      "rewards_mean": 974.0,
+      "n_correct_mean": 974.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.76,
+        0.96,
+        0.98,
+        0.96,
+        0.96,
+        0.98,
+        0.98,
+        0.98,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98,
+        1.0,
+        1.0,
+        0.98,
+        0.98,
+        0.98,
+        1.0
+      ]
+    },
+    "reversal": {
+      "mean": 0.99,
+      "per_seed": [
+        0.99
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.98,
+      "rewards_mean": 936.0,
+      "n_correct_mean": 936.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        100
+      ],
+      "curve_mean": [
+        0.28,
+        0.82,
+        0.86,
+        0.92,
+        0.96,
+        0.98,
+        0.98,
+        1.0,
+        0.94,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98
+      ]
+    }
+  },
+  "F3_n0/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.42,
+      "per_seed": [
+        0.42
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.34,
+      "rewards_mean": 492.0,
+      "n_correct_mean": 492.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.4,
+        0.58,
+        0.54,
+        0.44,
+        0.6,
+        0.5,
+        0.5,
+        0.54,
+        0.52,
+        0.44,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.54,
+        0.42,
+        0.5,
+        0.46,
+        0.5,
+        0.34
+      ]
+    },
+    "reversal": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 504.0,
+      "n_correct_mean": 504.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.6,
+        0.4,
+        0.52,
+        0.6,
+        0.48,
+        0.44,
+        0.46,
+        0.58,
+        0.52,
+        0.48,
+        0.5,
+        0.44,
+        0.54,
+        0.46,
+        0.48,
+        0.52,
+        0.58,
+        0.52,
+        0.48
+      ]
+    }
+  },
+  "F3_n8/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.68,
+      "per_seed": [
+        0.68
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.62,
+      "rewards_mean": 568.0,
+      "n_correct_mean": 568.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.48,
+        0.38,
+        0.44,
+        0.54,
+        0.56,
+        0.6,
+        0.72,
+        0.56,
+        0.64,
+        0.52,
+        0.42,
+        0.48,
+        0.52,
+        0.58,
+        0.64,
+        0.54,
+        0.7,
+        0.68,
+        0.74,
+        0.62
+      ]
+    },
+    "reversal": {
+      "mean": 0.63,
+      "per_seed": [
+        0.63
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.64,
+      "rewards_mean": 522.0,
+      "n_correct_mean": 522.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.36,
+        0.52,
+        0.5,
+        0.42,
+        0.4,
+        0.36,
+        0.6,
+        0.4,
+        0.6,
+        0.48,
+        0.46,
+        0.5,
+        0.56,
+        0.46,
+        0.52,
+        0.64,
+        0.64,
+        0.76,
+        0.62,
+        0.64
+      ]
+    }
+  },
+  "F3_n8/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.46,
+      "per_seed": [
+        0.46
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.38,
+      "rewards_mean": 514.0,
+      "n_correct_mean": 514.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.62,
+        0.62,
+        0.56,
+        0.58,
+        0.56,
+        0.52,
+        0.58,
+        0.46,
+        0.4,
+        0.46,
+        0.5,
+        0.5,
+        0.48,
+        0.54,
+        0.42,
+        0.54,
+        0.46,
+        0.56,
+        0.54,
+        0.38
+      ]
+    },
+    "reversal": {
+      "mean": 0.56,
+      "per_seed": [
+        0.56
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.64,
+      "rewards_mean": 521.0,
+      "n_correct_mean": 521.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.6,
+        0.54,
+        0.4,
+        0.46,
+        0.52,
+        0.54,
+        0.68,
+        0.56,
+        0.5,
+        0.36,
+        0.62,
+        0.6,
+        0.52,
+        0.58,
+        0.48,
+        0.4,
+        0.42,
+        0.52,
+        0.48,
+        0.64
+      ]
+    }
+  },
+  "F3_n32/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.54,
+      "per_seed": [
+        0.54
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.54,
+      "rewards_mean": 515.0,
+      "n_correct_mean": 515.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.54,
+        0.46,
+        0.5,
+        0.58,
+        0.42,
+        0.58,
+        0.58,
+        0.52,
+        0.46,
+        0.56,
+        0.34,
+        0.52,
+        0.6,
+        0.46,
+        0.46,
+        0.52,
+        0.62,
+        0.5,
+        0.54,
+        0.54
+      ]
+    },
+    "reversal": {
+      "mean": 0.52,
+      "per_seed": [
+        0.52
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.52,
+      "rewards_mean": 510.0,
+      "n_correct_mean": 510.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.52,
+        0.42,
+        0.54,
+        0.46,
+        0.42,
+        0.56,
+        0.58,
+        0.54,
+        0.58,
+        0.5,
+        0.54,
+        0.58,
+        0.58,
+        0.5,
+        0.52,
+        0.46,
+        0.46,
+        0.4,
+        0.52,
+        0.52
+      ]
+    }
+  },
+  "F3_n32/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.55,
+      "per_seed": [
+        0.55
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.62,
+      "rewards_mean": 502.0,
+      "n_correct_mean": 502.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.38,
+        0.5,
+        0.54,
+        0.5,
+        0.5,
+        0.56,
+        0.44,
+        0.5,
+        0.52,
+        0.54,
+        0.54,
+        0.5,
+        0.46,
+        0.54,
+        0.4,
+        0.56,
+        0.42,
+        0.54,
+        0.48,
+        0.62
+      ]
+    },
+    "reversal": {
+      "mean": 0.51,
+      "per_seed": [
+        0.51
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.42,
+      "rewards_mean": 482.0,
+      "n_correct_mean": 482.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.38,
+        0.52,
+        0.42,
+        0.54,
+        0.54,
+        0.56,
+        0.58,
+        0.44,
+        0.5,
+        0.42,
+        0.5,
+        0.52,
+        0.4,
+        0.48,
+        0.42,
+        0.42,
+        0.58,
+        0.4,
+        0.6,
+        0.42
+      ]
+    }
+  },
+  "F3_n128/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.48,
+      "per_seed": [
+        0.48
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.52,
+      "rewards_mean": 484.0,
+      "n_correct_mean": 484.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.46,
+        0.5,
+        0.32,
+        0.46,
+        0.42,
+        0.46,
+        0.58,
+        0.54,
+        0.42,
+        0.44,
+        0.52,
+        0.46,
+        0.44,
+        0.56,
+        0.5,
+        0.58,
+        0.58,
+        0.48,
+        0.44,
+        0.52
+      ]
+    },
+    "reversal": {
+      "mean": 0.55,
+      "per_seed": [
+        0.55
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.52,
+      "rewards_mean": 521.0,
+      "n_correct_mean": 521.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.54,
+        0.48,
+        0.5,
+        0.64,
+        0.54,
+        0.52,
+        0.44,
+        0.52,
+        0.52,
+        0.4,
+        0.54,
+        0.46,
+        0.5,
+        0.56,
+        0.56,
+        0.5,
+        0.62,
+        0.48,
+        0.58,
+        0.52
+      ]
+    }
+  },
+  "F3_n128/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.5,
+      "per_seed": [
+        0.5
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.48,
+      "rewards_mean": 520.0,
+      "n_correct_mean": 520.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.54,
+        0.5,
+        0.5,
+        0.56,
+        0.58,
+        0.54,
+        0.54,
+        0.5,
+        0.52,
+        0.52,
+        0.6,
+        0.6,
+        0.52,
+        0.44,
+        0.44,
+        0.48,
+        0.52,
+        0.5,
+        0.52,
+        0.48
+      ]
+    },
+    "reversal": {
+      "mean": 0.52,
+      "per_seed": [
+        0.52
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.52,
+      "rewards_mean": 515.0,
+      "n_correct_mean": 515.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.56,
+        0.46,
+        0.48,
+        0.48,
+        0.54,
+        0.52,
+        0.4,
+        0.44,
+        0.38,
+        0.5,
+        0.48,
+        0.52,
+        0.6,
+        0.66,
+        0.6,
+        0.6,
+        0.58,
+        0.46,
+        0.52,
+        0.52
+      ]
+    }
+  },
+  "F4_m5/external": {
+    "n": 1,
+    "learn": {
+      "mean": 0.89,
+      "per_seed": [
+        0.89
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.88,
+      "rewards_mean": 766.0,
+      "n_correct_mean": 766.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        400
+      ],
+      "curve_mean": [
+        0.24,
+        0.56,
+        0.7,
+        0.48,
+        0.52,
+        0.78,
+        0.58,
+        0.8,
+        0.9,
+        0.8,
+        0.84,
+        0.9,
+        0.92,
+        0.94,
+        0.86,
+        0.92,
+        0.9,
+        0.9,
+        0.9,
+        0.88
+      ]
+    },
+    "reversal": {
+      "mean": 0.94,
+      "per_seed": [
+        0.94
+      ],
+      "at_criterion": 1,
+      "final_mean": 0.9,
+      "rewards_mean": 780.0,
+      "n_correct_mean": 780.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        350
+      ],
+      "curve_mean": [
+        0.14,
+        0.24,
+        0.5,
+        0.6,
+        0.66,
+        0.68,
+        0.94,
+        0.8,
+        0.92,
+        0.88,
+        0.84,
+        0.96,
+        0.92,
+        0.98,
+        0.84,
+        0.96,
+        0.92,
+        0.94,
+        0.98,
+        0.9
+      ]
+    }
+  },
+  "F4_m5/off": {
+    "n": 1,
+    "learn": {
+      "mean": 0.23,
+      "per_seed": [
+        0.23
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.3,
+      "rewards_mean": 217.0,
+      "n_correct_mean": 217.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.16,
+        0.22,
+        0.2,
+        0.34,
+        0.18,
+        0.18,
+        0.22,
+        0.3,
+        0.18,
+        0.28,
+        0.16,
+        0.16,
+        0.2,
+        0.26,
+        0.24,
+        0.16,
+        0.16,
+        0.28,
+        0.16,
+        0.3
+      ]
+    },
+    "reversal": {
+      "mean": 0.26,
+      "per_seed": [
+        0.26
+      ],
+      "at_criterion": 0,
+      "final_mean": 0.26,
+      "rewards_mean": 205.0,
+      "n_correct_mean": 205.0,
+      "holds_at_end": 0,
+      "trials_to_criterion": [
+        null
+      ],
+      "curve_mean": [
+        0.24,
+        0.3,
+        0.12,
+        0.28,
+        0.2,
+        0.2,
+        0.2,
+        0.1,
+        0.16,
+        0.18,
+        0.14,
+        0.26,
+        0.14,
+        0.3,
+        0.24,
+        0.22,
+        0.12,
+        0.18,
+        0.26,
+        0.26
+      ]
+    }
+  }
+}

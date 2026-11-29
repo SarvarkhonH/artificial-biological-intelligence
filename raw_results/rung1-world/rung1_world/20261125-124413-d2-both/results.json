@@ -1,0 +1,1482 @@
+[
+  {
+    "arm": "abi_intero",
+    "seed": 100,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 708,
+          "hazard_steps": 105
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 763,
+          "hazard_steps": 16
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 758,
+          "hazard_steps": 47
+        },
+        {
+          "faints": 18,
+          "food": 1,
+          "bumps": 794,
+          "hazard_steps": 15
+        }
+      ],
+      "faints": 69,
+      "food": 11,
+      "random_faints": 59,
+      "random_food": 17,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5622540,
+          "synaptic_events": 271137900,
+          "rate_hz_per_neuron": 18.791911764705883
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 1.6285306769451025,
+        "w_frac_at_max": 0.021743827160493827,
+        "actions": [
+          4074,
+          4056,
+          3957,
+          3896,
+          4017
+        ],
+        "motor_spikes_per_step": 145.55805,
+        "winner_share": 0.21760905700509178,
+        "da_pos": 205.63221524201307,
+        "da_neg": -209.87325841155888
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 715,
+          "hazard_steps": 61
+        },
+        {
+          "faints": 18,
+          "food": 3,
+          "bumps": 698,
+          "hazard_steps": 29
+        },
+        {
+          "faints": 18,
+          "food": 1,
+          "bumps": 766,
+          "hazard_steps": 8
+        },
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 662,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 72,
+      "food": 8,
+      "random_faints": 60,
+      "random_food": 18,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 11176535,
+          "synaptic_events": 538838400,
+          "rate_hz_per_neuron": 18.677364639037435
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.6076626321811682,
+        "w_frac_at_max": 0.09160493827160494,
+        "actions": [
+          7989,
+          8024,
+          7978,
+          7935,
+          8074
+        ],
+        "motor_spikes_per_step": 144.703775,
+        "winner_share": 0.2175905569844325,
+        "da_pos": 376.7480614327612,
+        "da_neg": -380.3901370993097
+      }
+    },
+    "wall_s": 63.05229429999599,
+    "rates": {
+      "faints_per_1k_on": 3.45,
+      "food_per_1k_on": 0.55,
+      "random_faints_per_1k_on": 2.95,
+      "faints_q_on": [
+        3.8000000000000003,
+        3.2,
+        3.2,
+        3.6
+      ],
+      "food_q_on": [
+        0.2,
+        0.8,
+        1.0,
+        0.2
+      ],
+      "faints_per_1k_off": 3.6,
+      "food_per_1k_off": 0.4,
+      "random_faints_per_1k_off": 3.0,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.6,
+        3.6,
+        3.4000000000000004
+      ],
+      "food_q_off": [
+        0.4,
+        0.6000000000000001,
+        0.2,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 101,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 10,
+          "food": 6,
+          "bumps": 762,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 676,
+          "hazard_steps": 46
+        },
+        {
+          "faints": 13,
+          "food": 7,
+          "bumps": 749,
+          "hazard_steps": 3
+        },
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 761,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 57,
+      "food": 18,
+      "random_faints": 62,
+      "random_food": 13,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5061165,
+          "synaptic_events": 269376800,
+          "rate_hz_per_neuron": 16.915658422459895
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 1.223411253650317,
+        "w_frac_at_max": 0.0,
+        "actions": [
+          4037,
+          3936,
+          4012,
+          3968,
+          4047
+        ],
+        "motor_spikes_per_step": 118.36985,
+        "winner_share": 0.22148460946769807,
+        "da_pos": 150.96291292444195,
+        "da_neg": -155.01898068569704
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 753,
+          "hazard_steps": 94
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 703,
+          "hazard_steps": 9
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 718,
+          "hazard_steps": 41
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 710,
+          "hazard_steps": 27
+        }
+      ],
+      "faints": 68,
+      "food": 13,
+      "random_faints": 65,
+      "random_food": 12,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 10895738,
+          "synaptic_events": 536420400,
+          "rate_hz_per_neuron": 18.20811831550802
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.240471946070972,
+        "w_frac_at_max": 0.4512037037037037,
+        "actions": [
+          8017,
+          7949,
+          7966,
+          7998,
+          8070
+        ],
+        "motor_spikes_per_step": 138.28835,
+        "winner_share": 0.21843217451072341,
+        "da_pos": 349.55328919269573,
+        "da_neg": -354.2785645223153
+      }
+    },
+    "wall_s": 62.75129639999068,
+    "rates": {
+      "faints_per_1k_on": 2.85,
+      "food_per_1k_on": 0.9,
+      "random_faints_per_1k_on": 3.1,
+      "faints_q_on": [
+        2.0,
+        3.4000000000000004,
+        2.6,
+        3.4000000000000004
+      ],
+      "food_q_on": [
+        1.2000000000000002,
+        0.6000000000000001,
+        1.4000000000000001,
+        0.4
+      ],
+      "faints_per_1k_off": 3.4000000000000004,
+      "food_per_1k_off": 0.65,
+      "random_faints_per_1k_off": 3.25,
+      "faints_q_off": [
+        3.2,
+        3.8000000000000003,
+        3.4000000000000004,
+        3.2
+      ],
+      "food_q_off": [
+        1.0,
+        0.2,
+        0.8,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 102,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 0,
+          "bumps": 712,
+          "hazard_steps": 88
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 754,
+          "hazard_steps": 33
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 780,
+          "hazard_steps": 22
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 677,
+          "hazard_steps": 39
+        }
+      ],
+      "faints": 72,
+      "food": 8,
+      "random_faints": 58,
+      "random_food": 18,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5770825,
+          "synaptic_events": 274325200,
+          "rate_hz_per_neuron": 19.287516711229948
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.237288608615885,
+        "w_frac_at_max": 0.6164660493827161,
+        "actions": [
+          3961,
+          4010,
+          4003,
+          3994,
+          4032
+        ],
+        "motor_spikes_per_step": 151.37865,
+        "winner_share": 0.21703655039861963,
+        "da_pos": 201.8455897065921,
+        "da_neg": -206.16255960741253
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 751,
+          "hazard_steps": 27
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 707,
+          "hazard_steps": 15
+        },
+        {
+          "faints": 18,
+          "food": 4,
+          "bumps": 761,
+          "hazard_steps": 81
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 720,
+          "hazard_steps": 43
+        }
+      ],
+      "faints": 68,
+      "food": 14,
+      "random_faints": 67,
+      "random_food": 12,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 11275844,
+          "synaptic_events": 546341800,
+          "rate_hz_per_neuron": 18.84332219251337
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.336279791704676,
+        "w_frac_at_max": 0.13782407407407407,
+        "actions": [
+          8001,
+          8053,
+          7999,
+          7948,
+          7999
+        ],
+        "motor_spikes_per_step": 145.31065,
+        "winner_share": 0.21759967352702642,
+        "da_pos": 399.9973037500788,
+        "da_neg": -404.43412665991275
+      }
+    },
+    "wall_s": 61.647463100001914,
+    "rates": {
+      "faints_per_1k_on": 3.6,
+      "food_per_1k_on": 0.4,
+      "random_faints_per_1k_on": 2.9000000000000004,
+      "faints_q_on": [
+        4.0,
+        3.6,
+        3.6,
+        3.2
+      ],
+      "food_q_on": [
+        0.0,
+        0.4,
+        0.4,
+        0.8
+      ],
+      "faints_per_1k_off": 3.4000000000000004,
+      "food_per_1k_off": 0.7000000000000001,
+      "random_faints_per_1k_off": 3.35,
+      "faints_q_off": [
+        3.4000000000000004,
+        3.6,
+        3.6,
+        3.0
+      ],
+      "food_q_off": [
+        0.6000000000000001,
+        0.4,
+        0.8,
+        1.0
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 103,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 1,
+          "bumps": 672,
+          "hazard_steps": 52
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 722,
+          "hazard_steps": 17
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 759,
+          "hazard_steps": 31
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 709,
+          "hazard_steps": 21
+        }
+      ],
+      "faints": 68,
+      "food": 10,
+      "random_faints": 62,
+      "random_food": 14,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5661901,
+          "synaptic_events": 274018600,
+          "rate_hz_per_neuron": 18.92346590909091
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.1107034063095713,
+        "w_frac_at_max": 0.015570987654320988,
+        "actions": [
+          3945,
+          4114,
+          3975,
+          3952,
+          4014
+        ],
+        "motor_spikes_per_step": 146.08575,
+        "winner_share": 0.21758316605144581,
+        "da_pos": 177.80986713527645,
+        "da_neg": -181.4511862718981
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 750,
+          "hazard_steps": 46
+        },
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 685,
+          "hazard_steps": 47
+        },
+        {
+          "faints": 18,
+          "food": 1,
+          "bumps": 724,
+          "hazard_steps": 2
+        },
+        {
+          "faints": 19,
+          "food": 3,
+          "bumps": 709,
+          "hazard_steps": 85
+        }
+      ],
+      "faints": 77,
+      "food": 6,
+      "random_faints": 66,
+      "random_food": 13,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 11410028,
+          "synaptic_events": 545431900,
+          "rate_hz_per_neuron": 19.067560160427806
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.869159241524831,
+        "w_frac_at_max": 0.7380246913580247,
+        "actions": [
+          7936,
+          8071,
+          7946,
+          8074,
+          7973
+        ],
+        "motor_spikes_per_step": 148.892725,
+        "winner_share": 0.21729453201961346,
+        "da_pos": 379.0258376619651,
+        "da_neg": -386.15968114204793
+      }
+    },
+    "wall_s": 63.10154930000135,
+    "rates": {
+      "faints_per_1k_on": 3.4000000000000004,
+      "food_per_1k_on": 0.5,
+      "random_faints_per_1k_on": 3.1,
+      "faints_q_on": [
+        3.4000000000000004,
+        3.4000000000000004,
+        3.4000000000000004,
+        3.4000000000000004
+      ],
+      "food_q_on": [
+        0.2,
+        0.6000000000000001,
+        0.6000000000000001,
+        0.6000000000000001
+      ],
+      "faints_per_1k_off": 3.85,
+      "food_per_1k_off": 0.30000000000000004,
+      "random_faints_per_1k_off": 3.3000000000000003,
+      "faints_q_off": [
+        3.8000000000000003,
+        4.2,
+        3.6,
+        3.8000000000000003
+      ],
+      "food_q_off": [
+        0.4,
+        0.0,
+        0.2,
+        0.6000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 104,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 13,
+          "food": 5,
+          "bumps": 714,
+          "hazard_steps": 57
+        },
+        {
+          "faints": 14,
+          "food": 5,
+          "bumps": 720,
+          "hazard_steps": 23
+        },
+        {
+          "faints": 16,
+          "food": 5,
+          "bumps": 733,
+          "hazard_steps": 43
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 690,
+          "hazard_steps": 51
+        }
+      ],
+      "faints": 59,
+      "food": 19,
+      "random_faints": 72,
+      "random_food": 13,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5536518,
+          "synaptic_events": 272520600,
+          "rate_hz_per_neuron": 18.504405080213903
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 3.6282720694254884,
+        "w_frac_at_max": 0.45998456790123454,
+        "actions": [
+          3967,
+          4006,
+          4026,
+          3970,
+          4031
+        ],
+        "motor_spikes_per_step": 140.5656,
+        "winner_share": 0.21814903504129032,
+        "da_pos": 190.11543149771168,
+        "da_neg": -201.65284514360897
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 1,
+          "bumps": 718,
+          "hazard_steps": 48
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 710,
+          "hazard_steps": 34
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 720,
+          "hazard_steps": 13
+        },
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 660,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 71,
+      "food": 9,
+      "random_faints": 71,
+      "random_food": 10,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 11154689,
+          "synaptic_events": 542604500,
+          "rate_hz_per_neuron": 18.640857286096256
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.0522651058722206,
+        "w_frac_at_max": 0.42941358024691356,
+        "actions": [
+          7926,
+          8047,
+          8019,
+          7992,
+          8016
+        ],
+        "motor_spikes_per_step": 143.2161,
+        "winner_share": 0.21772971055628523,
+        "da_pos": 365.781875004471,
+        "da_neg": -369.24667480613573
+      }
+    },
+    "wall_s": 62.95543539999926,
+    "rates": {
+      "faints_per_1k_on": 2.95,
+      "food_per_1k_on": 0.9500000000000001,
+      "random_faints_per_1k_on": 3.6,
+      "faints_q_on": [
+        2.6,
+        2.8000000000000003,
+        3.2,
+        3.2
+      ],
+      "food_q_on": [
+        1.0,
+        1.0,
+        1.0,
+        0.8
+      ],
+      "faints_per_1k_off": 3.5500000000000003,
+      "food_per_1k_off": 0.45,
+      "random_faints_per_1k_off": 3.5500000000000003,
+      "faints_q_off": [
+        4.0,
+        3.2,
+        3.6,
+        3.4000000000000004
+      ],
+      "food_q_off": [
+        0.2,
+        0.8,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 105,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 11,
+          "food": 5,
+          "bumps": 698,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 765,
+          "hazard_steps": 21
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 733,
+          "hazard_steps": 33
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 693,
+          "hazard_steps": 20
+        }
+      ],
+      "faints": 65,
+      "food": 11,
+      "random_faints": 64,
+      "random_food": 12,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5282298,
+          "synaptic_events": 273268000,
+          "rate_hz_per_neuron": 17.654739304812836
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 3.4266172835860726,
+        "w_frac_at_max": 0.16623456790123456,
+        "actions": [
+          3964,
+          3950,
+          4163,
+          3897,
+          4026
+        ],
+        "motor_spikes_per_step": 127.4809,
+        "winner_share": 0.22004982707213394,
+        "da_pos": 160.01133156218899,
+        "da_neg": -163.45902862870255
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 738,
+          "hazard_steps": 3
+        },
+        {
+          "faints": 18,
+          "food": 2,
+          "bumps": 775,
+          "hazard_steps": 33
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 773,
+          "hazard_steps": 26
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 737,
+          "hazard_steps": 54
+        }
+      ],
+      "faints": 71,
+      "food": 10,
+      "random_faints": 58,
+      "random_food": 16,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 10809938,
+          "synaptic_events": 544289400,
+          "rate_hz_per_neuron": 18.064735962566846
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.081670728112405,
+        "w_frac_at_max": 0.5462808641975309,
+        "actions": [
+          7968,
+          7928,
+          8137,
+          7844,
+          8123
+        ],
+        "motor_spikes_per_step": 134.1761,
+        "winner_share": 0.2190531696777593,
+        "da_pos": 343.6755184517102,
+        "da_neg": -347.5970821668519
+      }
+    },
+    "wall_s": 62.52027930000622,
+    "rates": {
+      "faints_per_1k_on": 3.25,
+      "food_per_1k_on": 0.55,
+      "random_faints_per_1k_on": 3.2,
+      "faints_q_on": [
+        2.2,
+        3.4000000000000004,
+        3.6,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        1.0,
+        0.6000000000000001,
+        0.4,
+        0.2
+      ],
+      "faints_per_1k_off": 3.5500000000000003,
+      "food_per_1k_off": 0.5,
+      "random_faints_per_1k_off": 2.9000000000000004,
+      "faints_q_off": [
+        3.6,
+        3.6,
+        3.2,
+        3.8000000000000003
+      ],
+      "food_q_off": [
+        0.4,
+        0.4,
+        0.8,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 106,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 16,
+          "food": 2,
+          "bumps": 751,
+          "hazard_steps": 14
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 719,
+          "hazard_steps": 28
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 708,
+          "hazard_steps": 39
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 732,
+          "hazard_steps": 0
+        }
+      ],
+      "faints": 61,
+      "food": 15,
+      "random_faints": 70,
+      "random_food": 11,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5421814,
+          "synaptic_events": 274389000,
+          "rate_hz_per_neuron": 18.121036096256685
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.1104299022158965,
+        "w_frac_at_max": 0.39239197530864195,
+        "actions": [
+          3967,
+          3984,
+          4070,
+          3979,
+          4000
+        ],
+        "motor_spikes_per_step": 133.8962,
+        "winner_share": 0.2190913558413159,
+        "da_pos": 161.9211991958103,
+        "da_neg": -165.84321591549477
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 0,
+          "bumps": 767,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 729,
+          "hazard_steps": 28
+        },
+        {
+          "faints": 21,
+          "food": 0,
+          "bumps": 758,
+          "hazard_steps": 28
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 705,
+          "hazard_steps": 22
+        }
+      ],
+      "faints": 75,
+      "food": 5,
+      "random_faints": 64,
+      "random_food": 13,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 10829303,
+          "synaptic_events": 546836100,
+          "rate_hz_per_neuron": 18.09709725935829
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 3.171171671920866,
+        "w_frac_at_max": 0.1386574074074074,
+        "actions": [
+          7925,
+          8020,
+          8144,
+          7991,
+          7920
+        ],
+        "motor_spikes_per_step": 134.02355,
+        "winner_share": 0.21903650515152,
+        "da_pos": 330.1215272740228,
+        "da_neg": -334.1561821895772
+      }
+    },
+    "wall_s": 62.994457499997225,
+    "rates": {
+      "faints_per_1k_on": 3.0500000000000003,
+      "food_per_1k_on": 0.75,
+      "random_faints_per_1k_on": 3.5,
+      "faints_q_on": [
+        3.2,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "food_q_on": [
+        0.4,
+        0.8,
+        1.0,
+        0.8
+      ],
+      "faints_per_1k_off": 3.75,
+      "food_per_1k_off": 0.25,
+      "random_faints_per_1k_off": 3.2,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.2,
+        4.2,
+        3.8000000000000003
+      ],
+      "food_q_off": [
+        0.0,
+        0.8,
+        0.0,
+        0.2
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 107,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 13,
+          "food": 4,
+          "bumps": 716,
+          "hazard_steps": 11
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 738,
+          "hazard_steps": 10
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 690,
+          "hazard_steps": 0
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 677,
+          "hazard_steps": 46
+        }
+      ],
+      "faints": 59,
+      "food": 16,
+      "random_faints": 53,
+      "random_food": 20,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5253394,
+          "synaptic_events": 271296700,
+          "rate_hz_per_neuron": 17.55813502673797
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.051315427875021,
+        "w_frac_at_max": 0.25483024691358025,
+        "actions": [
+          3916,
+          3957,
+          4075,
+          4042,
+          4010
+        ],
+        "motor_spikes_per_step": 127.02135,
+        "winner_share": 0.2202700569628649,
+        "da_pos": 153.56654444396295,
+        "da_neg": -157.4464203018935
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 650,
+          "hazard_steps": 18
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 660,
+          "hazard_steps": 29
+        },
+        {
+          "faints": 17,
+          "food": 4,
+          "bumps": 714,
+          "hazard_steps": 57
+        },
+        {
+          "faints": 16,
+          "food": 2,
+          "bumps": 714,
+          "hazard_steps": 4
+        }
+      ],
+      "faints": 69,
+      "food": 11,
+      "random_faints": 68,
+      "random_food": 12,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 10797569,
+          "synaptic_events": 540810000,
+          "rate_hz_per_neuron": 18.04406584224599
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.310582850237848,
+        "w_frac_at_max": 0.12529320987654322,
+        "actions": [
+          7839,
+          8031,
+          8094,
+          8008,
+          8028
+        ],
+        "motor_spikes_per_step": 134.736725,
+        "winner_share": 0.21901025871008814,
+        "da_pos": 324.42307224335786,
+        "da_neg": -328.7203776131741
+      }
+    },
+    "wall_s": 63.13411640000413,
+    "rates": {
+      "faints_per_1k_on": 2.95,
+      "food_per_1k_on": 0.8,
+      "random_faints_per_1k_on": 2.6500000000000004,
+      "faints_q_on": [
+        2.6,
+        3.0,
+        3.2,
+        3.0
+      ],
+      "food_q_on": [
+        0.8,
+        0.8,
+        0.6000000000000001,
+        1.0
+      ],
+      "faints_per_1k_off": 3.45,
+      "food_per_1k_off": 0.55,
+      "random_faints_per_1k_off": 3.4000000000000004,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.4000000000000004,
+        3.4000000000000004,
+        3.2
+      ],
+      "food_q_off": [
+        0.2,
+        0.8,
+        0.8,
+        0.4
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 108,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 8,
+          "food": 8,
+          "bumps": 699,
+          "hazard_steps": 15
+        },
+        {
+          "faints": 15,
+          "food": 5,
+          "bumps": 687,
+          "hazard_steps": 9
+        },
+        {
+          "faints": 13,
+          "food": 6,
+          "bumps": 688,
+          "hazard_steps": 10
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 722,
+          "hazard_steps": 3
+        }
+      ],
+      "faints": 52,
+      "food": 22,
+      "random_faints": 71,
+      "random_food": 9,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5113015,
+          "synaptic_events": 272077700,
+          "rate_hz_per_neuron": 17.08895387700535
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.1447830782020523,
+        "w_frac_at_max": 0.007839506172839506,
+        "actions": [
+          3942,
+          4031,
+          4053,
+          3961,
+          4013
+        ],
+        "motor_spikes_per_step": 119.6119,
+        "winner_share": 0.221227152147905,
+        "da_pos": 140.38563377239097,
+        "da_neg": -144.14370300898145
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 776,
+          "hazard_steps": 45
+        },
+        {
+          "faints": 17,
+          "food": 3,
+          "bumps": 710,
+          "hazard_steps": 24
+        },
+        {
+          "faints": 19,
+          "food": 3,
+          "bumps": 708,
+          "hazard_steps": 76
+        },
+        {
+          "faints": 14,
+          "food": 7,
+          "bumps": 689,
+          "hazard_steps": 93
+        }
+      ],
+      "faints": 69,
+      "food": 14,
+      "random_faints": 69,
+      "random_food": 10,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 10712104,
+          "synaptic_events": 540856200,
+          "rate_hz_per_neuron": 17.90124331550802
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 4.609226991345153,
+        "w_frac_at_max": 0.5091358024691358,
+        "actions": [
+          7922,
+          8093,
+          8007,
+          7975,
+          8003
+        ],
+        "motor_spikes_per_step": 132.58855,
+        "winner_share": 0.21930777582227123,
+        "da_pos": 351.82346008583926,
+        "da_neg": -374.69446291345827
+      }
+    },
+    "wall_s": 60.15705650000018,
+    "rates": {
+      "faints_per_1k_on": 2.6,
+      "food_per_1k_on": 1.1,
+      "random_faints_per_1k_on": 3.5500000000000003,
+      "faints_q_on": [
+        1.6,
+        3.0,
+        2.6,
+        3.2
+      ],
+      "food_q_on": [
+        1.6,
+        1.0,
+        1.2000000000000002,
+        0.6000000000000001
+      ],
+      "faints_per_1k_off": 3.45,
+      "food_per_1k_off": 0.7000000000000001,
+      "random_faints_per_1k_off": 3.45,
+      "faints_q_off": [
+        3.8000000000000003,
+        3.4000000000000004,
+        3.8000000000000003,
+        2.8000000000000003
+      ],
+      "food_q_off": [
+        0.2,
+        0.6000000000000001,
+        0.6000000000000001,
+        1.4000000000000001
+      ]
+    }
+  },
+  {
+    "arm": "abi_intero",
+    "seed": 109,
+    "steps": 20000,
+    "on": {
+      "quarters": [
+        {
+          "faints": 20,
+          "food": 0,
+          "bumps": 733,
+          "hazard_steps": 85
+        },
+        {
+          "faints": 19,
+          "food": 2,
+          "bumps": 674,
+          "hazard_steps": 57
+        },
+        {
+          "faints": 16,
+          "food": 3,
+          "bumps": 731,
+          "hazard_steps": 21
+        },
+        {
+          "faints": 19,
+          "food": 1,
+          "bumps": 750,
+          "hazard_steps": 9
+        }
+      ],
+      "faints": 74,
+      "food": 6,
+      "random_faints": 64,
+      "random_food": 15,
+      "report": {
+        "energy": {
+          "sim_seconds": 400.0,
+          "spikes": 5730287,
+          "synaptic_events": 274954800,
+          "rate_hz_per_neuron": 19.15202874331551
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.4133202133642255,
+        "w_frac_at_max": 0.04552469135802469,
+        "actions": [
+          3910,
+          3977,
+          4039,
+          4044,
+          4030
+        ],
+        "motor_spikes_per_step": 149.03695,
+        "winner_share": 0.21709985342561022,
+        "da_pos": 198.38471022278117,
+        "da_neg": -202.5816557040559
+      }
+    },
+    "off": {
+      "quarters": [
+        {
+          "faints": 17,
+          "food": 2,
+          "bumps": 689,
+          "hazard_steps": 2
+        },
+        {
+          "faints": 14,
+          "food": 6,
+          "bumps": 764,
+          "hazard_steps": 23
+        },
+        {
+          "faints": 16,
+          "food": 4,
+          "bumps": 743,
+          "hazard_steps": 13
+        },
+        {
+          "faints": 15,
+          "food": 4,
+          "bumps": 709,
+          "hazard_steps": 27
+        }
+      ],
+      "faints": 62,
+      "food": 16,
+      "random_faints": 66,
+      "random_food": 12,
+      "report": {
+        "energy": {
+          "sim_seconds": 800.0,
+          "spikes": 11122516,
+          "synaptic_events": 546305200,
+          "rate_hz_per_neuron": 18.587092245989304
+        },
+        "n_neurons": 748,
+        "n_synapses": 64800,
+        "w_mean": 2.523420107320385,
+        "w_frac_at_max": 0.10688271604938272,
+        "actions": [
+          7891,
+          7929,
+          8117,
+          8032,
+          8031
+        ],
+        "motor_spikes_per_step": 141.4866,
+        "winner_share": 0.21795138196832775,
+        "da_pos": 356.7387172015283,
+        "da_neg": -361.3100115907612
+      }
+    },
+    "wall_s": 61.795020799996564,
+    "rates": {
+      "faints_per_1k_on": 3.7,
+      "food_per_1k_on": 0.30000000000000004,
+      "random_faints_per_1k_on": 3.2,
+      "faints_q_on": [
+        4.0,
+        3.8000000000000003,
+        3.2,
+        3.8000000000000003
+      ],
+      "food_q_on": [
+        0.0,
+        0.4,
+        0.6000000000000001,
+        0.2
+      ],
+      "faints_per_1k_off": 3.1,
+      "food_per_1k_off": 0.8,
+      "random_faints_per_1k_off": 3.3000000000000003,
+      "faints_q_off": [
+        3.4000000000000004,
+        2.8000000000000003,
+        3.2,
+        3.0
+      ],
+      "food_q_off": [
+        0.4,
+        1.2000000000000002,
+        0.8,
+        0.8
+      ]
+    }
+  }
+]

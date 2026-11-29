@@ -58,6 +58,14 @@ The tuning protocols are kept beside these files.
 - The learners' code and docstring are unchanged since the test (3a196a2).
 - Seeds 300-309 are spent. The bump confirmation, earlier bench evaluations and rung-1 reference arms used 0-9.
 
+### Update for the open record (2026-11-29)
+The text above describes the files when the track was archived. Since then:
+- copies of all 382 raw files, including the critic and non-maze results, have been added in `raw_results/`;
+- the branch `archive/open-record` merges `exp/expand`, `rung1-world` and `exp/critic`, so the D4 result is here too;
+- `RESULTS_CRITIC.md` has been added. The critic is not a maze result.
+
+The originals have not been changed. See `OPEN_RECORD.md`.
+
 ## While archived
 - No new tuning or runs, and no rerun without the faint flag. No code deletion. No push without the owner's
   permission for that push.

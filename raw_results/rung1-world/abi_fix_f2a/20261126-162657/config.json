@@ -1,0 +1,24 @@
+{
+  "experiment": "abi_fix_f2a",
+  "created": "20261126-162657",
+  "git_commit": "2bc3e28cf02a49e5cfaaed33e86853cf0b6670d2",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "conds": null,
+    "arms": null,
+    "workers": 1,
+    "eval": true,
+    "tag": ""
+  }
+}

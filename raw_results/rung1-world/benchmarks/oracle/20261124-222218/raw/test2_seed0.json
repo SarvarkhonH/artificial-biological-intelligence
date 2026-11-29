@@ -1,0 +1,101 @@
+{
+  "test": 2,
+  "name": "spatial_memory",
+  "seed": 0,
+  "quick": true,
+  "platform": [
+    9,
+    9
+  ],
+  "trials": [
+    {
+      "day": 0,
+      "start": 3,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 2,
+      "steps": 18,
+      "path": 4.400000000000004,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 1,
+      "steps": 18,
+      "path": 4.400000000000004,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 0,
+      "steps": 33,
+      "path": 10.400000000000006,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 1,
+      "steps": 18,
+      "path": 4.400000000000004,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 2,
+      "steps": 18,
+      "path": 4.400000000000004,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 0,
+      "steps": 33,
+      "path": 10.400000000000006,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 3,
+      "steps": 30,
+      "path": 10.400000000000006,
+      "found": true,
+      "fainted": false
+    }
+  ],
+  "day_path": [
+    19.800000000000004,
+    7.400000000000005
+  ],
+  "probe": {
+    "occupancy": 0.5666666666666667,
+    "chance": 0.2066115702479339,
+    "crossings": 1,
+    "fainted": false
+  },
+  "metrics": {
+    "path_day1": 19.800000000000004,
+    "path_last_day": 7.400000000000005,
+    "path_ratio": 0.3737373737373739,
+    "found_rate": 0.875,
+    "probe_occupancy": 0.5666666666666667,
+    "probe_chance": 0.2066115702479339,
+    "probe_over_chance": 2.7426666666666666,
+    "probe_crossings": 1.0
+  },
+  "pass": true,
+  "criterion": "last-day path <= 0.75 x day-1 path AND probe occupancy > 2.0 x chance",
+  "agent": "oracle",
+  "wall_s": 0.13602479999826755,
+  "life_steps": 379
+}

@@ -1,0 +1,78 @@
+{
+  "test": 8,
+  "name": "no_forgetting",
+  "seed": 0,
+  "quick": true,
+  "blocks": [
+    {
+      "maze": "A",
+      "steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "median": 400.0
+    },
+    {
+      "maze": "B",
+      "steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "median": 400.0
+    },
+    {
+      "maze": "C",
+      "steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        212,
+        400,
+        400
+      ],
+      "median": 400.0
+    },
+    {
+      "maze": "A_return",
+      "steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "median": 400.0
+    }
+  ],
+  "metrics": {
+    "optimal_median": 42.0,
+    "peak_median_A": 400.0,
+    "return_median_A": 400.0,
+    "peak_score": 0.0025,
+    "return_score": 0.0025,
+    "retention": 1.0,
+    "competent": 0.0
+  },
+  "pass": false,
+  "criterion": "peak median <= 3.0 x optimal AND return score >= 0.8 x peak score",
+  "agent": "random",
+  "wall_s": 1.4434295000028214,
+  "life_steps": 8260
+}

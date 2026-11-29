@@ -1,0 +1,12 @@
+F3_n128  external seed 100  learn 0.95 reversal 0.98  H active 0.057 [0.006,0.177]  mot/trial 170  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.38  direct A 3.53,0.00 B 0.00,3.85 share 1.00  (383s)
+F3_n128  external seed 101  learn 0.98 reversal 0.92  H active 0.058 [0.001,0.182]  mot/trial 162  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.40  direct A 3.87,0.00 B 0.00,3.96 share 1.00  (382s)
+F3_n128  external seed 102  learn 0.89 reversal 0.89  H active 0.058 [0.003,0.190]  mot/trial 160  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.46  direct A 3.87,0.00 B 0.00,3.83 share 1.00  (385s)
+F3_n128  external seed 103  learn 0.93 reversal 0.94  H active 0.058 [0.003,0.198]  mot/trial 170  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.45  direct A 3.72,0.00 B 0.00,3.92 share 1.00  (381s)
+F3_n128  external seed 104  learn 0.96 reversal 0.96  H active 0.059 [0.001,0.200]  mot/trial 165  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.44  direct A 3.90,0.00 B 0.00,3.75 share 1.00  (388s)
+F3_n128  external seed 105  learn 0.95 reversal 0.90  H active 0.058 [0.001,0.164]  mot/trial 158  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.01  direct A 3.73,0.00 B 0.00,3.86 share 0.95  (379s)
+F3_n128  external seed 106  learn 0.94 reversal 0.95  H active 0.056 [0.004,0.180]  mot/trial 163  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.46  direct A 3.88,0.01 B 0.00,3.88 share 1.00  (387s)
+F3_n128  external seed 107  learn 0.97 reversal 0.93  H active 0.056 [0.004,0.186]  mot/trial 164  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.21  direct A 3.92,0.00 B 0.00,3.79 share 0.94  (387s)
+F3_n128  external seed 108  learn 0.99 reversal 0.85  H active 0.058 [0.004,0.166]  mot/trial 163  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.36  direct A 3.68,0.00 B 0.00,4.00 share 1.00  (376s)
+F3_n128  external seed 109  learn 0.82 reversal 0.97  H active 0.057 [0.001,0.184]  mot/trial 167  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [0, 0])  w0 0.19  direct A 3.86,0.01 B 0.00,3.52 share 0.92  (387s)
+== F3_n128/external: learn mean 0.94, >= 0.80 on 10/10
+C:\Users\USER\Desktop\abi-wt-expand\results\abi_expand\20261127-150612-direct-step2-n128

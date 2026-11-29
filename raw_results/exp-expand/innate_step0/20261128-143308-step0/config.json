@@ -1,0 +1,20 @@
+{
+  "experiment": "innate_step0",
+  "created": "20261128-143308",
+  "git_commit": "bf3ed23f82654cd3ee1a6b22294ed1586e5b5b8a",
+  "config": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "abi_expand",
+  "created": "20261126-210838",
+  "git_commit": "0971402c4f3f4005f072a42bc074f162b09a66c3",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "conds": [
+      "base"
+    ],
+    "arms": [
+      "external"
+    ],
+    "workers": 1,
+    "set": [],
+    "tag": "dbg1",
+    "hc": {
+      "n_h": 2000,
+      "f": 8,
+      "w_in": 1.9,
+      "n_hi": 10,
+      "w_hi": 1.0,
+      "w_ih": 2.0,
+      "w_h_init": 0.1,
+      "mechs": [
+        "B",
+        "A"
+      ]
+    }
+  }
+}

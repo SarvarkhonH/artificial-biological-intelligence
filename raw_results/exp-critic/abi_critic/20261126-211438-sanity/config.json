@@ -1,0 +1,20 @@
+{
+  "experiment": "abi_critic",
+  "created": "20261126-211438",
+  "git_commit": "423b158de8822705f1e6ae39313fa8a9e31a89e1",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "conds": [
+      "j0"
+    ],
+    "arms": [
+      "CR"
+    ],
+    "kappa": 1.0,
+    "eta": 0.02,
+    "tag": "sanity"
+  }
+}

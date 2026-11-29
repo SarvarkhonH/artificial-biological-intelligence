@@ -1,0 +1,50 @@
+{
+  "on": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103
+    ],
+    "passes": 0,
+    "n": 4,
+    "per_phase": {
+      "acq_A": {
+        "correct": [
+          0.62,
+          0.46,
+          0.64,
+          0.68
+        ],
+        "seeds_at_criterion": 0
+      },
+      "acq_B": {
+        "correct": [
+          0.7,
+          0.62,
+          0.64,
+          0.76
+        ],
+        "seeds_at_criterion": 0
+      },
+      "both": {
+        "correct": [
+          0.7,
+          0.64,
+          0.74,
+          0.64
+        ],
+        "seeds_at_criterion": 0
+      },
+      "reversal": {
+        "correct": [
+          0.76,
+          0.76,
+          0.66,
+          0.64
+        ],
+        "seeds_at_criterion": 0
+      }
+    }
+  }
+}

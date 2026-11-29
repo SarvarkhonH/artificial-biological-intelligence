@@ -1,0 +1,67 @@
+{
+  "test": 7,
+  "name": "transfer",
+  "seed": 1,
+  "quick": true,
+  "groups": {
+    "pretraining": {
+      "X1": {
+        "steps": [
+          70,
+          70,
+          70
+        ],
+        "ttc": 2,
+        "score": 140.0,
+        "reached": true
+      },
+      "X2": {
+        "steps": [
+          195,
+          137,
+          137
+        ],
+        "ttc": 2,
+        "score": 332.0,
+        "reached": true
+      }
+    },
+    "experienced": {
+      "steps": [
+        78,
+        104,
+        78,
+        78
+      ],
+      "ttc": 2,
+      "score": 182.0,
+      "reached": true
+    },
+    "newborn": {
+      "steps": [
+        78,
+        104,
+        78,
+        78
+      ],
+      "ttc": 2,
+      "score": 182.0,
+      "reached": true
+    }
+  },
+  "metrics": {
+    "optimal_steps": 78.0,
+    "criterion_steps": 117.0,
+    "experienced_score": 182.0,
+    "experienced_ttc": 2.0,
+    "newborn_score": 182.0,
+    "newborn_ttc": 2.0,
+    "score_ratio": 1.0
+  },
+  "pass": false,
+  "solvable": true,
+  "criterion": "experienced steps-to-criterion in Y <= 0.75 x newborn",
+  "agent": "oracle",
+  "wall_s": 0.385573800002021,
+  "life_steps": 1017
+}

@@ -1,0 +1,23 @@
+base     external seed 100  learn 0.99 reversal 1.00  H active 0.043 [0.003,0.043]  mot/trial 69  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [259, 256])  w0 0.98  direct A 2.66,0.00 B 0.00,2.67 share 1.00  (137s)
+base     external seed 101  learn 0.97 reversal 0.99  H active 0.059 [0.004,0.067]  mot/trial 68  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [288, 224])  w0 0.98  direct A 2.84,0.00 B 0.00,2.90 share 1.00  (132s)
+base     external seed 102  learn 0.99 reversal 0.96  H active 0.056 [0.003,0.057]  mot/trial 68  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [260, 259])  w0 0.98  direct A 2.67,0.00 B 0.00,2.67 share 1.00  (132s)
+base     external seed 103  learn 0.98 reversal 0.97  H active 0.049 [0.002,0.052]  mot/trial 72  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [252, 289])  w0 0.98  direct A 2.72,0.00 B 0.00,2.70 share 1.00  (135s)
+base     external seed 104  learn 0.99 reversal 0.98  H active 0.051 [0.001,0.058]  mot/trial 69  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [282, 257])  w0 0.94  direct A 2.67,0.00 B 0.00,2.61 share 1.00  (140s)
+base     external seed 105  learn 1.00 reversal 0.96  H active 0.047 [0.003,0.054]  mot/trial 68  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [271, 257])  w0 0.98  direct A 2.71,0.00 B 0.00,2.67 share 1.00  (123s)
+base     external seed 106  learn 0.98 reversal 0.99  H active 0.062 [0.003,0.073]  mot/trial 70  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [260, 276])  w0 0.98  direct A 2.79,0.00 B 0.00,2.78 share 1.00  (128s)
+base     external seed 107  learn 0.97 reversal 0.98  H active 0.045 [0.003,0.046]  mot/trial 68  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [262, 264])  w0 0.98  direct A 2.72,0.00 B 0.00,2.78 share 1.00  (130s)
+base     external seed 108  learn 1.00 reversal 1.00  H active 0.044 [0.003,0.046]  mot/trial 70  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [250, 275])  w0 0.98  direct A 2.61,0.00 B 0.00,2.64 share 1.00  (139s)
+base     external seed 109  learn 0.97 reversal 1.00  H active 0.048 [0.002,0.056]  mot/trial 68  w[A] 0.00,0.00 w[B] 0.00,0.00 (cells [266, 259])  w0 0.98  direct A 2.81,0.00 B 0.00,2.87 share 1.00  (127s)
+base     off      seed 100  learn 0.51 reversal 0.52  H active 0.043 [0.003,0.043]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [259, 256])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (80s)
+base     off      seed 101  learn 0.52 reversal 0.51  H active 0.059 [0.004,0.067]  mot/trial 25  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [288, 224])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (81s)
+base     off      seed 102  learn 0.45 reversal 0.43  H active 0.056 [0.003,0.057]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [260, 259])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (81s)
+base     off      seed 103  learn 0.49 reversal 0.54  H active 0.049 [0.002,0.052]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [252, 289])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (82s)
+base     off      seed 104  learn 0.47 reversal 0.49  H active 0.051 [0.001,0.058]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [282, 257])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (83s)
+base     off      seed 105  learn 0.54 reversal 0.50  H active 0.047 [0.003,0.054]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [271, 257])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (82s)
+base     off      seed 106  learn 0.49 reversal 0.49  H active 0.062 [0.003,0.073]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [260, 276])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (81s)
+base     off      seed 107  learn 0.50 reversal 0.50  H active 0.045 [0.003,0.046]  mot/trial 23  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [262, 264])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (83s)
+base     off      seed 108  learn 0.50 reversal 0.49  H active 0.044 [0.003,0.046]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [250, 275])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (81s)
+base     off      seed 109  learn 0.49 reversal 0.46  H active 0.048 [0.002,0.056]  mot/trial 24  w[A] 0.05,0.05 w[B] 0.05,0.05 (cells [266, 259])  w0 0.00  direct A 0.05,0.05 B 0.05,0.05 share 0.04  (81s)
+== base/external: learn mean 0.98, >= 0.80 on 10/10
+== base/off: learn mean 0.50, >= 0.80 on 0/10
+C:\Users\USER\Desktop\abi-wt-expand\results\abi_expand\20261127-143021-direct-step1-base

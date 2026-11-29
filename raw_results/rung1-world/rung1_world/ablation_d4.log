@@ -1,0 +1,11 @@
+abi_intero    seed 101  faints/1k on 3.20 (random 3.10)  food/1k on 0.55  off 2.80  quarters on [3.0 3.2 3.2 3.4]  w 4.45 max 0.57 acts [7376, 8068, 8069, 8190, 8297] Hz 18.2 mot/step 98.7 win 0.35  (60s)
+abi_intero    seed 100  faints/1k on 3.40 (random 2.95)  food/1k on 0.65  off 3.40  quarters on [3.2 3.6 3.8 3.0]  w 3.24 max 0.21 acts [7661, 8188, 7968, 8117, 8066] Hz 20.4 mot/step 121.9 win 0.33  (62s)
+abi_intero    seed 102  faints/1k on 3.75 (random 2.90)  food/1k on 0.40  off 3.15  quarters on [4.0 3.2 4.0 3.8]  w 3.20 max 0.11 acts [7788, 8115, 8077, 7988, 8032] Hz 22.1 mot/step 139.4 win 0.31  (64s)
+abi_intero    seed 103  faints/1k on 3.15 (random 3.10)  food/1k on 0.65  off 3.85  quarters on [2.4 4.2 3.6 2.4]  w 4.45 max 0.63 acts [7674, 8135, 8038, 8128, 8025] Hz 19.5 mot/step 110.5 win 0.34  (62s)
+abi_intero    seed 105  faints/1k on 3.40 (random 3.20)  food/1k on 0.45  off 3.35  quarters on [3.2 3.6 3.8 3.0]  w 3.06 max 0.02 acts [7623, 8064, 8099, 8021, 8193] Hz 19.4 mot/step 109.7 win 0.34  (61s)
+abi_intero    seed 104  faints/1k on 3.15 (random 3.60)  food/1k on 0.65  off 3.40  quarters on [3.0 2.8 3.6 3.2]  w 3.86 max 0.06 acts [7506, 8135, 8217, 7982, 8160] Hz 19.6 mot/step 112.0 win 0.34  (62s)
+abi_intero    seed 107  faints/1k on 3.55 (random 2.65)  food/1k on 0.40  off 3.15  quarters on [3.2 3.2 4.2 3.6]  w 3.88 max 0.32 acts [7415, 8144, 8102, 8149, 8190] Hz 19.4 mot/step 110.2 win 0.34  (62s)
+abi_intero    seed 106  faints/1k on 3.30 (random 3.50)  food/1k on 0.55  off 3.70  quarters on [3.0 3.6 3.2 3.4]  w 2.99 max 0.16 acts [7502, 8179, 8078, 8112, 8129] Hz 20.0 mot/step 115.6 win 0.33  (62s)
+abi_intero    seed 108  faints/1k on 3.10 (random 3.55)  food/1k on 0.60  off 3.15  quarters on [1.8 3.2 3.6 3.8]  w 3.71 max 0.42 acts [7340, 8011, 8107, 8155, 8387] Hz 18.1 mot/step 96.3 win 0.36  (72s)
+abi_intero    seed 109  faints/1k on 3.95 (random 3.20)  food/1k on 0.30  off 3.00  quarters on [4.2 4.2 3.6 3.8]  w 3.34 max 0.30 acts [7689, 8009, 8128, 8178, 7996] Hz 21.6 mot/step 133.2 win 0.32  (76s)
+C:\Users\USER\Desktop\abi\results\rung1_world\20261125-172421-d4-full

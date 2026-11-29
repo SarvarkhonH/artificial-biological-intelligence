@@ -1,0 +1,24 @@
+{
+  "experiment": "benchmarks/smell",
+  "created": "20261124-222210",
+  "git_commit": "45a13a0a1f53130a7ac6e47a6e83e71a89006a93",
+  "config": {
+    "agent": "smell",
+    "tests": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "quick": true
+  }
+}

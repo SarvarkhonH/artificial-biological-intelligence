@@ -1,0 +1,43 @@
+{
+  "experiment": "learnability_tune",
+  "created": "20261129-103013",
+  "git_commit": "d1c4d1836f72d13c22975ea42401ba7003d85a0a",
+  "config": {
+    "stage": "tune",
+    "eval_steps": 50000,
+    "grid": {
+      "LIN": [
+        {
+          "alpha": 0.003
+        },
+        {
+          "alpha": 0.01
+        },
+        {
+          "alpha": 0.03
+        },
+        {
+          "alpha": 0.1
+        }
+      ],
+      "DQN": [
+        {
+          "lr": 0.0003,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        }
+      ]
+    }
+  }
+}

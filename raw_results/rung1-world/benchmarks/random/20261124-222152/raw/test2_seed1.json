@@ -1,0 +1,101 @@
+{
+  "test": 2,
+  "name": "spatial_memory",
+  "seed": 1,
+  "quick": true,
+  "platform": [
+    3,
+    9
+  ],
+  "trials": [
+    {
+      "day": 0,
+      "start": 0,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 3,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 2,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 0,
+      "start": 1,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 1,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 3,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 2,
+      "steps": 63,
+      "path": 5.999999999999999,
+      "found": true,
+      "fainted": false
+    },
+    {
+      "day": 1,
+      "start": 0,
+      "steps": 150,
+      "path": 60.0,
+      "found": false,
+      "fainted": false
+    }
+  ],
+  "day_path": [
+    60.0,
+    46.5
+  ],
+  "probe": {
+    "occupancy": 0.0,
+    "chance": 0.2066115702479339,
+    "crossings": 0,
+    "fainted": false
+  },
+  "metrics": {
+    "path_day1": 60.0,
+    "path_last_day": 46.5,
+    "path_ratio": 0.775,
+    "found_rate": 0.125,
+    "probe_occupancy": 0.0,
+    "probe_chance": 0.2066115702479339,
+    "probe_over_chance": 0.0,
+    "probe_crossings": 0.0
+  },
+  "pass": false,
+  "criterion": "last-day path <= 0.75 x day-1 path AND probe occupancy > 2.0 x chance",
+  "agent": "random",
+  "wall_s": 0.09228649999931804,
+  "life_steps": 1206
+}

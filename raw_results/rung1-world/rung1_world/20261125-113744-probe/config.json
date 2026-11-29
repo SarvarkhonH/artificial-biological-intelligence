@@ -1,0 +1,21 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-113744",
+  "git_commit": "1fc9f158de5c847d3958db7f1534bc724e88abfc",
+  "config": {
+    "arms": [
+      "abi_frozen"
+    ],
+    "seeds": [
+      100
+    ],
+    "steps": 4000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "probe",
+    "set": [
+      "w_inh=8"
+    ]
+  }
+}

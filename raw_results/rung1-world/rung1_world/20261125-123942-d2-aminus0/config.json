@@ -1,0 +1,30 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-123942",
+  "git_commit": "22f350e3eaba6eeddcd5d0a40dad6433f727642b",
+  "config": {
+    "arms": [
+      "abi_intero"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "d2-aminus0",
+    "set": [
+      "a_minus=0"
+    ]
+  }
+}

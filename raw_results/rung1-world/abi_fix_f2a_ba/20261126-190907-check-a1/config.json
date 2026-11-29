@@ -1,0 +1,18 @@
+{
+  "experiment": "abi_fix_f2a_ba",
+  "created": "20261126-190907",
+  "git_commit": "6ec8064c5299aeedbed35e6426331957979c5864",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "conds": [
+      "BA/n0_j2"
+    ],
+    "arms": null,
+    "workers": 1,
+    "eval": false,
+    "tag": "check-a1"
+  }
+}

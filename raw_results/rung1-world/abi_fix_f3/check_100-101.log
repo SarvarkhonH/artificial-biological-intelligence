@@ -1,0 +1,11 @@
+B F3_n8   external seed 100  learn 0.45 reversal 0.54  w[A] 0.04,0.04 w[B] 0.71,4.00  (398s)
+B F3_n8   external seed 101  learn 0.56 reversal 0.95  w[A] 0.22,0.00 w[B] 0.81,3.96  (393s)
+A F3_n8   external seed 100  learn 1.00 reversal 0.72  w[A] 2.74,0.09 w[B] 0.16,3.44  (328s)
+A F3_n8   external seed 101  learn 0.85 reversal 0.89  w[A] 3.71,0.99 w[B] 0.07,1.68  (331s)
+C F3_n8   external seed 100  learn 0.58 reversal 0.55  w[A] 0.72,0.27 w[B] 3.39,3.86  (318s)
+C F3_n8   external seed 101  learn 0.50 reversal 0.59  w[A] 4.00,3.66 w[B] 0.02,0.01  (334s)
+
+== B/F3_n8/external       learn 0.51 at criterion 0/2   reversal 0.74 1/2
+== A/F3_n8/external       learn 0.93 at criterion 2/2   reversal 0.80 1/2
+== C/F3_n8/external       learn 0.54 at criterion 0/2   reversal 0.57 0/2
+C:\Users\USER\Desktop\abi\results\abi_fix_f3\20261126-093451-check

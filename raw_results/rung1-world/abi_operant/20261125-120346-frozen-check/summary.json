@@ -1,0 +1,154 @@
+{
+  "on": {
+    "seeds": [
+      100,
+      101
+    ],
+    "passes": 2,
+    "n": 2,
+    "per_phase": {
+      "acq_A": {
+        "correct": [
+          1.0,
+          0.96
+        ],
+        "seeds_at_criterion": 2
+      },
+      "acq_B": {
+        "correct": [
+          0.98,
+          1.0
+        ],
+        "seeds_at_criterion": 2
+      },
+      "both": {
+        "correct": [
+          0.96,
+          1.0
+        ],
+        "seeds_at_criterion": 2
+      },
+      "reversal": {
+        "correct": [
+          1.0,
+          0.94
+        ],
+        "seeds_at_criterion": 2
+      }
+    }
+  },
+  "off": {
+    "seeds": [
+      100,
+      101
+    ],
+    "passes": 0,
+    "n": 2,
+    "per_phase": {
+      "acq_A": {
+        "correct": [
+          0.62,
+          0.54
+        ],
+        "seeds_at_criterion": 0
+      },
+      "acq_B": {
+        "correct": [
+          0.3,
+          0.56
+        ],
+        "seeds_at_criterion": 0
+      },
+      "both": {
+        "correct": [
+          0.52,
+          0.52
+        ],
+        "seeds_at_criterion": 0
+      },
+      "reversal": {
+        "correct": [
+          0.42,
+          0.56
+        ],
+        "seeds_at_criterion": 0
+      }
+    }
+  },
+  "random": {
+    "seeds": [
+      100,
+      101
+    ],
+    "passes": 0,
+    "n": 2,
+    "per_phase": {
+      "acq_A": {
+        "correct": [
+          0.48,
+          0.46
+        ],
+        "seeds_at_criterion": 0
+      },
+      "acq_B": {
+        "correct": [
+          0.6,
+          0.44
+        ],
+        "seeds_at_criterion": 0
+      },
+      "both": {
+        "correct": [
+          0.46,
+          0.42
+        ],
+        "seeds_at_criterion": 0
+      },
+      "reversal": {
+        "correct": [
+          0.42,
+          0.64
+        ],
+        "seeds_at_criterion": 0
+      }
+    }
+  },
+  "external": {
+    "seeds": [
+      100,
+      101
+    ],
+    "passes": 2,
+    "n": 2,
+    "per_phase": {
+      "acq_A": {
+        "correct": [
+          0.98,
+          0.96
+        ],
+        "seeds_at_criterion": 2
+      },
+      "acq_B": {
+        "correct": [
+          0.98,
+          0.96
+        ],
+        "seeds_at_criterion": 2
+      },
+      "both": {
+        "correct": [
+          1.0,
+          1.0
+        ],
+        "seeds_at_criterion": 2
+      },
+      "reversal": {
+        "correct": [
+          1.0,
+          0.92
+        ],
+        "seeds_at_criterion": 2
+      }
+    }
+  }
+}

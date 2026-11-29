@@ -1,0 +1,30 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261126-185405",
+  "git_commit": "05350117380823f177f282d7c5f766735e624253",
+  "config": {
+    "arms": [
+      "ba_intero",
+      "ba_frozen",
+      "d4_intero"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "d3-tuning",
+    "set": []
+  }
+}

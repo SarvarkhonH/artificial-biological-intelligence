@@ -1,0 +1,35 @@
+{
+  "BA/n0_j2/external": {
+    "n": 2,
+    "learn": {
+      "mean": 0.79,
+      "median": 0.79,
+      "per_seed": [
+        0.68,
+        0.9
+      ],
+      "at_criterion": 1,
+      "rewards_mean": 780.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        500,
+        150
+      ]
+    },
+    "reversal": {
+      "mean": 0.785,
+      "median": 0.785,
+      "per_seed": [
+        0.68,
+        0.89
+      ],
+      "at_criterion": 1,
+      "rewards_mean": 532.0,
+      "holds_at_end": 1,
+      "trials_to_criterion": [
+        600,
+        750
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Hashed files: Git must never change their bytes (line endings).
+raw_results/** -text
+research/*_SHA256.txt -text
+research/RAW_RESULTS_REDACTIONS.tsv -text

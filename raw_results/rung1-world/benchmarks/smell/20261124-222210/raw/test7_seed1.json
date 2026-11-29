@@ -1,0 +1,67 @@
+{
+  "test": 7,
+  "name": "transfer",
+  "seed": 1,
+  "quick": true,
+  "groups": {
+    "pretraining": {
+      "X1": {
+        "steps": [
+          300,
+          300,
+          300
+        ],
+        "ttc": null,
+        "score": 900.0,
+        "reached": false
+      },
+      "X2": {
+        "steps": [
+          300,
+          300,
+          300
+        ],
+        "ttc": null,
+        "score": 900.0,
+        "reached": false
+      }
+    },
+    "experienced": {
+      "steps": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "ttc": null,
+      "score": 1200.0,
+      "reached": false
+    },
+    "newborn": {
+      "steps": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "ttc": null,
+      "score": 1200.0,
+      "reached": false
+    }
+  },
+  "metrics": {
+    "optimal_steps": 78.0,
+    "criterion_steps": 117.0,
+    "experienced_score": 1200.0,
+    "experienced_ttc": 5.0,
+    "newborn_score": 1200.0,
+    "newborn_ttc": 5.0,
+    "score_ratio": 1.0
+  },
+  "pass": false,
+  "solvable": false,
+  "criterion": "experienced steps-to-criterion in Y <= 0.75 x newborn",
+  "agent": "smell",
+  "wall_s": 0.2055910999988555,
+  "life_steps": 2402
+}

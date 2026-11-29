@@ -1,0 +1,21 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-111907",
+  "git_commit": "2d813866e26d926a96e8fb13a01c09ffa9a42261",
+  "config": {
+    "arms": [
+      "abi_frozen",
+      "abi_intero"
+    ],
+    "seeds": [
+      100,
+      101
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "tune0",
+    "set": []
+  }
+}

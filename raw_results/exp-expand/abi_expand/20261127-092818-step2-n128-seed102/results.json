@@ -1,0 +1,135 @@
+[
+  {
+    "seed": 102,
+    "arm": "external",
+    "cond": "F3_n128",
+    "hc": {
+      "n_h": 2000,
+      "f": 8,
+      "w_in": 1.9,
+      "n_hi": 10,
+      "w_hi": 1.0,
+      "w_ih": 2.0,
+      "w_h_init": 0.1,
+      "mechs": [
+        "B",
+        "A"
+      ]
+    },
+    "phases": {
+      "learn": {
+        "trials": 1000,
+        "n_correct": 492,
+        "rewards": 492,
+        "accuracy": 0.492,
+        "correct": 0.5,
+        "final": 0.44,
+        "curve": [
+          0.48,
+          0.44,
+          0.42,
+          0.54,
+          0.42,
+          0.54,
+          0.48,
+          0.54,
+          0.52,
+          0.44,
+          0.54,
+          0.52,
+          0.5,
+          0.48,
+          0.5,
+          0.44,
+          0.52,
+          0.52,
+          0.56,
+          0.44
+        ],
+        "trials_to_criterion": null,
+        "holds_at_end": false,
+        "weights": {
+          "cue": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "n_cells": [
+            0,
+            0
+          ],
+          "mean": 0.050149583407689144,
+          "frac_zero": 0.12895
+        }
+      },
+      "reversal": {
+        "trials": 1000,
+        "n_correct": 526,
+        "rewards": 526,
+        "accuracy": 0.526,
+        "correct": 0.6,
+        "final": 0.52,
+        "curve": [
+          0.46,
+          0.4,
+          0.58,
+          0.54,
+          0.62,
+          0.4,
+          0.54,
+          0.56,
+          0.42,
+          0.68,
+          0.4,
+          0.5,
+          0.48,
+          0.64,
+          0.56,
+          0.44,
+          0.44,
+          0.66,
+          0.68,
+          0.52
+        ],
+        "trials_to_criterion": null,
+        "holds_at_end": false,
+        "weights": {
+          "cue": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "n_cells": [
+            0,
+            0
+          ],
+          "mean": 0.050049200636018705,
+          "frac_zero": 0.16585
+        }
+      }
+    },
+    "h_active_mean": 0.0584185,
+    "h_active_range": [
+      0.0025,
+      0.1895
+    ],
+    "motor_spikes_per_trial": 23.578,
+    "energy": {
+      "sim_seconds": 700.0,
+      "spikes": 22656992,
+      "synaptic_events": 165837551,
+      "rate_hz_per_neuron": 4.45828256591893
+    },
+    "wall_s": 368.72955639997963
+  }
+]

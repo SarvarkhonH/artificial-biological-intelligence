@@ -1,0 +1,23 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261125-112228",
+  "git_commit": "2d813866e26d926a96e8fb13a01c09ffa9a42261",
+  "config": {
+    "arms": [
+      "abi_intero"
+    ],
+    "seeds": [
+      100,
+      101
+    ],
+    "steps": 20000,
+    "workers": 2,
+    "newborn": false,
+    "eval": false,
+    "tag": "tune1",
+    "set": [
+      "da_tonic=0",
+      "tau_c=200"
+    ]
+  }
+}

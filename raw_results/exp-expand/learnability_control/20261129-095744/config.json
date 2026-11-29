@@ -1,0 +1,43 @@
+{
+  "experiment": "learnability_control",
+  "created": "20261129-095744",
+  "git_commit": "939fcf88a1470c06322b9563225b7ad74724a810",
+  "config": {
+    "stage": "control",
+    "eval_steps": 50000,
+    "grid": {
+      "LIN": [
+        {
+          "alpha": 0.003
+        },
+        {
+          "alpha": 0.01
+        },
+        {
+          "alpha": 0.03
+        },
+        {
+          "alpha": 0.1
+        }
+      ],
+      "DQN": [
+        {
+          "lr": 0.0003,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        }
+      ]
+    }
+  }
+}

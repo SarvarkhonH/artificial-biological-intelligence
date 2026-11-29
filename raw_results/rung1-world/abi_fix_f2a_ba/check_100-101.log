@@ -1,0 +1,8 @@
+BA/base    external seed 100  learn 0.50 reversal 0.56  correct 500 rewards 500  w [[0.1, 0.0], [0.0, 0.11]]  (8s)
+BA/base    external seed 101  learn 0.63 reversal 0.51  correct 534 rewards 534  w [[0.12, 0.0], [0.0, 0.11]]  (8s)
+BA/F2a_j2  external seed 100  learn 0.44 reversal 0.49  correct 486 rewards 485  w [[0.08, 0.06], [0.02, 0.04]]  (7s)
+BA/F2a_j2  external seed 101  learn 0.49 reversal 0.59  correct 478 rewards 477  w [[0.02, 0.04], [0.08, 0.06]]  (7s)
+
+== BA/base/external     learn mean 0.56 median 0.56 at criterion 0/2   reversal 0/2   rewards in learn 517
+== BA/F2a_j2/external   learn mean 0.46 median 0.46 at criterion 0/2   reversal 0/2   rewards in learn 481
+C:\Users\USER\Desktop\abi\results\abi_fix_f2a_ba\20261126-175726-check

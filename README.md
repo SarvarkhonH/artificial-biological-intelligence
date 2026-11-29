@@ -4,7 +4,17 @@
 synapses that learn by local biological rules, needs (hunger, pain) that make learning necessary, and a body
 that lives in a world. No datasets, no pretrained models, no backpropagation.
 
-> Status (2026-10): **research prototype.** What is below is what has been measured — nothing more.
+> **Status (2026-11-29): research prototype. The maze track is archived.**
+> - ABI learned a simple two-cue, two-action task and its reversal (10/10 seeds; 0/10 with plasticity off).
+>   This reproduces a known effect.
+> - **ABI was not shown to learn to find food in the maze.** The one confirmed maze result is narrow: fewer wall
+>   bumps, mostly from moving forward less.
+> - This does not prove that ABI cannot learn the maze. The cause was not found.
+>
+> **Start here: [the open record](research/OPEN_RECORD.md)**, with every result, the mistakes, raw data and hashes.
+> See also [why the maze track was archived](research/ARCHIVE_MAZE.md).
+>
+> Nothing here should be read as more than what was measured.
 > We do not claim human-level, ChatGPT-level or rat-level intelligence. Every claim in this repository is tied
 > to a test or an experiment you can run yourself.
 
@@ -33,6 +43,9 @@ on ~20 W. ABI asks whether that recipe can be rebuilt in software — and measur
 | 2D world (mazes, food, hazards, 32-ray egocentric vision, smell, touch, metabolism) | no privileged information leaks (translation/rotation tests), ~21k steps/s |
 | 3D world in MuJoCo physics (wheeled rat-bot, eye camera, whiskers) | same contract and leak tests as 2D |
 | Eight rat-cognition benchmarks + omniscient oracle + baselines | oracle passes every solvable test; random and smell-reflex agents fail |
+
+The table lists what was built first. The experiments from 2026-11-25 on are in the
+[open record](research/OPEN_RECORD.md).
 
 ## What we learned before ABI (the "Kalamush" phase)
 See [`research/LESSONS_FROM_THE_RAT.md`](research/LESSONS_FROM_THE_RAT.md) — including the finding that an

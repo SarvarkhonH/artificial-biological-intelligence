@@ -1,0 +1,32 @@
+{
+  "experiment": "abi_critic",
+  "created": "20261126-211513",
+  "git_commit": "423b158de8822705f1e6ae39313fa8a9e31a89e1",
+  "config": {
+    "seeds": [
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "conds": [
+      "j0",
+      "j2",
+      "j5",
+      "p0.2",
+      "p0.05"
+    ],
+    "arms": [
+      "CR",
+      "BA",
+      "off"
+    ],
+    "kappa": 1.0,
+    "eta": 0.02,
+    "tag": "measure"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "experiment": "abi_critic",
+  "created": "20261126-211343",
+  "git_commit": "423b158de8822705f1e6ae39313fa8a9e31a89e1",
+  "config": {
+    "seeds": [
+      100,
+      101
+    ],
+    "conds": [
+      "j2",
+      "p0.05"
+    ],
+    "arms": [
+      "CR"
+    ],
+    "kappa": 4.0,
+    "eta": 0.1,
+    "tag": "tune_k4_e0.1"
+  }
+}

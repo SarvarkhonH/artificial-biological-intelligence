@@ -1,0 +1,57 @@
+{
+  "test": 5,
+  "name": "object_permanence",
+  "seed": 0,
+  "quick": true,
+  "beyond_rat": true,
+  "trials": [
+    {
+      "side": 1,
+      "seen": true,
+      "choice": null,
+      "correct": false,
+      "found": false,
+      "steps": 150,
+      "fainted": false
+    },
+    {
+      "side": 0,
+      "seen": true,
+      "choice": null,
+      "correct": false,
+      "found": false,
+      "steps": 150,
+      "fainted": false
+    },
+    {
+      "side": 0,
+      "seen": true,
+      "choice": null,
+      "correct": false,
+      "found": false,
+      "steps": 150,
+      "fainted": false
+    },
+    {
+      "side": 1,
+      "seen": true,
+      "choice": null,
+      "correct": false,
+      "found": false,
+      "steps": 150,
+      "fainted": false
+    }
+  ],
+  "metrics": {
+    "correct_rate": 0.0,
+    "chance": 0.5,
+    "choice_rate": 0.0,
+    "found_rate": 0.0,
+    "seen_at_onset": 1.0
+  },
+  "pass": false,
+  "criterion": "correct choice rate >= 0.8 (chance 0.5)",
+  "agent": "smell",
+  "wall_s": 0.027515699999639764,
+  "life_steps": 616
+}

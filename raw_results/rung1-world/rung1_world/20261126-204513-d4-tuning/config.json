@@ -1,0 +1,31 @@
+{
+  "experiment": "rung1_world",
+  "created": "20261126-204513",
+  "git_commit": "90fb50ac766c1307ddfea9b4d88cc572cc3622b0",
+  "config": {
+    "arms": [
+      "ba_fix_k4",
+      "ba_fix_k8",
+      "ba_ceil_k8",
+      "ba_ceil_k32"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "steps": 20000,
+    "workers": 1,
+    "newborn": false,
+    "eval": false,
+    "tag": "d4-tuning",
+    "set": []
+  }
+}

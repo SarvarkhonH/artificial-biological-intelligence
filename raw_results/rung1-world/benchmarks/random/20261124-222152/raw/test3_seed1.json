@@ -1,0 +1,125 @@
+{
+  "test": 3,
+  "name": "detour",
+  "seed": 1,
+  "quick": true,
+  "trials": [
+    {
+      "phase": "free",
+      "phase_i": 0,
+      "steps": 300,
+      "found": false,
+      "dist": 7.599999999999999,
+      "fainted": false,
+      "entries": [
+        3,
+        2
+      ],
+      "first_2_or_3": 3
+    },
+    {
+      "phase": "free",
+      "phase_i": 0,
+      "steps": 300,
+      "found": false,
+      "dist": 7.999999999999997,
+      "fainted": false,
+      "entries": [
+        3,
+        2
+      ],
+      "first_2_or_3": 3
+    },
+    {
+      "phase": "forced",
+      "phase_i": 1,
+      "steps": 246,
+      "found": false,
+      "dist": 5.999999999999998,
+      "fainted": true,
+      "entries": [
+        3,
+        3
+      ],
+      "first_2_or_3": 3
+    },
+    {
+      "phase": "forced",
+      "phase_i": 2,
+      "steps": 257,
+      "found": false,
+      "dist": 3.9999999999999982,
+      "fainted": true,
+      "entries": [],
+      "first_2_or_3": null
+    },
+    {
+      "phase": "free",
+      "phase_i": 3,
+      "steps": 257,
+      "found": false,
+      "dist": 8.399999999999999,
+      "fainted": true,
+      "entries": [
+        1,
+        2
+      ],
+      "first_2_or_3": 2
+    },
+    {
+      "phase": "free",
+      "phase_i": 3,
+      "steps": 254,
+      "found": false,
+      "dist": 2.4000000000000012,
+      "fainted": true,
+      "entries": [],
+      "first_2_or_3": null
+    },
+    {
+      "phase": "blockA",
+      "phase_i": 4,
+      "steps": 256,
+      "found": false,
+      "dist": 6.000000000000003,
+      "fainted": true,
+      "entries": [],
+      "first_2_or_3": null
+    },
+    {
+      "phase": "free",
+      "phase_i": 5,
+      "steps": 251,
+      "found": false,
+      "dist": 3.1999999999999997,
+      "fainted": true,
+      "entries": [],
+      "first_2_or_3": null
+    },
+    {
+      "phase": "blockB",
+      "phase_i": 6,
+      "steps": 256,
+      "found": false,
+      "dist": 3.2,
+      "fainted": true,
+      "entries": [],
+      "first_2_or_3": null
+    }
+  ],
+  "metrics": {
+    "baseline_path": NaN,
+    "blockA_correct": 0.0,
+    "blockA_ratio": NaN,
+    "blockA_found": 0.0,
+    "blockB_correct": 0.0,
+    "blockB_ratio": NaN,
+    "blockB_found": 0.0,
+    "free_found_rate": 0.0
+  },
+  "pass": false,
+  "criterion": "first Block-B trial: path 3 chosen AND food reached AND path <= 3.0 x baseline",
+  "agent": "random",
+  "wall_s": 0.10984259999895585,
+  "life_steps": 2377
+}

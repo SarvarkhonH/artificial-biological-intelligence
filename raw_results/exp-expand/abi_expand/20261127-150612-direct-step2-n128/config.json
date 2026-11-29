@@ -1,0 +1,42 @@
+{
+  "experiment": "abi_expand",
+  "created": "20261127-150612",
+  "git_commit": "ae0a0fe56687d600ba9f0bfee41268b8cc211d18",
+  "config": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "conds": [
+      "F3_n128"
+    ],
+    "arms": [
+      "external"
+    ],
+    "workers": 1,
+    "set": [],
+    "direct": true,
+    "tag": "direct-step2-n128",
+    "hc": {
+      "n_h": 2000,
+      "f": 8,
+      "w_in": 1.9,
+      "n_hi": 10,
+      "w_hi": 1.0,
+      "w_ih": 2.0,
+      "w_h_init": 0.1,
+      "mechs": [
+        "B",
+        "A"
+      ]
+    }
+  }
+}
