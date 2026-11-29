@@ -12,6 +12,14 @@
 2. **The last changes did not isolate the cause.** More parameters, rewards or mechanisms, without a new scientific
    question, risk repeating the same test.
 3. **The learnability check does not show where the gap is.** It gives no specific mechanism to try next.
+4. **That check has an information confound.** In training, the standard learners used the world's `fainted` flag,
+   which ABI does not get. The owner's text calls this a "reward-information confound". More exactly, the flag is in
+   the learning target for both rewards. The R-abi reward itself does not use it. The flag's effect was not isolated.
+
+Points 1 and 4 were stated as archive reasons in the text the owner sent to the evolution-track session. That session
+added point 4 and this note after f4bcdad. The text also says the experiments could not reliably answer whether ABI
+can learn to find food. **This covers only this implementation, this world and these experiments.** Each registered
+"not shown" result below still stands. So does the narrow bump result, which is not food-finding.
 
 ## What was tried
 Seeds 100-109 are tuning seeds. "Not shown" means the registered criterion was not met. It does not prove there was
