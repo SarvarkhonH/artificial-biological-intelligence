@@ -88,3 +88,16 @@ Per seed (faints/1k, window on):
 - Not yet tested (hypothesis only): A shifts every plastic input onto a motor neuron by one common amount and then
   clips at 0. Once the small weights sit at 0, the shift is paid by the large weights, which are the prior synapses.
 - This is two tuning seeds and is reported as such. Under the protocol, no parameter may change after step 1.
+
+## Status (2026-11-29): stopped by the owner after step 2; step 3 was NOT run
+- **H2 is neither confirmed nor refuted.** Criteria (a), (b) and (c) were never evaluated, and H2 has not used seeds
+  0-9.
+- The stop came after the step-2 result was known (2 tuning seeds, prior weight about 1% of birth). It is an owner
+  decision about the direction of the whole maze track. It is not a registered stop rule and not a finding.
+- The 9/10 in step 1 comes from the same seeds that chose w_prior from 4 values, so it is probably optimistic.
+- **Correction to step 1's dominance note:** "a null (b) would be read as 'learning fails'" was too broad.
+  - It should say: "this rule (B+A) does not add to this prior, and may erase it".
+  - A dominance of 0.28 only rules out "no room to change actions".
+- **Correction to step 2's hypothesis:** A's shift is the same for all inputs of a neuron and can go up or down. A drains
+  the prior only if other inputs to that neuron are potentiated. Direct LTD on the prior synapses is another
+  candidate. Neither was tested.
