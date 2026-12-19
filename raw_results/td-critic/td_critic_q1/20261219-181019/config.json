@@ -1,0 +1,12 @@
+{
+  "experiment": "td_critic_q1",
+  "created": "20261219-181019",
+  "git_commit": "f7d0e8e567e22ef94729809645406714edd5b604",
+  "config": {
+    "seeds": [
+      620,
+      621,
+      622
+    ]
+  }
+}

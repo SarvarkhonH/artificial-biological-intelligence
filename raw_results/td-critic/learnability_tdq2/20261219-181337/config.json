@@ -1,0 +1,43 @@
+{
+  "experiment": "learnability_tdq2",
+  "created": "20261219-181337",
+  "git_commit": "618945655f5cbc8a70edadf0aaaf79d47a683650",
+  "config": {
+    "stage": "tdq2",
+    "eval_steps": 50000,
+    "grid": {
+      "LIN": [
+        {
+          "alpha": 0.003
+        },
+        {
+          "alpha": 0.01
+        },
+        {
+          "alpha": 0.03
+        },
+        {
+          "alpha": 0.1
+        }
+      ],
+      "DQN": [
+        {
+          "lr": 0.0003,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.0003,
+          "updates_per_step": 1.0
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 0.25
+        },
+        {
+          "lr": 0.001,
+          "updates_per_step": 1.0
+        }
+      ]
+    }
+  }
+}
