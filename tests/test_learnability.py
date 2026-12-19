@@ -134,3 +134,31 @@ def test_d2_dqn_s100_is_the_validated_setting_even_if_tuning_prefers_another():
         assert c[f"DQN/{r}"]["S100"] == lb.DQN_VALIDATED
         assert c[f"DQN/{r}"]["S20"] == lb.GRID["DQN"][0] != lb.DQN_VALIDATED
         assert c[f"LIN/{r}"]["S100"] == c[f"LIN/{r}"]["S20"] == lb.GRID["LIN"][0]
+
+
+def test_tdq2_no_flag_never_reaches_the_learning_target(monkeypatch):
+    """PROTOCOL_TD_CRITIC.md Q2: with flag False the learner gets done=False even on a faint step."""
+    import numpy as np
+    from benchmarks import learnability as L
+    seen = []
+
+    class Spy:
+        def act(self, x):
+            return 0                                   # always forward: bumps and faints come quickly
+        def learn(self, x, a, r, x2, done):
+            seen.append(done)
+        def q(self, x):
+            return np.zeros(5)
+
+    monkeypatch.setattr(L, "make_learner", lambda *a, **k: Spy())
+    monkeypatch.setattr(L, "evaluate", lambda *a, **k: dict(faints_1k=0.0, food_1k=0.0, bumps_1k=0.0))
+    L.train(dict(algo="LIN", reward="abi", world="maze", seed=999, setting={}, budgets=[3_000], flag=False))
+    assert len(seen) == 3_000 and not any(seen)
+
+
+def test_tdq2_jobs_use_new_seeds_and_committed_settings():
+    from benchmarks import learnability as L
+    jobs = L.tdq2_jobs()
+    assert {j["seed"] for j in jobs} == set(range(600, 610))
+    assert {(j["flag"], j["setting"]["alpha"], tuple(j["budgets"])) for j in jobs if j["algo"] == "LIN"} == {
+        (f, 0.1, (100_000, 500_000)) for f in (True, False)} | {(f, 0.03, (20_000,)) for f in (True, False)}

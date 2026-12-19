@@ -113,7 +113,8 @@ def train(job: dict) -> dict:
         a = learner.act(x)
         obs, info = w.step(a)
         x2 = encode(obs, L)
-        learner.learn(x, a, reward(obs, info), x2, info["fainted"])
+        # PROTOCOL_TD_CRITIC.md Q2: job["flag"] False -> the learning target never sees the world's `fainted` flag
+        learner.learn(x, a, reward(obs, info), x2, info["fainted"] if job.get("flag", True) else False)
         x = x2
         if t == ABI_STEPS:
             out["online_20k"] = rates(w.stats, t)
@@ -202,6 +203,51 @@ def test_jobs(settings: dict) -> list[dict]:
     return jobs
 
 
+TDQ2_SEEDS = list(range(600, 610))                         # PROTOCOL_TD_CRITIC.md: new seeds, run once
+
+
+def tdq2_jobs(algos=("LIN",), budgets_dqn=(20_000, 100_000)) -> list[dict]:
+    """Q2 of PROTOCOL_TD_CRITIC.md: R-abi, committed settings, with and without the faint flag (DQN: without only)."""
+    s = json.loads(SETTINGS.read_text())
+    jobs = refs("maze", TDQ2_SEEDS)
+    for algo in algos:
+        st = s[f"{algo}/abi"]
+        for flag in ((True, False) if algo == "LIN" else (False,)):
+            base = dict(algo=algo, reward="abi", world="maze", flag=flag)
+            for seed in TDQ2_SEEDS:
+                if algo == "LIN":
+                    jobs.append(dict(base, seed=seed, setting=st["S100"], budgets=list(BUDGETS[1:]), role="S100"))
+                    jobs.append(dict(base, seed=seed, setting=st["S20"], budgets=[BUDGETS[0]], role="S20"))
+                else:
+                    jobs.append(dict(base, seed=seed, setting=st["S100"], budgets=[b for b in budgets_dqn if b > 20_000],
+                                     role="S100"))
+                    jobs.append(dict(base, seed=seed, setting=st["S20"], budgets=[20_000], role="S20"))
+    return jobs
+
+
+def tdq2_verdict(res: list[dict]) -> dict:
+    """The Q2 rule (= `paired`, the learnability rule) per algorithm x flag x budget, against random."""
+    ref = {r["seed"]: r for r in res if r["algo"] == "REF"}
+    rnd = [ref[s]["random"]["faints_1k"] for s in TDQ2_SEEDS]
+    cells = {}
+    for r0 in res:
+        if r0["algo"] == "REF":
+            continue
+        for b in r0["checkpoints"]:
+            key = f"{r0['algo']}/{'flag' if r0['flag'] else 'noflag'}/{b}"
+            if key in cells:
+                continue
+            by = {r["seed"]: r["checkpoints"][b] for r in res if r["algo"] == r0["algo"]
+                  and r.get("flag") == r0["flag"] and b in r.get("checkpoints", {})}
+            if sorted(by) != TDQ2_SEEDS:
+                continue
+            f = [by[s]["faints_1k"] for s in TDQ2_SEEDS]
+            cells[key] = dict(paired(f, rnd), faints=f, food=float(np.mean([by[s]["food_1k"] for s in TDQ2_SEEDS])),
+                              finite=all(by[s]["finite"] for s in TDQ2_SEEDS))
+    return dict(cells=dict(sorted(cells.items())), random=rnd, random_mean=float(np.mean(rnd)),
+                random_food=float(np.mean([ref[s]["random"]["food_1k"] for s in TDQ2_SEEDS])))
+
+
 def paired(learner, random) -> dict:
     a, b = np.asarray(learner, float), np.asarray(random, float)
     d = a - b
@@ -253,7 +299,7 @@ def require_committed() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "control", "tune", "test"))
+    ap.add_argument("stage", choices=("smoke", "control", "tune", "test", "tdq2", "tdq2-dqn"))
     stage = ap.parse_args().stage
     if stage == "test":
         require_committed()
@@ -286,6 +332,22 @@ def main() -> None:
         SETTINGS.write_text(json.dumps({k: {"S20": v["S20"], "S100": v["S100"]} for k, v in chosen.items()},
                                        indent=1) + "\n", encoding="utf-8")
         print(json.dumps(chosen, indent=1))
+    elif stage in ("tdq2", "tdq2-dqn"):
+        root = RESULTS / f"learnability_{stage}"
+        if len(list(root.iterdir())) > 1:
+            raise SystemExit(f"{stage} already ran: seeds 600-609 are run once")
+        if stage == "tdq2":
+            res = run_all(tdq2_jobs(), run)
+        else:
+            first = sorted((RESULTS / "learnability_tdq2").glob("*/results.json"))
+            if len(first) != 1:
+                raise SystemExit("run stage tdq2 first: its random references are reused")
+            res = [r for r in json.loads(first[0].read_text()) if r["algo"] == "REF"]
+            res += run_all([j for j in tdq2_jobs(("DQN",)) if j["algo"] == "DQN"], run)
+        v = tdq2_verdict(res)
+        write_json(run / "verdict.json", v)
+        print(json.dumps({k: (dict(c, faints=None) if isinstance(c, dict) else c) for k, c in v["cells"].items()},
+                         indent=1))
     else:
         v = test_verdict(run_all(test_jobs(json.loads(SETTINGS.read_text())), run))
         write_json(run / "verdict.json", v)
