@@ -4,9 +4,25 @@
 synapses that learn by local biological rules, needs (hunger, pain) that make learning necessary, and a body
 that lives in a world. No datasets, no pretrained models, no backpropagation.
 
-> Status (2026-10): **research prototype.** What is below is what has been measured — nothing more.
-> We do not claim human-level, ChatGPT-level or rat-level intelligence. Every claim in this repository is tied
-> to a test or an experiment you can run yourself.
+> ## ⚠️ Status (2026-11-29): this architecture is **archived**
+>
+> Spiking neurons, STDP and dopamine — including the maze track — are no longer being developed. The code and
+> all results are kept. The wider research goal continues separately.
+>
+> - ABI learned a simple two-cue, two-action task and its reversal (10/10 seeds; 0/10 with plasticity off).
+>   That reproduces a known effect.
+> - **ABI was never shown to learn to find food in the maze.** The one confirmed maze result is narrow: fewer
+>   wall bumps, mostly from moving forward less.
+> - This does **not** prove that ABI cannot learn the maze. The cause was never found.
+>
+> **This branch (`main`) is the state before archiving. For the full record — every result, the mistakes, the raw
+> data and its hashes — read the [`archive/open-record`](../../tree/archive/open-record) branch, starting with
+> [OPEN_RECORD.md](../../blob/archive/open-record/research/OPEN_RECORD.md) and
+> [why the maze track was archived](../../blob/archive/open-record/research/ARCHIVE_MAZE.md).**
+>
+> What is below is what had been measured by 2026-10 — nothing more. We do not claim human-level,
+> ChatGPT-level or rat-level intelligence. Every claim in this repository is tied to a test or an experiment
+> you can run yourself.
 
 ## Why
 Large language models learn the *statistics of text* about the world. They have never touched it.
@@ -46,8 +62,9 @@ python -m abi.distal_reward --minutes 60 --seeds 0 1 2      # dopamine finds one
 ```
 
 ## Roadmap
-See [`ROADMAP.md`](ROADMAP.md). Each step must reproduce biology first, then solve a task, then be measured
-against baselines and its own energy bill.
+**Archived — no further steps are planned.** Kept for the record: see [`ROADMAP.md`](ROADMAP.md). The rule was
+that each step must reproduce biology first, then solve a task, then be measured against baselines and its own
+energy bill.
 
 ## License
 MIT — see [LICENSE](LICENSE).
