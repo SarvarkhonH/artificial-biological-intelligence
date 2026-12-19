@@ -1,0 +1,29 @@
+{
+ "vaqt": "2026-11-30T14:37:47",
+ "variant": "zichlik",
+ "model": [
+  "ridge",
+  0.1
+ ],
+ "sozlama": {
+  "AKDI": [
+   "taxminiy",
+   0.0
+  ],
+  "R3": [
+   "taxminiy",
+   0.0
+  ]
+ },
+ "ikkinchi_raqib": "R1",
+ "dev_natija": "75b5c9e6a56dca79f520120e4c6139aaf84955a001ebb9b0220e21d30bcae3a4",
+ "hash": {
+  "PROTOKOL.md": "2e8450bad1f3120687e99a43b539affcaa4ec79b81a5ca52d602e61c146f1619",
+  "OZGARISHLAR.md": "906237d9462710d4a4dc38932e83e187a6e81152d007d81646e54aedac43a9e9",
+  "core.py": "a60365d9dce792d646d6825b6b539dd9e77cac2fac7ef7c31e21a26fd3c10627",
+  "goals.py": "f4ecbeb4858f4b7ea5c4281d8d46d221cecc69736870bde80faae05be3aec869",
+  "evaluate.py": "69360905778fbcf792fa8cb9a1a29a8e37d90f7f6936847a22aa04ac22e0c758",
+  "run.py": "17e1614ef6a573a249e202754d0971017330bd5ec1b895e2a55bd4f30a6d80b1",
+  "test_akdi0.py": "db955d74a470e28ca05d2ea5bfb3bda38c79323257deae224e8e28be511e5160"
+ }
+}

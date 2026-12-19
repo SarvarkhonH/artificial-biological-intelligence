@@ -1,0 +1,3498 @@
+{
+ "AKDI": {
+  "2000": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 563048,
+   "olchangan": 8,
+   "soniya": 0.0274,
+   "sinov_sarfi": 1752364
+  },
+  "2001": {
+   "asboblar": [
+    1,
+    4,
+    7,
+    6,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 524796,
+   "olchangan": 8,
+   "soniya": 0.0221,
+   "sinov_sarfi": 1752364
+  },
+  "2002": {
+   "asboblar": [
+    1,
+    6,
+    4,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 505898,
+   "olchangan": 8,
+   "soniya": 0.0132,
+   "sinov_sarfi": 1752364
+  },
+  "2003": {
+   "asboblar": [
+    0,
+    1,
+    6,
+    4,
+    7,
+    2,
+    3,
+    5
+   ],
+   "sarf": 543304,
+   "olchangan": 8,
+   "soniya": 0.0141,
+   "sinov_sarfi": 1752364
+  },
+  "2004": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 541412,
+   "olchangan": 8,
+   "soniya": 0.0145,
+   "sinov_sarfi": 1752364
+  },
+  "2005": {
+   "asboblar": [
+    0,
+    1,
+    6,
+    7,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 559008,
+   "olchangan": 8,
+   "soniya": 0.0126,
+   "sinov_sarfi": 1752364
+  },
+  "2006": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 497534,
+   "olchangan": 8,
+   "soniya": 0.0107,
+   "sinov_sarfi": 1752364
+  },
+  "2007": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 579206,
+   "olchangan": 8,
+   "soniya": 0.0094,
+   "sinov_sarfi": 1752364
+  },
+  "2008": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 535126,
+   "olchangan": 8,
+   "soniya": 0.0082,
+   "sinov_sarfi": 1752364
+  },
+  "2009": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 537170,
+   "olchangan": 8,
+   "soniya": 0.0082,
+   "sinov_sarfi": 1752364
+  },
+  "2010": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 534550,
+   "olchangan": 8,
+   "soniya": 0.0093,
+   "sinov_sarfi": 1752364
+  },
+  "2011": {
+   "asboblar": [
+    1,
+    7,
+    4,
+    6,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 548782,
+   "olchangan": 8,
+   "soniya": 0.0096,
+   "sinov_sarfi": 1752364
+  },
+  "2012": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 495040,
+   "olchangan": 8,
+   "soniya": 0.0083,
+   "sinov_sarfi": 1752364
+  },
+  "2013": {
+   "asboblar": [
+    1,
+    6,
+    4,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 519350,
+   "olchangan": 8,
+   "soniya": 0.0095,
+   "sinov_sarfi": 1752364
+  },
+  "2014": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    2,
+    3,
+    5
+   ],
+   "sarf": 530572,
+   "olchangan": 8,
+   "soniya": 0.0079,
+   "sinov_sarfi": 1752364
+  },
+  "2015": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 519562,
+   "olchangan": 8,
+   "soniya": 0.0091,
+   "sinov_sarfi": 1752364
+  },
+  "2016": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 565376,
+   "olchangan": 8,
+   "soniya": 0.0083,
+   "sinov_sarfi": 1752364
+  },
+  "2017": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 550352,
+   "olchangan": 8,
+   "soniya": 0.008,
+   "sinov_sarfi": 1752364
+  },
+  "2018": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sarf": 506470,
+   "olchangan": 8,
+   "soniya": 0.0096,
+   "sinov_sarfi": 1752364
+  },
+  "2019": {
+   "asboblar": [
+    1,
+    6,
+    4,
+    7,
+    0,
+    2,
+    3,
+    5
+   ],
+   "sarf": 555026,
+   "olchangan": 8,
+   "soniya": 0.0079,
+   "sinov_sarfi": 1752364
+  }
+ },
+ "R3": {
+  "2000": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0074,
+   "sinov_sarfi": 1752364
+  },
+  "2001": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.008,
+   "sinov_sarfi": 1752364
+  },
+  "2002": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0074,
+   "sinov_sarfi": 1752364
+  },
+  "2003": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2004": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0073,
+   "sinov_sarfi": 1752364
+  },
+  "2005": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2006": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0078,
+   "sinov_sarfi": 1752364
+  },
+  "2007": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0074,
+   "sinov_sarfi": 1752364
+  },
+  "2008": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2009": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0076,
+   "sinov_sarfi": 1752364
+  },
+  "2010": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0076,
+   "sinov_sarfi": 1752364
+  },
+  "2011": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2012": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0074,
+   "sinov_sarfi": 1752364
+  },
+  "2013": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2014": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0073,
+   "sinov_sarfi": 1752364
+  },
+  "2015": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0076,
+   "sinov_sarfi": 1752364
+  },
+  "2016": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0076,
+   "sinov_sarfi": 1752364
+  },
+  "2017": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0075,
+   "sinov_sarfi": 1752364
+  },
+  "2018": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0079,
+   "sinov_sarfi": 1752364
+  },
+  "2019": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 180290,
+   "olchangan": 8,
+   "soniya": 0.0084,
+   "sinov_sarfi": 1752364
+  }
+ },
+ "R1": {
+  "2000": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2001": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2002": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2003": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2004": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2005": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2006": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2007": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2008": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2009": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2010": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2011": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2012": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2013": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2014": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2015": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2016": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2017": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2018": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  },
+  "2019": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 1752364
+  }
+ },
+ "R2": {
+  "2000": {
+   "asboblar": [
+    140,
+    110,
+    105,
+    18,
+    72,
+    103,
+    83,
+    89
+   ],
+   "sarf": 727922,
+   "olchangan": 8,
+   "soniya": 0.0001,
+   "sinov_sarfi": 8477162
+  },
+  "2001": {
+   "asboblar": [
+    100,
+    57,
+    35,
+    96,
+    8,
+    135,
+    5,
+    123
+   ],
+   "sarf": 1080820,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 13273192
+  },
+  "2002": {
+   "asboblar": [
+    83,
+    84,
+    65,
+    138,
+    25,
+    27,
+    109,
+    82
+   ],
+   "sarf": 829292,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 9927208
+  },
+  "2003": {
+   "asboblar": [
+    121,
+    37,
+    5,
+    88,
+    110,
+    96,
+    7,
+    62
+   ],
+   "sarf": 1093002,
+   "olchangan": 8,
+   "soniya": 0.0001,
+   "sinov_sarfi": 13410590
+  },
+  "2004": {
+   "asboblar": [
+    16,
+    3,
+    53,
+    99,
+    93,
+    30,
+    91,
+    15
+   ],
+   "sarf": 1327171,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 16796738
+  },
+  "2005": {
+   "asboblar": [
+    76,
+    106,
+    91,
+    92,
+    138,
+    95,
+    84,
+    29
+   ],
+   "sarf": 1371882,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 17384720
+  },
+  "2006": {
+   "asboblar": [
+    42,
+    67,
+    62,
+    68,
+    61,
+    83,
+    65,
+    36
+   ],
+   "sarf": 1607640,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 20235414
+  },
+  "2007": {
+   "asboblar": [
+    45,
+    3,
+    39,
+    71,
+    25,
+    137,
+    134,
+    135
+   ],
+   "sarf": 915272,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 11306250
+  },
+  "2008": {
+   "asboblar": [
+    113,
+    15,
+    37,
+    98,
+    130,
+    86,
+    77,
+    99
+   ],
+   "sarf": 991939,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 12142440
+  },
+  "2009": {
+   "asboblar": [
+    111,
+    115,
+    121,
+    133,
+    4,
+    132,
+    114,
+    120
+   ],
+   "sarf": 437140,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 4843432
+  },
+  "2010": {
+   "asboblar": [
+    96,
+    99,
+    108,
+    22,
+    102,
+    106,
+    48,
+    0
+   ],
+   "sarf": 833717,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 9936768
+  },
+  "2011": {
+   "asboblar": [
+    106,
+    109,
+    103,
+    107,
+    32,
+    124,
+    98,
+    100
+   ],
+   "sarf": 1172838,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 14532760
+  },
+  "2012": {
+   "asboblar": [
+    63,
+    49,
+    41,
+    77,
+    140,
+    130,
+    57,
+    0
+   ],
+   "sarf": 1085968,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 13464228
+  },
+  "2013": {
+   "asboblar": [
+    8,
+    31,
+    129,
+    88,
+    122,
+    12,
+    75,
+    56
+   ],
+   "sarf": 1203882,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 15150606
+  },
+  "2014": {
+   "asboblar": [
+    36,
+    26,
+    100,
+    109,
+    134,
+    98,
+    66,
+    58
+   ],
+   "sarf": 1019672,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 12579278
+  },
+  "2015": {
+   "asboblar": [
+    71,
+    136,
+    85,
+    13,
+    75,
+    40,
+    63,
+    100
+   ],
+   "sarf": 1199368,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 14665272
+  },
+  "2016": {
+   "asboblar": [
+    5,
+    7,
+    3,
+    18,
+    44,
+    100,
+    8,
+    116
+   ],
+   "sarf": 771512,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 9268680
+  },
+  "2017": {
+   "asboblar": [
+    137,
+    85,
+    117,
+    0,
+    122,
+    105,
+    17,
+    108
+   ],
+   "sarf": 658464,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 7627230
+  },
+  "2018": {
+   "asboblar": [
+    86,
+    84,
+    17,
+    132,
+    80,
+    130,
+    139,
+    57
+   ],
+   "sarf": 735330,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 8745830
+  },
+  "2019": {
+   "asboblar": [
+    1,
+    109,
+    131,
+    7,
+    119,
+    83,
+    17,
+    76
+   ],
+   "sarf": 620508,
+   "olchangan": 8,
+   "soniya": 0.0,
+   "sinov_sarfi": 7191766
+  }
+ },
+ "R4": {
+  "2000": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0198,
+   "sinov_sarfi": 7879184
+  },
+  "2001": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.02,
+   "sinov_sarfi": 7879184
+  },
+  "2002": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0205,
+   "sinov_sarfi": 7879184
+  },
+  "2003": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0203,
+   "sinov_sarfi": 7879184
+  },
+  "2004": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0209,
+   "sinov_sarfi": 7879184
+  },
+  "2005": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0208,
+   "sinov_sarfi": 7879184
+  },
+  "2006": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.022,
+   "sinov_sarfi": 7879184
+  },
+  "2007": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0215,
+   "sinov_sarfi": 7879184
+  },
+  "2008": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0195,
+   "sinov_sarfi": 7879184
+  },
+  "2009": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0194,
+   "sinov_sarfi": 7879184
+  },
+  "2010": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0194,
+   "sinov_sarfi": 7879184
+  },
+  "2011": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0195,
+   "sinov_sarfi": 7879184
+  },
+  "2012": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0192,
+   "sinov_sarfi": 7879184
+  },
+  "2013": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.019,
+   "sinov_sarfi": 7879184
+  },
+  "2014": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.019,
+   "sinov_sarfi": 7879184
+  },
+  "2015": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0189,
+   "sinov_sarfi": 7879184
+  },
+  "2016": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.019,
+   "sinov_sarfi": 7879184
+  },
+  "2017": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.019,
+   "sinov_sarfi": 7879184
+  },
+  "2018": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0189,
+   "sinov_sarfi": 7879184
+  },
+  "2019": {
+   "asboblar": [
+    32,
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0189,
+   "sinov_sarfi": 7879184
+  }
+ },
+ "R5": {
+  "2000": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0166,
+   "sinov_sarfi": 20183266
+  },
+  "2001": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0163,
+   "sinov_sarfi": 20183266
+  },
+  "2002": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0163,
+   "sinov_sarfi": 20183266
+  },
+  "2003": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0163,
+   "sinov_sarfi": 20183266
+  },
+  "2004": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0162,
+   "sinov_sarfi": 20183266
+  },
+  "2005": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0162,
+   "sinov_sarfi": 20183266
+  },
+  "2006": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2007": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2008": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.016,
+   "sinov_sarfi": 20183266
+  },
+  "2009": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0162,
+   "sinov_sarfi": 20183266
+  },
+  "2010": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2011": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2012": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0162,
+   "sinov_sarfi": 20183266
+  },
+  "2013": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2014": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0161,
+   "sinov_sarfi": 20183266
+  },
+  "2015": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0164,
+   "sinov_sarfi": 20183266
+  },
+  "2016": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0164,
+   "sinov_sarfi": 20183266
+  },
+  "2017": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0164,
+   "sinov_sarfi": 20183266
+  },
+  "2018": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0164,
+   "sinov_sarfi": 20183266
+  },
+  "2019": {
+   "asboblar": [
+    28,
+    21,
+    35,
+    29,
+    22,
+    15,
+    34,
+    1
+   ],
+   "sarf": 4743660,
+   "olchangan": 36,
+   "soniya": 0.0165,
+   "sinov_sarfi": 20183266
+  }
+ },
+ "R6": {
+  "2000": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2001": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2002": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2003": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2004": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2005": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2006": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2007": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2008": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2009": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2010": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2011": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2012": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2013": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2014": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2015": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2016": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2017": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  },
+  "2018": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0008,
+   "sinov_sarfi": 1752364
+  },
+  "2019": {
+   "asboblar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 178626,
+   "olchangan": 8,
+   "soniya": 0.0007,
+   "sinov_sarfi": 1752364
+  }
+ },
+ "N1": {
+  "2000": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    2,
+    7,
+    17,
+    11
+   ],
+   "sarf": 559551,
+   "olchangan": 8,
+   "soniya": 0.0193,
+   "sinov_sarfi": 2576830
+  },
+  "2001": {
+   "asboblar": [
+    1,
+    0,
+    6,
+    2,
+    4,
+    19,
+    7,
+    16
+   ],
+   "sarf": 541828,
+   "olchangan": 8,
+   "soniya": 0.0244,
+   "sinov_sarfi": 2257400
+  },
+  "2002": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    6,
+    2,
+    5,
+    7,
+    3
+   ],
+   "sarf": 533134,
+   "olchangan": 8,
+   "soniya": 0.0552,
+   "sinov_sarfi": 1752364
+  },
+  "2003": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    7,
+    6,
+    16,
+    11,
+    12
+   ],
+   "sarf": 582405,
+   "olchangan": 8,
+   "soniya": 0.0191,
+   "sinov_sarfi": 3135280
+  },
+  "2004": {
+   "asboblar": [
+    1,
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sarf": 512168,
+   "olchangan": 8,
+   "soniya": 0.0175,
+   "sinov_sarfi": 1752364
+  },
+  "2005": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    2,
+    6,
+    7,
+    3,
+    22
+   ],
+   "sarf": 551550,
+   "olchangan": 9,
+   "soniya": 0.0177,
+   "sinov_sarfi": 1763012
+  },
+  "2006": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    0,
+    2,
+    16,
+    26
+   ],
+   "sarf": 487706,
+   "olchangan": 8,
+   "soniya": 0.0205,
+   "sinov_sarfi": 2101156
+  },
+  "2007": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    23,
+    25,
+    16,
+    14
+   ],
+   "sarf": 586901,
+   "olchangan": 9,
+   "soniya": 0.0131,
+   "sinov_sarfi": 2674296
+  },
+  "2008": {
+   "asboblar": [
+    1,
+    0,
+    2,
+    4,
+    6,
+    3,
+    7,
+    5
+   ],
+   "sarf": 520432,
+   "olchangan": 8,
+   "soniya": 0.0164,
+   "sinov_sarfi": 1752364
+  },
+  "2009": {
+   "asboblar": [
+    1,
+    6,
+    4,
+    11,
+    7,
+    0,
+    14,
+    2
+   ],
+   "sarf": 723213,
+   "olchangan": 12,
+   "soniya": 0.0176,
+   "sinov_sarfi": 2948786
+  },
+  "2010": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    16,
+    11,
+    2
+   ],
+   "sarf": 603518,
+   "olchangan": 8,
+   "soniya": 0.0171,
+   "sinov_sarfi": 2780472
+  },
+  "2011": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    2,
+    6,
+    7,
+    16,
+    19
+   ],
+   "sarf": 569208,
+   "olchangan": 8,
+   "soniya": 0.012,
+   "sinov_sarfi": 2257400
+  },
+  "2012": {
+   "asboblar": [
+    0,
+    1,
+    6,
+    4,
+    2,
+    19,
+    7,
+    23
+   ],
+   "sarf": 561204,
+   "olchangan": 10,
+   "soniya": 0.0106,
+   "sinov_sarfi": 1824554
+  },
+  "2013": {
+   "asboblar": [
+    1,
+    0,
+    7,
+    2,
+    25,
+    3,
+    68,
+    4
+   ],
+   "sarf": 583082,
+   "olchangan": 11,
+   "soniya": 0.0097,
+   "sinov_sarfi": 2431946
+  },
+  "2014": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    2,
+    7,
+    3,
+    6,
+    11
+   ],
+   "sarf": 620426,
+   "olchangan": 10,
+   "soniya": 0.0108,
+   "sinov_sarfi": 2435944
+  },
+  "2015": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    6,
+    7,
+    16,
+    2,
+    3
+   ],
+   "sarf": 550205,
+   "olchangan": 8,
+   "soniya": 0.0113,
+   "sinov_sarfi": 2178896
+  },
+  "2016": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    2,
+    6,
+    3,
+    8,
+    7
+   ],
+   "sarf": 639404,
+   "olchangan": 8,
+   "soniya": 0.0138,
+   "sinov_sarfi": 3229768
+  },
+  "2017": {
+   "asboblar": [
+    7,
+    0,
+    1,
+    4,
+    2,
+    6,
+    11,
+    12
+   ],
+   "sarf": 597501,
+   "olchangan": 8,
+   "soniya": 0.0139,
+   "sinov_sarfi": 2819944
+  },
+  "2018": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    11,
+    0,
+    2,
+    25
+   ],
+   "sarf": 540911,
+   "olchangan": 8,
+   "soniya": 0.0103,
+   "sinov_sarfi": 2249124
+  },
+  "2019": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    6,
+    7,
+    11,
+    22,
+    2
+   ],
+   "sarf": 526707,
+   "olchangan": 8,
+   "soniya": 0.0084,
+   "sinov_sarfi": 2364588
+  }
+ },
+ "N2": {
+  "2000": {
+   "asboblar": [
+    16,
+    91,
+    2,
+    5,
+    40,
+    125,
+    13
+   ],
+   "sarf": 3472425,
+   "olchangan": 27,
+   "soniya": 0.0262,
+   "sinov_sarfi": 7559344
+  },
+  "2001": {
+   "asboblar": [
+    1,
+    7,
+    11,
+    2,
+    5,
+    17,
+    19,
+    40
+   ],
+   "sarf": 1938482,
+   "olchangan": 20,
+   "soniya": 0.0106,
+   "sinov_sarfi": 5974414
+  },
+  "2002": {
+   "asboblar": [
+    1,
+    7,
+    12,
+    6,
+    2,
+    9,
+    5
+   ],
+   "sarf": 3329033,
+   "olchangan": 21,
+   "soniya": 0.0212,
+   "sinov_sarfi": 3372008
+  },
+  "2003": {
+   "asboblar": [
+    1,
+    21,
+    22,
+    5,
+    11,
+    40,
+    2,
+    13
+   ],
+   "sarf": 3041738,
+   "olchangan": 30,
+   "soniya": 0.0121,
+   "sinov_sarfi": 6797678
+  },
+  "2004": {
+   "asboblar": [
+    14,
+    12,
+    22,
+    8,
+    61,
+    13,
+    40,
+    2
+   ],
+   "sarf": 3620891,
+   "olchangan": 33,
+   "soniya": 0.0176,
+   "sinov_sarfi": 10732770
+  },
+  "2005": {
+   "asboblar": [
+    1,
+    6,
+    22,
+    5,
+    35,
+    3,
+    51,
+    9
+   ],
+   "sarf": 2886896,
+   "olchangan": 26,
+   "soniya": 0.0111,
+   "sinov_sarfi": 9179780
+  },
+  "2006": {
+   "asboblar": [
+    1,
+    7,
+    17,
+    11,
+    5,
+    10,
+    19,
+    40
+   ],
+   "sarf": 1721056,
+   "olchangan": 18,
+   "soniya": 0.0099,
+   "sinov_sarfi": 7046902
+  },
+  "2007": {
+   "asboblar": [
+    1,
+    4,
+    7,
+    51,
+    5,
+    11,
+    3,
+    2
+   ],
+   "sarf": 1759717,
+   "olchangan": 21,
+   "soniya": 0.0094,
+   "sinov_sarfi": 4416176
+  },
+  "2008": {
+   "asboblar": [
+    1,
+    19,
+    6,
+    5,
+    4,
+    49
+   ],
+   "sarf": 3184649,
+   "olchangan": 25,
+   "soniya": 0.018,
+   "sinov_sarfi": 3563358
+  },
+  "2009": {
+   "asboblar": [
+    1,
+    7,
+    6,
+    8
+   ],
+   "sarf": 2909897,
+   "olchangan": 23,
+   "soniya": 0.0152,
+   "sinov_sarfi": 2065404
+  },
+  "2010": {
+   "asboblar": [
+    1,
+    6,
+    92,
+    2,
+    9,
+    23,
+    5,
+    40
+   ],
+   "sarf": 1802138,
+   "olchangan": 24,
+   "soniya": 0.0101,
+   "sinov_sarfi": 7270128
+  },
+  "2011": {
+   "asboblar": [
+    1,
+    6,
+    7,
+    8,
+    61,
+    23,
+    5,
+    40
+   ],
+   "sarf": 2867319,
+   "olchangan": 25,
+   "soniya": 0.0148,
+   "sinov_sarfi": 7952638
+  },
+  "2012": {
+   "asboblar": [
+    19,
+    51,
+    2,
+    9,
+    7,
+    13,
+    4,
+    11
+   ],
+   "sarf": 1868194,
+   "olchangan": 22,
+   "soniya": 0.0131,
+   "sinov_sarfi": 6942120
+  },
+  "2013": {
+   "asboblar": [
+    1,
+    4,
+    22,
+    2,
+    5,
+    36,
+    12,
+    15
+   ],
+   "sarf": 2956158,
+   "olchangan": 32,
+   "soniya": 0.0132,
+   "sinov_sarfi": 6558572
+  },
+  "2014": {
+   "asboblar": [
+    1,
+    7,
+    12,
+    6,
+    8,
+    61,
+    17,
+    9
+   ],
+   "sarf": 2578511,
+   "olchangan": 23,
+   "soniya": 0.0151,
+   "sinov_sarfi": 7142290
+  },
+  "2015": {
+   "asboblar": [
+    1,
+    7,
+    54,
+    5,
+    40,
+    3,
+    0,
+    8
+   ],
+   "sarf": 2508978,
+   "olchangan": 22,
+   "soniya": 0.0127,
+   "sinov_sarfi": 8177824
+  },
+  "2016": {
+   "asboblar": [
+    6,
+    1,
+    22,
+    5,
+    11,
+    36,
+    2,
+    10
+   ],
+   "sarf": 1737254,
+   "olchangan": 18,
+   "soniya": 0.0093,
+   "sinov_sarfi": 7173704
+  },
+  "2017": {
+   "asboblar": [
+    1,
+    23,
+    5,
+    4,
+    12,
+    52,
+    2,
+    40
+   ],
+   "sarf": 1560377,
+   "olchangan": 19,
+   "soniya": 0.0095,
+   "sinov_sarfi": 7070140
+  },
+  "2018": {
+   "asboblar": [
+    1,
+    4,
+    22,
+    2,
+    5,
+    40,
+    11,
+    34
+   ],
+   "sarf": 3776025,
+   "olchangan": 25,
+   "soniya": 0.0134,
+   "sinov_sarfi": 11267532
+  },
+  "2019": {
+   "asboblar": [
+    1,
+    6,
+    93,
+    2,
+    34,
+    23,
+    5,
+    16
+   ],
+   "sarf": 2955248,
+   "olchangan": 28,
+   "soniya": 0.0129,
+   "sinov_sarfi": 8704392
+  }
+ },
+ "N3": {
+  "2000": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    6,
+    7,
+    11,
+    12,
+    2
+   ],
+   "sarf": 642280,
+   "olchangan": 8,
+   "soniya": 0.0056,
+   "sinov_sarfi": 2819944
+  },
+  "2001": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    11,
+    7,
+    0,
+    16,
+    2
+   ],
+   "sarf": 601788,
+   "olchangan": 8,
+   "soniya": 0.0055,
+   "sinov_sarfi": 2780472
+  },
+  "2002": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    7,
+    11,
+    2,
+    12
+   ],
+   "sarf": 644140,
+   "olchangan": 8,
+   "soniya": 0.0055,
+   "sinov_sarfi": 2819944
+  },
+  "2003": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    2,
+    6,
+    7,
+    14,
+    11
+   ],
+   "sarf": 601768,
+   "olchangan": 8,
+   "soniya": 0.0054,
+   "sinov_sarfi": 2948786
+  },
+  "2004": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    2,
+    7,
+    21,
+    22
+   ],
+   "sarf": 529816,
+   "olchangan": 8,
+   "soniya": 0.0059,
+   "sinov_sarfi": 1721786
+  },
+  "2005": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    2,
+    7,
+    3,
+    22
+   ],
+   "sarf": 517368,
+   "olchangan": 8,
+   "soniya": 0.0057,
+   "sinov_sarfi": 1763012
+  },
+  "2006": {
+   "asboblar": [
+    1,
+    0,
+    4,
+    2,
+    3,
+    6,
+    11,
+    5
+   ],
+   "sarf": 637492,
+   "olchangan": 8,
+   "soniya": 0.0059,
+   "sinov_sarfi": 2664392
+  },
+  "2007": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    7,
+    11,
+    2,
+    3
+   ],
+   "sarf": 575498,
+   "olchangan": 8,
+   "soniya": 0.0058,
+   "sinov_sarfi": 2435944
+  },
+  "2008": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    2,
+    6,
+    7,
+    3,
+    12
+   ],
+   "sarf": 554338,
+   "olchangan": 8,
+   "soniya": 0.0057,
+   "sinov_sarfi": 2218368
+  },
+  "2009": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    6,
+    11,
+    7,
+    12,
+    2
+   ],
+   "sarf": 619636,
+   "olchangan": 8,
+   "soniya": 0.0057,
+   "sinov_sarfi": 2819944
+  },
+  "2010": {
+   "asboblar": [
+    1,
+    4,
+    7,
+    6,
+    11,
+    15,
+    0,
+    14
+   ],
+   "sarf": 650226,
+   "olchangan": 8,
+   "soniya": 0.0058,
+   "sinov_sarfi": 3517214
+  },
+  "2011": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    6,
+    11,
+    14,
+    2,
+    7
+   ],
+   "sarf": 619786,
+   "olchangan": 8,
+   "soniya": 0.0058,
+   "sinov_sarfi": 2948786
+  },
+  "2012": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    2,
+    6,
+    3,
+    11,
+    7
+   ],
+   "sarf": 615962,
+   "olchangan": 8,
+   "soniya": 0.0054,
+   "sinov_sarfi": 2435944
+  },
+  "2013": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    19,
+    11,
+    2
+   ],
+   "sarf": 581986,
+   "olchangan": 8,
+   "soniya": 0.0054,
+   "sinov_sarfi": 2514448
+  },
+  "2014": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    12,
+    0,
+    11,
+    15
+   ],
+   "sarf": 652980,
+   "olchangan": 8,
+   "soniya": 0.0053,
+   "sinov_sarfi": 3388372
+  },
+  "2015": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    6,
+    11,
+    7,
+    2,
+    16
+   ],
+   "sarf": 630498,
+   "olchangan": 8,
+   "soniya": 0.0052,
+   "sinov_sarfi": 2780472
+  },
+  "2016": {
+   "asboblar": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    19,
+    2,
+    11
+   ],
+   "sarf": 593236,
+   "olchangan": 8,
+   "soniya": 0.0061,
+   "sinov_sarfi": 2514448
+  },
+  "2017": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    0,
+    7,
+    12,
+    11,
+    2
+   ],
+   "sarf": 641920,
+   "olchangan": 8,
+   "soniya": 0.0055,
+   "sinov_sarfi": 2819944
+  },
+  "2018": {
+   "asboblar": [
+    1,
+    4,
+    0,
+    6,
+    7,
+    12,
+    16,
+    11
+   ],
+   "sarf": 667672,
+   "olchangan": 8,
+   "soniya": 0.0056,
+   "sinov_sarfi": 3135280
+  },
+  "2019": {
+   "asboblar": [
+    1,
+    4,
+    6,
+    7,
+    11,
+    0,
+    16,
+    24
+   ],
+   "sarf": 653718,
+   "olchangan": 8,
+   "soniya": 0.0053,
+   "sinov_sarfi": 2920140
+  }
+ },
+ "R7": {
+  "2000": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2001": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2002": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2003": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2004": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2005": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2006": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2007": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2008": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2009": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2010": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2011": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2012": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2013": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2014": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2015": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2016": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2017": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2018": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2019": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  }
+ },
+ "R8": {
+  "2000": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2001": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2002": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2003": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2004": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2005": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2006": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2007": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2008": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2009": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2010": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2011": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2012": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2013": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2014": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2015": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2016": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2017": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2018": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  },
+  "2019": {
+   "asboblar": [],
+   "sarf": 0,
+   "olchangan": 0,
+   "soniya": 0.0,
+   "sinov_sarfi": 0
+  }
+ }
+}

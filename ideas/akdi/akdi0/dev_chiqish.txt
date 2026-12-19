@@ -1,0 +1,109 @@
+{
+ "model": {
+  "variant": "zichlik",
+  "model": [
+   "ridge",
+   0.1
+  ],
+  "ortacha": 0.8840175315994167,
+  "usullar": {
+   "R1": 0.9236631450100701,
+   "R2": 0.8637760000694493,
+   "R4": 0.9236631450100701,
+   "R5": 0.9213038231821654,
+   "R6": 0.9208217005810588,
+   "R8": 0.7508773757436858
+  }
+ },
+ "grid": {
+  "AKDI": [
+   {
+    "cfg": [
+     "aniq",
+     0.0
+    ],
+    "ball": 0.8964692281871427
+   },
+   {
+    "cfg": [
+     "aniq",
+     0.1
+    ],
+    "ball": 0.8964692281871427
+   },
+   {
+    "cfg": [
+     "taxminiy",
+     0.0
+    ],
+    "ball": 0.9119314130610923
+   },
+   {
+    "cfg": [
+     "taxminiy",
+     0.1
+    ],
+    "ball": 0.9117936720142602
+   }
+  ],
+  "R3": [
+   {
+    "cfg": [
+     "aniq",
+     0.0
+    ],
+    "ball": 0.9043415630715096
+   },
+   {
+    "cfg": [
+     "aniq",
+     0.1
+    ],
+    "ball": 0.9043415630715096
+   },
+   {
+    "cfg": [
+     "taxminiy",
+     0.0
+    ],
+    "ball": 0.9224713521772344
+   },
+   {
+    "cfg": [
+     "taxminiy",
+     0.1
+    ],
+    "ball": 0.9224713521772344
+   }
+  ]
+ },
+ "maqsadlar": [
+  {
+   "maqsad": "boglangan",
+   "yaroqli": true,
+   "oquv_ha": 31,
+   "oquv_soni": 52,
+   "sinov_ha": 112,
+   "sinov_soni": 156
+  },
+  {
+   "maqsad": "ikki_bolakli",
+   "yaroqli": true,
+   "oquv_ha": 26,
+   "oquv_soni": 52,
+   "sinov_ha": 35,
+   "sinov_soni": 156
+  },
+  {
+   "maqsad": "sikl_bor",
+   "yaroqli": true,
+   "oquv_ha": 30,
+   "oquv_soni": 52,
+   "sinov_ha": 136,
+   "sinov_soni": 156
+  }
+ ],
+ "byudjet": 41524,
+ "soniya": 1.9
+}
+QULF 49372b1294bcd93655f12ffcc1386d224e9d92e9aeb8112cfe18368babb0a74d {"variant": "zichlik", "model": ["ridge", 0.1], "sozlama": {"AKDI": ["taxminiy", 0.0], "R3": ["taxminiy", 0.0]}, "ikkinchi_raqib": "R1"}
