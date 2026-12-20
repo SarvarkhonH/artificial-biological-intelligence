@@ -1,0 +1,71 @@
+[
+  {
+    "seed": 623,
+    "rule": "d1",
+    "trial1": {
+      "cue": 0.0,
+      "reward": 1.0
+    },
+    "last": {
+      "cue": 0.3793427288925644,
+      "reward": 0.004954641471207388
+    },
+    "omission": {
+      "cue": 0.37932730220840405,
+      "reward": -0.9951238167894627
+    },
+    "checks": {
+      "a_reward_gone": true,
+      "c_omission_dip": true,
+      "b2_cue_transfer": true
+    },
+    "passes": true,
+    "updates": 15027
+  },
+  {
+    "seed": 624,
+    "rule": "d1",
+    "trial1": {
+      "cue": 0.0,
+      "reward": 1.0
+    },
+    "last": {
+      "cue": 0.38164794207685704,
+      "reward": 0.006225038601441746
+    },
+    "omission": {
+      "cue": 0.3813293216391107,
+      "reward": -0.9942322026634014
+    },
+    "checks": {
+      "a_reward_gone": true,
+      "c_omission_dip": true,
+      "b2_cue_transfer": true
+    },
+    "passes": true,
+    "updates": 15017
+  },
+  {
+    "seed": 625,
+    "rule": "d1",
+    "trial1": {
+      "cue": 0.0,
+      "reward": 1.0
+    },
+    "last": {
+      "cue": 0.3828605334558073,
+      "reward": 0.007103661767223102
+    },
+    "omission": {
+      "cue": 0.3833279669751539,
+      "reward": -0.9927192243473419
+    },
+    "checks": {
+      "a_reward_gone": true,
+      "c_omission_dip": true,
+      "b2_cue_transfer": true
+    },
+    "passes": true,
+    "updates": 14894
+  }
+]

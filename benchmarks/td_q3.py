@@ -3,8 +3,7 @@
 Same harness as Q2 (benchmarks/learnability.py): train online in the `train` world, then evaluate a copy with
 plasticity and critic OFF in the separate `eval` world for EVAL_STEPS. ABI keeps its own motor noise (no epsilon).
 
-NOT RUN: the protocol stops Q3 because Q1 failed its registered rule (RESULTS_TD_CRITIC.md). It runs only after an
-owner-approved deviation.
+Allowed since Q1 passed under deviation D1 (RESULTS_TD_CRITIC.md). The life length B is the owner's choice.
 
     python -m benchmarks.td_q3 smoke                 # seed 900, 2 000 steps: crash and speed only
     python -m benchmarks.td_q3 run --steps B         # seeds 600-609, arms td_intero exd_intero exd_frozen
@@ -91,8 +90,13 @@ def main() -> None:
     a = ap.parse_args()
     if a.stage == "smoke":
         jobs = [dict(arm=arm, seed=900, steps=2_000) for arm in ARMS]
-    else:
-        raise SystemExit("Q3 is stopped by PROTOCOL_TD_CRITIC.md (Q1 failed); it needs an approved deviation")
+    else:                                     # Q1 passed under deviation D1 (RESULTS_TD_CRITIC.md)
+        if a.steps <= 0:
+            raise SystemExit("give --steps: the life length is the owner's choice (PROTOCOL_TD_CRITIC.md)")
+        root = __import__("common.runlog", fromlist=["RESULTS"]).RESULTS / "td_q3_run"
+        if root.exists() and any(root.glob("*/results.json")):
+            raise SystemExit("Q3 already ran: seeds 600-609 are run once")
+        jobs = [dict(arm=arm, seed=s, steps=a.steps) for arm in ARMS for s in SEEDS]
     run = new_run(f"td_q3_{a.stage}", vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
