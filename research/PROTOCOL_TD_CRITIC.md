@@ -86,3 +86,11 @@ copy with plasticity and critic **off** in the separate `eval` world for 50 000 
 - Work under this protocol stops on 2027-01-05, the date of the rung-1 rule. This protocol uses no seeds 0-9 and
   does not change that rule.
 - No push without the owner's permission for that push.
+
+## Deviation D1 (2026-12-20, approved by the owner in chat: "ha"), written before its run
+Q1 failed by check (b) on seeds 620-622 (`RESULTS_TD_CRITIC.md`). The cause was the check's design, not shown to be
+the critic: in a task that never ends, the inter-trial interval itself predicts reward, so the cue adds only part of
+the reward's value. Check (b) is replaced; (a) and (c) are unchanged:
+- **(b') on the last paired trial, delta at cue onset > 0.2 and > 10 x delta at reward.**
+- New seeds **623, 624, 625**, each run once. Pass: (a), (b') and (c) on 3/3 seeds. Seeds 620-622 stay FAIL.
+- Q3's stop rule now reads: Q3 runs if Q1 passes under D1. Its life length and machine are the owner's choice.

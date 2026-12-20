@@ -6,7 +6,8 @@ TDCritic: linear TD(lambda) on a feature vector; the weight change is a three-fa
     delta_t = r_t + gamma V(s_t) - V(s_{t-1});  e = gamma lambda e + phi(s_{t-1});  v += alpha / |phi|^2 delta e
 
 Q1 (Schultz check) runs here:
-    python -m abi.td_critic --seeds 620 621 622
+    python -m abi.td_critic --seeds 620 621 622                     # as registered: FAIL (RESULTS_TD_CRITIC.md)
+    python -m abi.td_critic --seeds 623 624 625 --rule d1           # deviation D1
 """
 from __future__ import annotations
 
@@ -56,7 +57,7 @@ class TDCritic:
 CSC, REWARD_AT, TRIALS = 20, 10, 300
 
 
-def conditioning(seed: int) -> dict:
+def conditioning(seed: int, rule: str = "v1") -> dict:
     """Cue at step 0, reward 1 at step REWARD_AT, ITI 20-40 steps; TRIALS paired trials, then one omission."""
     rng = stream(seed, "td_critic.q1.iti")
     critic = TDCritic(CSC)
@@ -85,18 +86,22 @@ def conditioning(seed: int) -> dict:
     omit = trial(False)
     ref = first["reward"]
     checks = {"a_reward_gone": last["reward"] < 0.2 * ref,
-              "b_cue_burst": last["cue"] > 0.5 * ref,
               "c_omission_dip": omit["reward"] < -0.5 * ref}
-    return {"seed": seed, "trial1": first, "last": last, "omission": omit, "checks": checks,
+    if rule == "v1":                                       # as registered (98680b1)
+        checks["b_cue_burst"] = last["cue"] > 0.5 * ref
+    else:                                                  # deviation D1 (PROTOCOL_TD_CRITIC.md)
+        checks["b2_cue_transfer"] = last["cue"] > 0.2 and last["cue"] > 10 * last["reward"]
+    return {"seed": seed, "rule": rule, "trial1": first, "last": last, "omission": omit, "checks": checks,
             "passes": all(checks.values()), "updates": critic.n_updates}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
+    ap.add_argument("--rule", choices=("v1", "d1"), default="v1")
     a = ap.parse_args()
     run = new_run("td_critic_q1", vars(a), "")
-    res = [conditioning(s) for s in a.seeds]
+    res = [conditioning(s, a.rule) for s in a.seeds]
     for r in res:
         f = lambda d: {k: round(v, 4) for k, v in d.items()}
         print(f"seed {r['seed']}: trial1 {f(r['trial1'])}  last {f(r['last'])}  omission {f(r['omission'])}  "
