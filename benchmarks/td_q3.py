@@ -7,6 +7,7 @@ Allowed since Q1 passed under deviation D1 (RESULTS_TD_CRITIC.md). The life leng
 
     python -m benchmarks.td_q3 smoke                 # seed 900, 2 000 steps: crash and speed only
     python -m benchmarks.td_q3 run --steps B         # seeds 600-609, arms td_intero exd_intero exd_frozen
+    python -m benchmarks.td_q3 run --steps 500000 --seeds 600 601 602 603     # one Kaggle part
 """
 from __future__ import annotations
 
@@ -87,6 +88,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("smoke", "run"))
     ap.add_argument("--steps", type=int, default=0)
+    ap.add_argument("--seeds", type=int, nargs="+", default=SEEDS,
+                    help="a part of 600-609 (Kaggle's 12-hour sessions); parts are merged and checked afterwards")
     a = ap.parse_args()
     if a.stage == "smoke":
         jobs = [dict(arm=arm, seed=900, steps=2_000) for arm in ARMS]
@@ -96,7 +99,10 @@ def main() -> None:
         root = __import__("common.runlog", fromlist=["RESULTS"]).RESULTS / "td_q3_run"
         if root.exists() and any(root.glob("*/results.json")):
             raise SystemExit("Q3 already ran: seeds 600-609 are run once")
-        jobs = [dict(arm=arm, seed=s, steps=a.steps) for arm in ARMS for s in SEEDS]
+        if not set(a.seeds) <= set(SEEDS):
+            raise SystemExit("Q3 seeds are 600-609 only")
+        # longest jobs first, so the two workers finish together
+        jobs = [dict(arm=arm, seed=s, steps=a.steps) for arm in ARMS for s in a.seeds]
     run = new_run(f"td_q3_{a.stage}", vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
