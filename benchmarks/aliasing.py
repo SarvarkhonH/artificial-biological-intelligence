@@ -38,7 +38,8 @@ def measure(seed: int) -> dict:
     Xa, Sa, Xb, Sb = X[:TRAIN], S[:TRAIN], X[TRAIN:], S[TRAIN:]
     nn = np.empty(TEST, int)
     for i in range(0, TEST, 500):
-        d = ((Xb[i:i + 500, None, :] - Xa[None, :, :]) ** 2).sum(-1)
+        b = Xb[i:i + 500]                                   # |a-b|^2 without the (500, TRAIN, dim) array
+        d = (b ** 2).sum(1)[:, None] - 2.0 * b @ Xa.T + (Xa ** 2).sum(1)[None, :]
         nn[i:i + 500] = d.argmin(1)
     rnd = stream(seed, "aliasing.chance").integers(0, TRAIN, TEST)
 
