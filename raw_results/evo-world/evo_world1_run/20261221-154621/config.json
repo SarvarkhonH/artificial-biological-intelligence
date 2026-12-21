@@ -1,0 +1,13 @@
+{
+  "experiment": "evo_world1_run",
+  "created": "20261221-154621",
+  "git_commit": "ec4c5ab4e7591b035aa7f295de20a95c9e850275",
+  "config": {
+    "stage": "run",
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  }
+}
