@@ -18,3 +18,25 @@ Each seed once. Food per 600-step life on 512 unseen worlds (total; ceiling ~150
 - v0 (smoke) and v1 agree on one thing: evolution took the cheapest route each time and never used the rule.
 
 Not done: longer evolution, other optimisers, a measured patrol baseline. Each needs a new protocol and new seeds.
+
+# Results: PROTOCOL_EVO_WORLD2.md, code 8c9749e (shared competitive world)
+
+`python -m evo.world2 run --seeds 11 12 13`, 2026-12-22, 29 min, each seed once. Food per creature per 400-step life,
+4 against 4 in the same arena, 256 unseen worlds. Raw: `raw_results/evo-world/evo_world2_run/`.
+
+| seed | P1: rule ON vs same genome rule OFF | P2: plastic-evolved vs fixed-evolved | evolved vs random genome | P1 | P2 |
+|---|---|---|---|---|---|
+| 11 | 28.6 vs 33.3 | 30.6 vs 34.7 | 44.0 vs 6.0 | no | no |
+| 12 | 29.2 vs 28.7 | 26.5 vs 35.9 | 41.3 vs 7.3 | no | no |
+| 13 | 32.0 vs 32.8 | 27.6 vs 37.9 | 49.8 vs 6.4 | no | no |
+
+**Verdict: FAIL.** P1 0/3, P2 0/3.
+- Evolution did converge this time (mean food flat near 29-32 from about generation 100) and the creatures beat a
+  random genome about 7 to 1. Competition produced capable foragers.
+- Lifetime learning was again not used: switching the rule off costs nothing (it helps on seed 11), and creatures
+  evolved without the rule beat those evolved with it by 13-37% head to head. The rule was a burden.
+- Flaw in my design, seen only after the run: the world supplies about 275 food per life for 8 creatures (~34 each)
+  and the evolved populations already eat 29-32. There was almost no food left for a learner to win, so P1/P2 could
+  hardly pass whatever the creatures did. This does not rescue the result; it limits what the failure means.
+
+Three evolution attempts (v0 smoke, v1, v2): each produced good reflex foragers and none produced lifetime learning.
