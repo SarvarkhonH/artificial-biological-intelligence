@@ -1,0 +1,47 @@
+[
+  {
+    "seed": 700,
+    "cells_visited": 97,
+    "states_visited": 1137,
+    "nearest": {
+      "same_cell_and_heading": 0.2288,
+      "same_cell": 0.2666,
+      "within_1_cell": 0.307
+    },
+    "chance": {
+      "same_cell_and_heading": 0.0012,
+      "same_cell": 0.0116,
+      "within_1_cell": 0.0408
+    }
+  },
+  {
+    "seed": 701,
+    "cells_visited": 99,
+    "states_visited": 1130,
+    "nearest": {
+      "same_cell_and_heading": 0.3096,
+      "same_cell": 0.3536,
+      "within_1_cell": 0.4272
+    },
+    "chance": {
+      "same_cell_and_heading": 0.0006,
+      "same_cell": 0.0128,
+      "within_1_cell": 0.0452
+    }
+  },
+  {
+    "seed": 702,
+    "cells_visited": 99,
+    "states_visited": 1090,
+    "nearest": {
+      "same_cell_and_heading": 0.2766,
+      "same_cell": 0.3024,
+      "within_1_cell": 0.37
+    },
+    "chance": {
+      "same_cell_and_heading": 0.0014,
+      "same_cell": 0.0126,
+      "within_1_cell": 0.0452
+    }
+  }
+]

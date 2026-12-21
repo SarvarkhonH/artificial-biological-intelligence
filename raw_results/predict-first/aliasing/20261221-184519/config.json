@@ -1,0 +1,12 @@
+{
+  "experiment": "aliasing",
+  "created": "20261221-184519",
+  "git_commit": "89a250a7c38c20d9c82ed393d7a8812efde8a193",
+  "config": {
+    "seeds": [
+      700,
+      701,
+      702
+    ]
+  }
+}
