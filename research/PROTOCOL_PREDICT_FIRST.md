@@ -68,3 +68,23 @@ a learned predictor of raw senses; its path integration is exact because this wo
 for exploring and for seeking food are written by hand. Seeds 700-702 were used in step 0 for a random-walk
 measurement only; no creature was developed or tuned on 700-709. Debugging seeds 900/901 gave map_A 17/16,
 map_noA 13/12, lin_A 0/0, random 1/3 (not evidence).
+
+## Step 2 (2026-12-23): Tolman-0 with ONE map at cell level. Written before any run on seeds 720-729.
+Owner: "Keyingi qadamga o't ... agentlar ishlat". Step 1 failed its rule (7/10); post-hoc reading: four separate
+lattice maps, incomplete after 20 000 steps. Two fixes were developed in parallel by two agents on debugging seeds
+900-909 only (world truth used only in diagnostics):
+- A, registering the lattice maps to each other (branch `agent/registration`, 1c76f26): registrations 149 correct,
+  0 wrong, 17 uncheckable, but map_A > map_noA on 6/10 dev seeds (7/10 before). **Not taken forward.**
+- B, places are whole cells, so every life shares one grid (branch `agent/cellmap`, 2697301, `abi/cellmap.py`):
+  map_A > map_noA on 10/10 dev seeds (means 16.3 vs 13.5; five wins by a single food); 723 joins, 2 wrong;
+  phase-A floor coverage 0.90 on average, but 0.42 and 0.68 on two seeds. **Taken forward, unchanged.**
+I re-ran B on seeds 900 and 905 and got the agent's numbers (18/15 and 17/11).
+
+**Registered test:** `python -m benchmarks.tolman0 run --agent cell --seeds 720 ... 729`, each seed once. Same
+schedule, arms and rule as step 1: `map_A` beats `map_noA` on >= 8/10 seeds with the paired 95% CI above 0, and
+beats `lin_A` on >= 8/10. Constants are those in 2697301 (K_PANO2 12, K_PANO 24, K_TOPO 48, RIVAL 0.5, TAU, HUNGRY);
+they were fitted on seeds 900-909, which is why the test uses seeds never run before.
+
+**Limits stated now:** as step 1, plus: the creature assumes walls are whole cells on a unit grid and reads the
+distance to the wall ahead to mark a row of open cells (designed-in knowledge of this world); a wrong join cannot be
+undone; dev wins were small, so a pass on 720-729 is not expected with confidence.
