@@ -43,22 +43,141 @@ def looks_here(n) -> bool:
     return (a == 0 and b == 0) or (a in (1, 4) and b == 0) or (a == 0 and b in (1, 4))
 
 
+# ---------------------------------------------------------------------- registration of maps on different lattices
+# Every life starts at a cell centre and lines up with the walls, so two map frames differ by a quarter turn and a
+# whole number of cells. What a look-around saw is turned into a cell map (free / wall / coloured wall), the cell
+# maps of two pieces are laid over each other in every such way, and the pieces are registered when one way fits
+# clearly best. Uses only what was seen.
+GH, FN = 15, 64                  # cell maps cover -GH..GH cells around the frame's first cell; FN: FFT size
+GN = 2 * GH + 1
+REG_W = np.array([1.0, 1.0, 3.0, 3.0, 3.0, 3.0])   # weight of an agreeing cell: free, plain wall, 4 colours
+REG_CONF_W, REG_MIN_AGREE, REG_MARGIN, REG_MAX_CONF = 3.0, 30.0, 24.0, 0.5
+
+
+def cell_votes(pano, node):
+    """One look-around {heading: feat} taken at lattice node `node` -> (cells, classes), cells in the frame's cell
+    grid, class 0 = free floor the ray crossed, 1 = wall, 2..5 = coloured wall. Also the share of wall hits that
+    lie on a grid line (low if the frame is not lined up with the walls)."""
+    p0 = np.array(node, float) * STEP
+    ts = np.arange(0.0, MAX_RANGE, 0.2)
+    cells, cls, on_line, n_hit = [], [], 0, 0
+    for h, v in pano.items():
+        v = v.reshape(-1, 1 + len(STABLE))
+        ok = ~np.isnan(v[:, 0]) & (v[:, 0] < 1.0)
+        k = np.nonzero(ok)[0]
+        if len(k) == 0:
+            continue
+        a = h * math.pi / 6 - FOV / 2 + FOV * k / (len(v) - 1)
+        u = np.stack([np.cos(a), np.sin(a)], 1)
+        d = v[k, 0] * MAX_RANGE
+        m = ts[None, :] < d[:, None] - 0.05                  # floor the ray crossed before it hit something
+        pts = p0 + ts[None, :, None] * u[:, None, :]
+        fc = np.round(pts[m]).astype(int)
+        cells.append(fc)
+        cls.append(np.zeros(len(fc), int))
+        hit = v[k, 1:6].sum(1) > 0                           # walls and coloured walls
+        hp, hu, kind = p0 + d[hit, None] * u[hit], u[hit], v[k][hit, 1:6].argmax(1) + 1
+        g = np.abs((hp - 0.5) - np.round(hp - 0.5)) < 1e-4   # which axis of the hit lies on a grid line
+        one = g[:, 0] ^ g[:, 1]                              # a face (not a corner, not off the grid)
+        n_hit += len(g)
+        on_line += int(g.any(1).sum())
+        ax = np.where(g[one, 0], 0, 1)
+        wc = hp[one].copy()
+        r = np.arange(len(wc))
+        wc[r, ax] += 0.5 * np.sign(hu[one][r, ax])
+        cells.append(np.round(wc).astype(int))
+        cls.append(kind[one])
+    if not cells:
+        return np.zeros((0, 2), int), np.zeros(0, int), 0.0
+    return np.concatenate(cells), np.concatenate(cls), on_line / max(n_hit, 1)
+
+
+def move_grid(V, q, k):
+    """Vote grid (C, GN, GN) seen from a frame where cell c becomes rot(c, q) + k. Cells that leave the grid are lost."""
+    x, y = np.meshgrid(np.arange(-GH, GH + 1), np.arange(-GH, GH + 1), indexing="ij")
+    x2, y2 = x, y
+    for _ in range(q % 4):
+        x2, y2 = -y2, x2
+    x2, y2 = x2 + k[0], y2 + k[1]
+    ok = (np.abs(x2) <= GH) & (np.abs(y2) <= GH)
+    out = np.zeros_like(V)
+    out[:, x2[ok] + GH, y2[ok] + GH] = V[:, x[ok] + GH, y[ok] + GH]
+    return out
+
+
+def classes(V):
+    """Votes (6, GN, GN) -> six 0/1 maps that do not overlap: free, plain wall, colour 0..3."""
+    wall_any = V[1:].sum(0)
+    free, wall = V[0] > wall_any, wall_any > V[0]
+    col = wall & (V[2:].sum(0) > V[1])
+    ci = V[2:].argmax(0)
+    return np.stack([free, wall & ~col] + [col & (ci == c) for c in range(4)]).astype(float)
+
+
+def register(VA, VB):
+    """Best way to lay cell map B over cell map A: B's cell c is A's cell rot(c, q) + k. Returns a dict with q, k,
+    agree (weighted agreeing cells), conflict (cells known in both that differ), score and the runner-up's score."""
+    A = classes(VA)
+    FA = np.fft.rfft2(A, s=(FN, FN))
+    FAs = np.fft.rfft2(A.sum(0), s=(FN, FN))
+    idx = np.arange(-2 * GH, 2 * GH + 1) % FN
+    S = np.empty((4, len(idx), len(idx)))
+    AG, CF = np.empty_like(S), np.empty_like(S)
+    for q in range(4):
+        B = classes(move_grid(VB, q, (0, 0)))
+        FB = np.conj(np.fft.rfft2(B, s=(FN, FN)))
+        same = np.fft.irfft2(FA * FB, s=(FN, FN))
+        both = np.fft.irfft2(FAs * np.conj(np.fft.rfft2(B.sum(0), s=(FN, FN))), s=(FN, FN))
+        agree = np.tensordot(REG_W, same, 1)
+        conf = both - same.sum(0)
+        AG[q], CF[q] = agree[np.ix_(idx, idx)], conf[np.ix_(idx, idx)]
+        S[q] = AG[q] - REG_CONF_W * CF[q]
+    j = np.unravel_index(int(np.argmax(S)), S.shape)
+    best = float(S[j])
+    S2 = S.copy()
+    S2[j] = -np.inf
+    return dict(q=int(j[0]), k=(int(j[1]) - 2 * GH, int(j[2]) - 2 * GH), agree=float(AG[j]), conflict=float(CF[j]),
+                score=best, second=float(S2.max()))
+
+
+def reg_ok(r) -> bool:
+    return (r["agree"] >= REG_MIN_AGREE and r["conflict"] <= REG_MAX_CONF
+            and r["score"] - r["second"] >= REG_MARGIN)
+
+
+class Group:
+    """Pieces of map registered to each other: one cell map in a common frame."""
+
+    def __init__(self):
+        self.V, self.members = np.zeros((6, GN, GN)), []
+
+
 class Frag:
     """One piece of map in its own frame."""
 
     def __init__(self):
         self.pano, self.edge, self.haz, self.food, self.last = {}, {}, set(), {}, {}
+        self.g, self.gq, self.gk = Group(), 0, (0, 0)        # its group, and how its cells sit in the group's frame
+        self.g.members.append(self)
+
+    def to_group(self, c):
+        x, y = rot(c, self.gq)
+        return x + self.gk[0], y + self.gk[1]
+
+    def from_group(self, c):
+        return rot((c[0] - self.gk[0], c[1] - self.gk[1]), -self.gq)
 
     def node(self, n):
         self.edge.setdefault(n, [UNKNOWN] * 4)
 
 
 class MapAgent:
-    def __init__(self, L, seed: int = 0, learn: bool = True):
+    def __init__(self, L, seed: int = 0, learn: bool = True, register_maps: bool = True):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.frags: list[Frag] = []
         self.t, self.prev_energy, self.last = 0, None, None
-        self.stats = dict(lives=0, merges=0, rejected=0, panos=0)
+        self.register_maps, self.reg_events, self.src = register_maps, [], None
+        self.stats = dict(lives=0, merges=0, rejected=0, panos=0, registered=0, reg_checked=0, reg_bad=0)
         self._new_life()
 
     # ------------------------------------------------------------------ senses -> features
@@ -137,6 +256,7 @@ class MapAgent:
         self.cur.pano[self.pos] = dict(self.buf)
         self.stats["panos"] += 1
         pano = self.cur.pano[self.pos]
+        self._vote(pano)
         if self.pending is not None:                         # second look: does the proposed join hold?
             fr, q, t, first = self.pending
             if fr not in self.frags:
@@ -157,6 +277,112 @@ class MapAgent:
                 _, fr, node, q = m
                 pr = rot(self.pos, q)
                 self.pending = (fr, q, (node[0] - pr[0], node[1] - pr[1]), self.pos)
+        if self.register_maps:
+            self._register()
+
+    # ------------------------------------------------------------------ one map out of the lattice maps
+    def _vote(self, pano):
+        """Add what this look-around saw to the cell map of the current piece's group."""
+        fr = self.cur
+        c, k, on_line = cell_votes(pano, self.pos)
+        if len(c) == 0 or on_line < 0.9:                     # not lined up with the walls: do not trust it
+            return
+        x, y = c[:, 0], c[:, 1]
+        for _ in range(fr.gq % 4):
+            x, y = -y, x
+        x, y = x + fr.gk[0], y + fr.gk[1]
+        ok = (np.abs(x) <= GH) & (np.abs(y) <= GH)
+        np.add.at(fr.g.V, (k[ok], x[ok] + GH, y[ok] + GH), 1.0)
+
+    def _absorb(self, A, B, q, k):
+        """Group B joins group A; B's cell c is A's cell rot(c, q) + k."""
+        A.V += move_grid(B.V, q, k)
+        for f in B.members:
+            g = rot(f.gk, q)
+            f.g, f.gq, f.gk = A, (f.gq + q) % 4, (g[0] + k[0], g[1] + k[1])
+            A.members.append(f)
+        B.members = []
+
+    def _register(self):
+        A = self.cur.g
+        others = []
+        for f in self.frags:
+            if f.g is not A and f.g not in others:
+                others.append(f.g)
+        for B in others:
+            r = register(A.V, B.V)
+            if reg_ok(r):
+                self.reg_events.append(dict(r, t=self.t, a=self.cur, a_qk=(self.cur.gq, self.cur.gk),
+                                            b=B.members[0], b_qk=(B.members[0].gq, B.members[0].gk)))
+                self._absorb(A, B, r["q"], r["k"])
+                self.stats["registered"] += 1
+
+    def _leave_group(self, fr):
+        if fr in fr.g.members:
+            fr.g.members.remove(fr)
+
+    def _to_cur(self, fr, n):
+        """Lattice node n of piece fr -> the nearest node of the current piece (same group)."""
+        g = fr.to_group((n[0] * STEP, n[1] * STEP))
+        c = self.cur.from_group(g)
+        return round(c[0] / STEP), round(c[1] / STEP)
+
+    def _free_cell(self, n) -> bool:
+        """Does the group's cell map say the cell of node n (current piece) is floor?"""
+        x, y = self.cur.to_group((round(n[0] * STEP), round(n[1] * STEP)))
+        if abs(x) > GH or abs(y) > GH:
+            return False
+        v = self.cur.g.V[:, x + GH, y + GH]
+        return v[0] > v[1:].sum()
+
+    def _targets(self):
+        """Food sites the creature knows: its own, and those of registered pieces at the nearest own node."""
+        cur = self.cur
+        tg = {n: (v, None) for n, v in cur.food.items()}
+        for fr in cur.g.members:
+            if fr is cur:
+                continue
+            for n, v in fr.food.items():
+                m = self._to_cur(fr, n)
+                if not any(abs(m[0] - o[0]) <= 2 and abs(m[1] - o[1]) <= 2 for o in tg):
+                    tg[m] = (v, (fr, n))
+        return tg
+
+    def _path_opt(self, goal):
+        """Cheapest walk to `goal` when the own piece does not know the way: links not yet tried count as open
+        (at double cost) where the group's cell map says floor. A wrong guess is found by touch and replanned."""
+        import heapq
+        fr = self.cur
+        haz = set(fr.haz)
+        for f in fr.g.members:
+            if f is not fr:
+                haz |= {self._to_cur(f, n) for n in f.haz}
+        dist, prev, pq = {self.pos: 0}, {self.pos: None}, [(0, self.pos)]
+        while pq:
+            c, n = heapq.heappop(pq)
+            if n == goal:
+                path = []
+                while prev[n] is not None:
+                    n, d = prev[n]
+                    path.append(d)
+                return path[::-1]
+            if c > dist[n]:
+                continue
+            e = fr.edge.get(n, (UNKNOWN,) * 4)
+            for d in range(4):
+                m = (n[0] + DIRS[d][0], n[1] + DIRS[d][1])
+                if e[d] == BLOCKED or (m in haz and m != goal):
+                    continue
+                if e[d] == OPEN:
+                    w = 1
+                elif m == goal or self._free_cell(m):
+                    w = 2
+                else:
+                    continue
+                if c + w < dist.get(m, 1e9):
+                    dist[m], prev[m] = c + w, (n, d)
+                    heapq.heappush(pq, (c + w, m))
+        return None
 
     def _merge(self, fr, q, t):
         cur = self.cur
@@ -175,6 +401,17 @@ class MapAgent:
         for n, v in cur.food.items():
             fr.food.setdefault(tr(n), v)
         self.frags.remove(cur)
+        self._leave_group(cur)
+        if t[0] % 5 == 0 and t[1] % 5 == 0:                  # a true join moves the frame by whole cells
+            kt = rot((2 * t[0] // 5, 2 * t[1] // 5), fr.gq)
+            Q, K = (fr.gq + q) % 4, (kt[0] + fr.gk[0], kt[1] + fr.gk[1])     # cur's cells in fr's group
+            if cur.g is fr.g:                                # both were registered: does the exact join agree?
+                self.stats["reg_checked"] += 1
+                self.stats["reg_bad"] += int((Q, K) != (cur.gq, cur.gk))
+            else:
+                Qg = (Q - cur.gq) % 4
+                kc = rot(cur.gk, Qg)
+                self._absorb(fr.g, cur.g, Qg, (K[0] - kc[0], K[1] - kc[1]))
         self.cur, self.pos, self.hi = fr, tr(self.pos), (self.hi + 3 * q) % 12
         self.force, self.checking = None, False
         self.queue.clear()
@@ -200,6 +437,7 @@ class MapAgent:
         if self.prev_energy is not None and self.prev_energy < 0.25 and abs(e - 0.3) < 1e-6 and pain >= 1.0:
             if not self.cur.pano:                             # nothing learned in that life: drop the piece
                 self.frags.remove(self.cur)
+                self._leave_group(self.cur)
             self._new_life()
         elif a == FORWARD:
             q = self.hi // 3
@@ -226,6 +464,8 @@ class MapAgent:
                 self.cur.food[self.pos] = self.t
             elif self.cur.food.get(self.pos, 0) == -1:
                 del self.cur.food[self.pos]                   # looked like food from afar; nothing here
+                if self.src is not None and self.src[0] == self.pos:
+                    self.src[1].food.pop(self.src[2], None)   # ... and the piece that said so forgets it too
             else:
                 self.cur.food[self.pos] = self.t              # eaten before: it is regrowing
         self.prev_energy = e
@@ -300,12 +540,22 @@ class MapAgent:
                 self.checking = True
                 self.queue.extend(walk)
                 return
-        if energy < HUNGRY and fr.food:
-            if self.pos in fr.food and fr.food[self.pos] < self.t - 12:
+        tg = self._targets() if (self.register_maps and energy < HUNGRY) else {n: (v, None) for n, v in fr.food.items()}
+        if energy < HUNGRY and tg:
+            if self.pos in tg and tg[self.pos][0] < self.t - 12:
+                v, src = tg[self.pos]
+                if src is not None:                           # known from a registered piece: now also known here
+                    fr.food[self.pos] = v
+                    self.src = (self.pos, src[0], src[1])
                 self.queue.append(EAT)
                 return
-            sites = sorted(fr.food, key=lambda n: fr.food[n])
+            sites = sorted(tg, key=lambda n: tg[n][0])
             p = self._path(lambda n: n == sites[0])
+            if not p and self.register_maps:
+                for goal in sites:                            # oldest site that can be reached at all
+                    p = self._path_opt(goal) if goal != self.pos else None
+                    if p:
+                        break
             if p:
                 self.queue.extend(self._walk(p))
                 return
@@ -348,6 +598,7 @@ class MapAgent:
         """The experimenter moved the animal: it knows (as a carried rat does) and starts a new piece of map."""
         if not self.cur.pano:
             self.frags.remove(self.cur)
+            self._leave_group(self.cur)
         self._new_life()
 
     def report(self) -> dict:
