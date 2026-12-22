@@ -1,0 +1,502 @@
+[
+  {
+    "seed": 700,
+    "map_after_A": {
+      "lives": 82,
+      "merges": 67,
+      "rejected": 10,
+      "panos": 349,
+      "pieces": 15,
+      "places": 152,
+      "looked": 27,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 12,
+      "faints": 8
+    },
+    "map_A_report": {
+      "lives": 91,
+      "merges": 74,
+      "rejected": 12,
+      "panos": 384,
+      "pieces": 16,
+      "places": 154,
+      "looked": 29,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 11,
+      "faints": 9
+    },
+    "map_noA_report": {
+      "lives": 10,
+      "merges": 2,
+      "rejected": 3,
+      "panos": 55,
+      "pieces": 7,
+      "places": 33,
+      "looked": 6,
+      "food_sites": 0
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 18
+    },
+    "random": {
+      "food": 3,
+      "faints": 18
+    },
+    "wall_s": 5.2521021350000865
+  },
+  {
+    "seed": 701,
+    "map_after_A": {
+      "lives": 83,
+      "merges": 76,
+      "rejected": 4,
+      "panos": 414,
+      "pieces": 7,
+      "places": 216,
+      "looked": 129,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 16,
+      "faints": 5
+    },
+    "map_A_report": {
+      "lives": 89,
+      "merges": 82,
+      "rejected": 4,
+      "panos": 434,
+      "pieces": 7,
+      "places": 216,
+      "looked": 129,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 10,
+      "faints": 9
+    },
+    "map_noA_report": {
+      "lives": 10,
+      "merges": 1,
+      "rejected": 0,
+      "panos": 69,
+      "pieces": 9,
+      "places": 31,
+      "looked": 7,
+      "food_sites": 1
+    },
+    "lin_A": {
+      "food": 7,
+      "faints": 11
+    },
+    "random": {
+      "food": 3,
+      "faints": 17
+    },
+    "wall_s": 6.114973997999982
+  },
+  {
+    "seed": 702,
+    "map_after_A": {
+      "lives": 85,
+      "merges": 69,
+      "rejected": 9,
+      "panos": 425,
+      "pieces": 16,
+      "places": 202,
+      "looked": 119,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 8,
+      "faints": 11
+    },
+    "map_A_report": {
+      "lives": 97,
+      "merges": 83,
+      "rejected": 14,
+      "panos": 457,
+      "pieces": 14,
+      "places": 202,
+      "looked": 119,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 12,
+      "faints": 10
+    },
+    "map_noA_report": {
+      "lives": 11,
+      "merges": 0,
+      "rejected": 0,
+      "panos": 71,
+      "pieces": 11,
+      "places": 47,
+      "looked": 6,
+      "food_sites": 2
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 18
+    },
+    "random": {
+      "food": 5,
+      "faints": 14
+    },
+    "wall_s": 6.582365961999926
+  },
+  {
+    "seed": 703,
+    "map_after_A": {
+      "lives": 85,
+      "merges": 77,
+      "rejected": 19,
+      "panos": 442,
+      "pieces": 8,
+      "places": 403,
+      "looked": 88,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 15,
+      "faints": 6
+    },
+    "map_A_report": {
+      "lives": 92,
+      "merges": 84,
+      "rejected": 19,
+      "panos": 481,
+      "pieces": 8,
+      "places": 439,
+      "looked": 94,
+      "food_sites": 2
+    },
+    "map_noA": {
+      "food": 13,
+      "faints": 6
+    },
+    "map_noA_report": {
+      "lives": 7,
+      "merges": 2,
+      "rejected": 0,
+      "panos": 43,
+      "pieces": 5,
+      "places": 30,
+      "looked": 5,
+      "food_sites": 1
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 19
+    },
+    "random": {
+      "food": 2,
+      "faints": 18
+    },
+    "wall_s": 5.789079167000068
+  },
+  {
+    "seed": 704,
+    "map_after_A": {
+      "lives": 90,
+      "merges": 82,
+      "rejected": 3,
+      "panos": 437,
+      "pieces": 8,
+      "places": 228,
+      "looked": 39,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 13,
+      "faints": 7
+    },
+    "map_A_report": {
+      "lives": 98,
+      "merges": 89,
+      "rejected": 3,
+      "panos": 457,
+      "pieces": 8,
+      "places": 247,
+      "looked": 40,
+      "food_sites": 1
+    },
+    "map_noA": {
+      "food": 10,
+      "faints": 10
+    },
+    "map_noA_report": {
+      "lives": 11,
+      "merges": 0,
+      "rejected": 0,
+      "panos": 66,
+      "pieces": 11,
+      "places": 22,
+      "looked": 5,
+      "food_sites": 1
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 19
+    },
+    "random": {
+      "food": 1,
+      "faints": 20
+    },
+    "wall_s": 5.646301991999962
+  },
+  {
+    "seed": 705,
+    "map_after_A": {
+      "lives": 85,
+      "merges": 73,
+      "rejected": 3,
+      "panos": 430,
+      "pieces": 12,
+      "places": 257,
+      "looked": 152,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 13,
+      "faints": 6
+    },
+    "map_A_report": {
+      "lives": 92,
+      "merges": 79,
+      "rejected": 4,
+      "panos": 450,
+      "pieces": 13,
+      "places": 257,
+      "looked": 152,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 9,
+      "faints": 10
+    },
+    "map_noA_report": {
+      "lives": 11,
+      "merges": 5,
+      "rejected": 3,
+      "panos": 77,
+      "pieces": 6,
+      "places": 60,
+      "looked": 21,
+      "food_sites": 1
+    },
+    "lin_A": {
+      "food": 4,
+      "faints": 13
+    },
+    "random": {
+      "food": 2,
+      "faints": 18
+    },
+    "wall_s": 6.682405512999935
+  },
+  {
+    "seed": 706,
+    "map_after_A": {
+      "lives": 88,
+      "merges": 73,
+      "rejected": 3,
+      "panos": 421,
+      "pieces": 15,
+      "places": 194,
+      "looked": 48,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 9,
+      "faints": 12
+    },
+    "map_A_report": {
+      "lives": 101,
+      "merges": 86,
+      "rejected": 3,
+      "panos": 457,
+      "pieces": 15,
+      "places": 194,
+      "looked": 48,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 10,
+      "faints": 11
+    },
+    "map_noA_report": {
+      "lives": 12,
+      "merges": 0,
+      "rejected": 0,
+      "panos": 81,
+      "pieces": 12,
+      "places": 26,
+      "looked": 4,
+      "food_sites": 0
+    },
+    "lin_A": {
+      "food": 1,
+      "faints": 17
+    },
+    "random": {
+      "food": 3,
+      "faints": 16
+    },
+    "wall_s": 5.77316555799996
+  },
+  {
+    "seed": 707,
+    "map_after_A": {
+      "lives": 88,
+      "merges": 78,
+      "rejected": 1,
+      "panos": 435,
+      "pieces": 10,
+      "places": 258,
+      "looked": 148,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 18,
+      "faints": 1
+    },
+    "map_A_report": {
+      "lives": 90,
+      "merges": 80,
+      "rejected": 1,
+      "panos": 439,
+      "pieces": 10,
+      "places": 258,
+      "looked": 148,
+      "food_sites": 2
+    },
+    "map_noA": {
+      "food": 6,
+      "faints": 15
+    },
+    "map_noA_report": {
+      "lives": 16,
+      "merges": 5,
+      "rejected": 4,
+      "panos": 136,
+      "pieces": 11,
+      "places": 52,
+      "looked": 18,
+      "food_sites": 2
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 18
+    },
+    "random": {
+      "food": 2,
+      "faints": 19
+    },
+    "wall_s": 6.697417782000002
+  },
+  {
+    "seed": 708,
+    "map_after_A": {
+      "lives": 81,
+      "merges": 62,
+      "rejected": 12,
+      "panos": 385,
+      "pieces": 19,
+      "places": 126,
+      "looked": 75,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 6,
+      "faints": 14
+    },
+    "map_A_report": {
+      "lives": 96,
+      "merges": 78,
+      "rejected": 12,
+      "panos": 423,
+      "pieces": 18,
+      "places": 126,
+      "looked": 75,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 11,
+      "faints": 8
+    },
+    "map_noA_report": {
+      "lives": 9,
+      "merges": 1,
+      "rejected": 0,
+      "panos": 63,
+      "pieces": 8,
+      "places": 30,
+      "looked": 7,
+      "food_sites": 1
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 17
+    },
+    "random": {
+      "food": 6,
+      "faints": 14
+    },
+    "wall_s": 6.989480669999921
+  },
+  {
+    "seed": 709,
+    "map_after_A": {
+      "lives": 89,
+      "merges": 80,
+      "rejected": 9,
+      "panos": 455,
+      "pieces": 9,
+      "places": 304,
+      "looked": 74,
+      "food_sites": 0
+    },
+    "map_A": {
+      "food": 16,
+      "faints": 4
+    },
+    "map_A_report": {
+      "lives": 94,
+      "merges": 84,
+      "rejected": 14,
+      "panos": 467,
+      "pieces": 10,
+      "places": 304,
+      "looked": 74,
+      "food_sites": 0
+    },
+    "map_noA": {
+      "food": 11,
+      "faints": 8
+    },
+    "map_noA_report": {
+      "lives": 9,
+      "merges": 1,
+      "rejected": 0,
+      "panos": 55,
+      "pieces": 8,
+      "places": 28,
+      "looked": 5,
+      "food_sites": 0
+    },
+    "lin_A": {
+      "food": 0,
+      "faints": 18
+    },
+    "random": {
+      "food": 2,
+      "faints": 18
+    },
+    "wall_s": 6.04655613400007
+  }
+]
