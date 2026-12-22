@@ -1,0 +1,21 @@
+{
+  "experiment": "tolman0",
+  "created": "20261222-195128",
+  "git_commit": "ed6224825c69807bcbb6cc0020c7bbd90ae4e0b7",
+  "config": {
+    "stage": "run",
+    "seeds": [
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729
+    ],
+    "agent": "cell"
+  }
+}
