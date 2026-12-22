@@ -1,0 +1,57 @@
+{
+  "seeds": [
+    750,
+    751,
+    752,
+    753,
+    754
+  ],
+  "food": {
+    "random": [
+      2,
+      1,
+      8,
+      7,
+      0
+    ],
+    "map": [
+      13,
+      11,
+      15,
+      17,
+      15
+    ],
+    "dqn": [
+      15,
+      5,
+      0,
+      9,
+      7
+    ],
+    "dqn_replay": [
+      0,
+      5,
+      16,
+      1,
+      5
+    ],
+    "dream": [
+      11,
+      11,
+      7,
+      7,
+      4
+    ]
+  },
+  "mean": {
+    "random": 3.6,
+    "map": 14.2,
+    "dqn": 7.2,
+    "dqn_replay": 5.4,
+    "dream": 8.0
+  },
+  "dream_vs_replay": 3,
+  "dream_vs_dqn": 2,
+  "model_helps": false,
+  "dream_beats_dqn": false
+}
