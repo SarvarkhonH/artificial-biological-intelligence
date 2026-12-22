@@ -25,6 +25,15 @@ from common.runlog import new_run, write_json
 from common.seeding import stream
 
 PHASE_A, PHASE_B, WORKERS = 20_000, 5_000, 2
+AGENT = "map"          # "map": abi.mapper.MapAgent (the registered creature) | "cell": abi.cellmap.CellMapAgent
+
+
+def agent_class():
+    if AGENT == "cell":
+        from abi.cellmap import CellMapAgent
+        return CellMapAgent
+    from abi.mapper import MapAgent
+    return MapAgent
 
 
 def food_off(w):
@@ -47,11 +56,11 @@ def phase_b(w, act, steps=PHASE_B):
 
 
 def job(seed: int) -> dict:
-    from abi.mapper import MapAgent
+    MapAgent = agent_class()
     from baselines.standard_learners import LinearSarsa, encode
     from benchmarks.learnability import Reward, make_world
     from world.config import N_ACTIONS
-    t0, out = time.perf_counter(), dict(seed=seed)
+    t0, out = time.perf_counter(), dict(seed=seed, agent=AGENT)
 
     # --- the two map arms share phase A and start phase B from identical worlds
     w = make_world("maze", seed, "train")
@@ -128,7 +137,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("check", "run"))
     ap.add_argument("--seeds", type=int, nargs="+", default=list(range(700, 710)))
+    ap.add_argument("--agent", choices=("map", "cell"), default=AGENT)
     a = ap.parse_args()
+    globals()["AGENT"] = a.agent                      # note: with a spawn start method the pool would not see this
     if a.stage == "check":                            # oracle/camper-style check of the no-food mode
         from benchmarks.learnability import make_world
         from world.config import EAT, N_ACTIONS
