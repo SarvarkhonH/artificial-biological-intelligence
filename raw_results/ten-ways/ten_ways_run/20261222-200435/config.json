@@ -1,0 +1,8 @@
+{
+  "experiment": "ten_ways_run",
+  "created": "20261222-200435",
+  "git_commit": "80722f4d48fe3883c2fdb9100610ada6a1e54e27",
+  "config": {
+    "stage": "run"
+  }
+}

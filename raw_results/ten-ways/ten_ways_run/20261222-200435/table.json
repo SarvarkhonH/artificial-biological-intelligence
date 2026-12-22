@@ -1,0 +1,156 @@
+[
+  {
+    "arm": "map",
+    "food": [
+      19,
+      16,
+      17,
+      14,
+      14
+    ],
+    "mean_food": 16.0,
+    "mean_faints": 2.0,
+    "beats_random": 5,
+    "works": true
+  },
+  {
+    "arm": "cellmap",
+    "food": [
+      16,
+      16,
+      17,
+      14,
+      12
+    ],
+    "mean_food": 15.0,
+    "mean_faints": 4.4,
+    "beats_random": 5,
+    "works": true
+  },
+  {
+    "arm": "evolved",
+    "food": [
+      17,
+      0,
+      17,
+      15,
+      17
+    ],
+    "mean_food": 13.2,
+    "mean_faints": 4.0,
+    "beats_random": 4,
+    "works": false
+  },
+  {
+    "arm": "dqn",
+    "food": [
+      4,
+      8,
+      11,
+      12,
+      17
+    ],
+    "mean_food": 10.4,
+    "mean_faints": 6.8,
+    "beats_random": 5,
+    "works": true
+  },
+  {
+    "arm": "reflex",
+    "food": [
+      5,
+      17,
+      5,
+      4,
+      4
+    ],
+    "mean_food": 7.0,
+    "mean_faints": 12.6,
+    "beats_random": 5,
+    "works": true
+  },
+  {
+    "arm": "curious",
+    "food": [
+      3,
+      0,
+      3,
+      0,
+      14
+    ],
+    "mean_food": 4.0,
+    "mean_faints": 14.0,
+    "beats_random": 2,
+    "works": false
+  },
+  {
+    "arm": "spiking",
+    "food": [
+      1,
+      2,
+      7,
+      3,
+      6
+    ],
+    "mean_food": 3.8,
+    "mean_faints": 15.2,
+    "beats_random": 2,
+    "works": false
+  },
+  {
+    "arm": "episodic",
+    "food": [
+      5,
+      1,
+      5,
+      3,
+      4
+    ],
+    "mean_food": 3.6,
+    "mean_faints": 18.0,
+    "beats_random": 3,
+    "works": false
+  },
+  {
+    "arm": "random",
+    "food": [
+      2,
+      3,
+      4,
+      3,
+      3
+    ],
+    "mean_food": 3.0,
+    "mean_faints": 17.8,
+    "beats_random": 0,
+    "works": false
+  },
+  {
+    "arm": "lin",
+    "food": [
+      2,
+      4,
+      2,
+      5,
+      1
+    ],
+    "mean_food": 2.8,
+    "mean_faints": 14.6,
+    "beats_random": 2,
+    "works": false
+  },
+  {
+    "arm": "spiking_td",
+    "food": [
+      2,
+      2,
+      4,
+      2,
+      1
+    ],
+    "mean_food": 2.2,
+    "mean_faints": 17.6,
+    "beats_random": 0,
+    "works": false
+  }
+]

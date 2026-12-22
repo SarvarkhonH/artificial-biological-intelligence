@@ -1,0 +1,552 @@
+[
+  {
+    "arm": "cellmap",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 16,
+    "faints_last": 4,
+    "food_all": 76,
+    "faints_all": 17,
+    "wall_s": 2.4861148960000037
+  },
+  {
+    "arm": "cellmap",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 16,
+    "faints_last": 3,
+    "food_all": 73,
+    "faints_all": 26,
+    "wall_s": 2.5961999710000043
+  },
+  {
+    "arm": "cellmap",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 14,
+    "faints_last": 6,
+    "food_all": 73,
+    "faints_all": 26,
+    "wall_s": 2.358180028999982
+  },
+  {
+    "arm": "cellmap",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 85,
+    "faints_all": 2,
+    "wall_s": 2.771150782999996
+  },
+  {
+    "arm": "cellmap",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 12,
+    "faints_last": 9,
+    "food_all": 66,
+    "faints_all": 31,
+    "wall_s": 1.926468519999986
+  },
+  {
+    "arm": "map",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 19,
+    "faints_last": 0,
+    "food_all": 58,
+    "faints_all": 39,
+    "wall_s": 1.978617345999993
+  },
+  {
+    "arm": "map",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 16,
+    "faints_last": 2,
+    "food_all": 58,
+    "faints_all": 35,
+    "wall_s": 1.6001326810000194
+  },
+  {
+    "arm": "map",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 73,
+    "faints_all": 17,
+    "wall_s": 1.8397801010000023
+  },
+  {
+    "arm": "map",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 14,
+    "faints_last": 4,
+    "food_all": 62,
+    "faints_all": 28,
+    "wall_s": 1.2918336270000168
+  },
+  {
+    "arm": "map",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 14,
+    "faints_last": 4,
+    "food_all": 54,
+    "faints_all": 39,
+    "wall_s": 1.5446757750000017
+  },
+  {
+    "arm": "spiking_td",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 18,
+    "food_all": 18,
+    "faints_all": 76,
+    "wall_s": 280.181606073
+  },
+  {
+    "arm": "spiking_td",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 19,
+    "food_all": 12,
+    "faints_all": 85,
+    "wall_s": 301.61943334299997
+  },
+  {
+    "arm": "spiking_td",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 16,
+    "food_all": 14,
+    "faints_all": 84,
+    "wall_s": 303.778945319
+  },
+  {
+    "arm": "spiking_td",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 17,
+    "food_all": 10,
+    "faints_all": 85,
+    "wall_s": 285.73384635300005
+  },
+  {
+    "arm": "spiking_td",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 1,
+    "faints_last": 18,
+    "food_all": 18,
+    "faints_all": 78,
+    "wall_s": 289.50259796700004
+  },
+  {
+    "arm": "spiking",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 1,
+    "faints_last": 19,
+    "food_all": 9,
+    "faints_all": 89,
+    "wall_s": 295.472356997
+  },
+  {
+    "arm": "spiking",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 17,
+    "food_all": 16,
+    "faints_all": 78,
+    "wall_s": 281.3649488919998
+  },
+  {
+    "arm": "spiking",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 7,
+    "faints_last": 12,
+    "food_all": 25,
+    "faints_all": 68,
+    "wall_s": 277.73306277300003
+  },
+  {
+    "arm": "spiking",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 16,
+    "food_all": 16,
+    "faints_all": 79,
+    "wall_s": 270.67946768499996
+  },
+  {
+    "arm": "episodic",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 5,
+    "faints_last": 17,
+    "food_all": 24,
+    "faints_all": 81,
+    "wall_s": 1.0314021090000551
+  },
+  {
+    "arm": "episodic",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 1,
+    "faints_last": 24,
+    "food_all": 4,
+    "faints_all": 108,
+    "wall_s": 1.0310385909999695
+  },
+  {
+    "arm": "episodic",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 5,
+    "faints_last": 18,
+    "food_all": 22,
+    "faints_all": 85,
+    "wall_s": 1.035379391999868
+  },
+  {
+    "arm": "episodic",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 18,
+    "food_all": 8,
+    "faints_all": 94,
+    "wall_s": 1.0058407039998656
+  },
+  {
+    "arm": "episodic",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 13,
+    "food_all": 21,
+    "faints_all": 64,
+    "wall_s": 1.113320025000121
+  },
+  {
+    "arm": "spiking",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 6,
+    "faints_last": 12,
+    "food_all": 19,
+    "faints_all": 79,
+    "wall_s": 277.018702285
+  },
+  {
+    "arm": "dqn",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 14,
+    "food_all": 25,
+    "faints_all": 65,
+    "wall_s": 54.29048081400015
+  },
+  {
+    "arm": "dqn",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 8,
+    "faints_last": 9,
+    "food_all": 13,
+    "faints_all": 73,
+    "wall_s": 53.41977074700003
+  },
+  {
+    "arm": "dqn",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 11,
+    "faints_last": 5,
+    "food_all": 43,
+    "faints_all": 40,
+    "wall_s": 50.646591455999896
+  },
+  {
+    "arm": "dqn",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 12,
+    "faints_last": 6,
+    "food_all": 27,
+    "faints_all": 59,
+    "wall_s": 50.84918939099998
+  },
+  {
+    "arm": "curious",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 15,
+    "food_all": 5,
+    "faints_all": 86,
+    "wall_s": 1.2489821330000268
+  },
+  {
+    "arm": "curious",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 0,
+    "faints_last": 18,
+    "food_all": 5,
+    "faints_all": 86,
+    "wall_s": 1.4321742820000054
+  },
+  {
+    "arm": "curious",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 14,
+    "food_all": 9,
+    "faints_all": 79,
+    "wall_s": 1.4071998739998435
+  },
+  {
+    "arm": "curious",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 0,
+    "faints_last": 20,
+    "food_all": 6,
+    "faints_all": 87,
+    "wall_s": 1.291950892999921
+  },
+  {
+    "arm": "curious",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 14,
+    "faints_last": 3,
+    "food_all": 20,
+    "faints_all": 67,
+    "wall_s": 1.4035251319999134
+  },
+  {
+    "arm": "lin",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 17,
+    "food_all": 4,
+    "faints_all": 86,
+    "wall_s": 1.1888542480000979
+  },
+  {
+    "arm": "lin",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 14,
+    "food_all": 10,
+    "faints_all": 84,
+    "wall_s": 1.2241835009999704
+  },
+  {
+    "arm": "lin",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 14,
+    "food_all": 7,
+    "faints_all": 78,
+    "wall_s": 1.2506745430000592
+  },
+  {
+    "arm": "lin",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 5,
+    "faints_last": 9,
+    "food_all": 8,
+    "faints_all": 74,
+    "wall_s": 1.216040545999931
+  },
+  {
+    "arm": "lin",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 1,
+    "faints_last": 19,
+    "food_all": 12,
+    "faints_all": 80,
+    "wall_s": 1.152747459000011
+  },
+  {
+    "arm": "evolved",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 48,
+    "faints_all": 32,
+    "wall_s": 22.575064558000122
+  },
+  {
+    "arm": "dqn",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 60,
+    "faints_all": 24,
+    "wall_s": 50.0528122799999
+  },
+  {
+    "arm": "evolved",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 0,
+    "faints_last": 17,
+    "food_all": 0,
+    "faints_all": 81,
+    "wall_s": 19.36404794400005
+  },
+  {
+    "arm": "evolved",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 38,
+    "faints_all": 44,
+    "wall_s": 23.4548935119999
+  },
+  {
+    "arm": "evolved",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 15,
+    "faints_last": 3,
+    "food_all": 15,
+    "faints_all": 67,
+    "wall_s": 21.788641175000066
+  },
+  {
+    "arm": "reflex",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 5,
+    "faints_last": 15,
+    "food_all": 54,
+    "faints_all": 37,
+    "wall_s": 0.7371495449999657
+  },
+  {
+    "arm": "reflex",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 33,
+    "faints_all": 63,
+    "wall_s": 0.6570154539999749
+  },
+  {
+    "arm": "reflex",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 5,
+    "faints_last": 15,
+    "food_all": 19,
+    "faints_all": 80,
+    "wall_s": 0.6154513789999783
+  },
+  {
+    "arm": "reflex",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 17,
+    "food_all": 24,
+    "faints_all": 76,
+    "wall_s": 0.6378808790000221
+  },
+  {
+    "arm": "reflex",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 16,
+    "food_all": 19,
+    "faints_all": 80,
+    "wall_s": 0.6619527489999655
+  },
+  {
+    "arm": "random",
+    "seed": 740,
+    "life": 25000,
+    "food_last": 2,
+    "faints_last": 18,
+    "food_all": 14,
+    "faints_all": 81,
+    "wall_s": 0.4374019460001364
+  },
+  {
+    "arm": "random",
+    "seed": 741,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 20,
+    "food_all": 14,
+    "faints_all": 85,
+    "wall_s": 0.43746230800002195
+  },
+  {
+    "arm": "random",
+    "seed": 742,
+    "life": 25000,
+    "food_last": 4,
+    "faints_last": 14,
+    "food_all": 9,
+    "faints_all": 87,
+    "wall_s": 0.4354084179999518
+  },
+  {
+    "arm": "random",
+    "seed": 743,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 18,
+    "food_all": 17,
+    "faints_all": 83,
+    "wall_s": 0.44383442399998785
+  },
+  {
+    "arm": "random",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 3,
+    "faints_last": 19,
+    "food_all": 13,
+    "faints_all": 90,
+    "wall_s": 0.4537978209998528
+  },
+  {
+    "arm": "evolved",
+    "seed": 744,
+    "life": 25000,
+    "food_last": 17,
+    "faints_last": 0,
+    "food_all": 84,
+    "faints_all": 0,
+    "wall_s": 26.107331381999984
+  }
+]
