@@ -1,0 +1,10 @@
+{"arm": "recurrent", "seed": 903, "food_last": 16, "faints_last": 0, "food_all": 57, "food_by_5k": [6, 9, 10, 16, 16], "wall_s": 404.9, "updates": 12000, "q_loss": 0.00084, "aux_loss": 0.00212}
+{"arm": "recurrent", "seed": 904, "food_last": 16, "faints_last": 0, "food_all": 52, "food_by_5k": [5, 7, 15, 9, 16], "wall_s": 374.8, "updates": 12000, "q_loss": 0.00165, "aux_loss": 0.00267}
+{"arm": "recurrent", "seed": 905, "food_last": 2, "faints_last": 16, "food_all": 32, "food_by_5k": [4, 10, 6, 10, 2], "wall_s": 218.9, "updates": 12000, "q_loss": 0.00038, "aux_loss": 0.00213}
+{"arm": "recurrent", "seed": 906, "food_last": 5, "faints_last": 12, "food_all": 28, "food_by_5k": [4, 8, 11, 0, 5], "wall_s": 276.4, "updates": 12000, "q_loss": 0.00022, "aux_loss": 0.00185}
+{"arm": "recurrent", "seed": 907, "food_last": 9, "faints_last": 8, "food_all": 61, "food_by_5k": [7, 15, 22, 8, 9], "wall_s": 238.3, "updates": 12000, "q_loss": 0.00024, "aux_loss": 0.00115}
+{"arm": "recurrent", "seed": 908, "food_last": 10, "faints_last": 7, "food_all": 56, "food_by_5k": [5, 15, 13, 13, 10], "wall_s": 256.1, "updates": 12000, "q_loss": 0.00157, "aux_loss": 0.00327}
+{"arm": "recurrent", "seed": 909, "food_last": 7, "faints_last": 9, "food_all": 21, "food_by_5k": [0, 3, 2, 9, 7], "wall_s": 254.3, "updates": 12000, "q_loss": 0.00016, "aux_loss": 0.00105}
+
+arm         903  904  905  906  907  908  909   mean  s/life
+recurrent    16   16    2    5    9   10    7    9.3   289.1

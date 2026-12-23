@@ -1,0 +1,35 @@
+{"arm": "random", "seed": 900, "food_last": 3, "faints_last": 18, "food_all": 17, "food_by_5k": [3, 3, 6, 2, 3], "wall_s": 0.9}
+{"arm": "random", "seed": 901, "food_last": 5, "faints_last": 14, "food_all": 23, "food_by_5k": [4, 8, 4, 2, 5], "wall_s": 0.5}
+{"arm": "random", "seed": 902, "food_last": 2, "faints_last": 17, "food_all": 18, "food_by_5k": [5, 3, 5, 3, 2], "wall_s": 0.7}
+{"arm": "random", "seed": 903, "food_last": 2, "faints_last": 18, "food_all": 12, "food_by_5k": [2, 2, 3, 3, 2], "wall_s": 0.8}
+{"arm": "random", "seed": 904, "food_last": 3, "faints_last": 17, "food_all": 18, "food_by_5k": [5, 4, 3, 3, 3], "wall_s": 0.6}
+{"arm": "random", "seed": 905, "food_last": 3, "faints_last": 16, "food_all": 13, "food_by_5k": [3, 3, 1, 3, 3], "wall_s": 0.7}
+{"arm": "random", "seed": 906, "food_last": 2, "faints_last": 17, "food_all": 11, "food_by_5k": [2, 2, 0, 5, 2], "wall_s": 0.8}
+{"arm": "random", "seed": 907, "food_last": 12, "faints_last": 11, "food_all": 34, "food_by_5k": [4, 10, 0, 8, 12], "wall_s": 0.9}
+{"arm": "random", "seed": 908, "food_last": 1, "faints_last": 20, "food_all": 17, "food_by_5k": [2, 5, 6, 3, 1], "wall_s": 0.8}
+{"arm": "random", "seed": 909, "food_last": 4, "faints_last": 17, "food_all": 15, "food_by_5k": [2, 4, 1, 4, 4], "wall_s": 0.8}
+{"arm": "map", "seed": 900, "food_last": 15, "faints_last": 3, "food_all": 55, "food_by_5k": [9, 12, 7, 12, 15], "wall_s": 2.3}
+{"arm": "map", "seed": 901, "food_last": 16, "faints_last": 3, "food_all": 70, "food_by_5k": [11, 15, 14, 14, 16], "wall_s": 1.4}
+{"arm": "map", "seed": 902, "food_last": 15, "faints_last": 3, "food_all": 62, "food_by_5k": [5, 16, 10, 16, 15], "wall_s": 2.4}
+{"arm": "map", "seed": 903, "food_last": 20, "faints_last": 0, "food_all": 92, "food_by_5k": [9, 22, 21, 20, 20], "wall_s": 1.6}
+{"arm": "map", "seed": 904, "food_last": 11, "faints_last": 9, "food_all": 66, "food_by_5k": [11, 13, 16, 15, 11], "wall_s": 2.1}
+{"arm": "map", "seed": 905, "food_last": 14, "faints_last": 5, "food_all": 63, "food_by_5k": [11, 8, 14, 16, 14], "wall_s": 2.0}
+{"arm": "map", "seed": 906, "food_last": 16, "faints_last": 1, "food_all": 67, "food_by_5k": [11, 15, 12, 13, 16], "wall_s": 2.0}
+{"arm": "map", "seed": 907, "food_last": 21, "faints_last": 0, "food_all": 96, "food_by_5k": [15, 20, 20, 20, 21], "wall_s": 1.4}
+{"arm": "map", "seed": 908, "food_last": 9, "faints_last": 11, "food_all": 49, "food_by_5k": [5, 13, 14, 8, 9], "wall_s": 3.4}
+{"arm": "map", "seed": 909, "food_last": 11, "faints_last": 7, "food_all": 58, "food_by_5k": [8, 14, 11, 14, 11], "wall_s": 2.9}
+{"arm": "dqn", "seed": 900, "food_last": 2, "faints_last": 16, "food_all": 16, "food_by_5k": [2, 4, 2, 6, 2], "wall_s": 81.8}
+{"arm": "dqn", "seed": 901, "food_last": 5, "faints_last": 12, "food_all": 14, "food_by_5k": [7, 0, 0, 2, 5], "wall_s": 70.0}
+{"arm": "dqn", "seed": 902, "food_last": 0, "faints_last": 18, "food_all": 4, "food_by_5k": [1, 0, 1, 2, 0], "wall_s": 76.8}
+{"arm": "dqn", "seed": 903, "food_last": 5, "faints_last": 12, "food_all": 9, "food_by_5k": [1, 0, 2, 1, 5], "wall_s": 73.2}
+{"arm": "dqn", "seed": 904, "food_last": 12, "faints_last": 6, "food_all": 51, "food_by_5k": [2, 15, 16, 6, 12], "wall_s": 70.5}
+{"arm": "dqn", "seed": 905, "food_last": 6, "faints_last": 12, "food_all": 28, "food_by_5k": [8, 3, 5, 6, 6], "wall_s": 80.6}
+{"arm": "dqn", "seed": 906, "food_last": 1, "faints_last": 18, "food_all": 13, "food_by_5k": [2, 1, 8, 1, 1], "wall_s": 73.9}
+{"arm": "dqn", "seed": 907, "food_last": 21, "faints_last": 0, "food_all": 77, "food_by_5k": [1, 7, 24, 24, 21], "wall_s": 76.6}
+{"arm": "dqn", "seed": 908, "food_last": 13, "faints_last": 3, "food_all": 32, "food_by_5k": [4, 0, 7, 8, 13], "wall_s": 77.8}
+{"arm": "dqn", "seed": 909, "food_last": 15, "faints_last": 0, "food_all": 27, "food_by_5k": [1, 3, 3, 5, 15], "wall_s": 77.7}
+
+arm         900  901  902  903  904  905  906  907  908  909   mean  s/life
+random        3    5    2    2    3    3    2   12    1    4    3.7     0.8
+map          15   16   15   20   11   14   16   21    9   11   14.8     2.1
+dqn           2    5    0    5   12    6    1   21   13   15    8.0    75.9
