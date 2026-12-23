@@ -1,0 +1,1 @@
+{"arm": "recurrent", "seed": 900, "food_last": 4, "faints_last": 16, "food_all": 13, "food_by_5k": [1, 0, 4, 4, 4], "wall_s": 377.0, "updates": 12000, "q_loss": 0.00094, "aux_loss": 0.00486}

@@ -1,0 +1,6 @@
+{"arm": "recurrent", "seed": 900, "food_last": 9, "faints_last": 7, "food_all": 55, "food_by_5k": [3, 14, 13, 16, 9], "wall_s": 218.1, "updates": 12000, "q_loss": 0.00239, "aux_loss": 0.00226}
+{"arm": "recurrent", "seed": 901, "food_last": 0, "faints_last": 18, "food_all": 6, "food_by_5k": [3, 1, 1, 1, 0], "wall_s": 230.5, "updates": 12000, "q_loss": 0.00045, "aux_loss": 0.00226}
+{"arm": "recurrent", "seed": 902, "food_last": 3, "faints_last": 14, "food_all": 34, "food_by_5k": [6, 5, 16, 4, 3], "wall_s": 357.9, "updates": 12000, "q_loss": 0.00044, "aux_loss": 0.0021}
+
+arm         900  901  902   mean  s/life
+recurrent     9    0    3    4.0   268.8
