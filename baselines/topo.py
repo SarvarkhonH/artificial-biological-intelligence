@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -44,7 +44,9 @@ class Topo:
         self.exits, self.allowed, self.eat_tried, self.painful = [], [], [], []
         self.pred = []                                 # predicted (not yet walked) links
         self.food = {}                                 # place -> time it is expected to be there again
+        self.tour, self.fails = tour, {}               # tour: use waiting time to look for more sources; fails: empty tries in a row
         self.last_ok, self.regrow = {}, None
+        self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
         self.rev = {}                                  # offset h -> [confirmed, refuted]
         self.rev_h = None
         self.t, self.prev_e, self.prev_view = 0, None, None
@@ -167,6 +169,11 @@ class Topo:
         if self.hurt:
             self.painful[p] = True
         self.allowed[p].add(s)                           # I may always go on the way I was going
+        if self.fed_at is not None:                      # I was fed here a moment ago, before I knew the place
+            self.eat_tried[p] = True
+            self.last_ok[p], self.fails[p] = self.fed_at, 0
+            self.food[p] = self.fed_at + (self.regrow or RETRY)
+            self.fed_at = None
         if self.pending is not None:
             self._link(self.pending, (p, s))
         self.loc, self.mode, self.pending = (p, now), "go", None
@@ -252,7 +259,14 @@ class Topo:
             if best is not None:
                 cost, dmin, fp, j, due = best
                 wait = due - self.t - dmin
-                if wait <= 30 or e < 0.3 or self._bfs(self._untried) is None:
+                look = self._bfs(self._untried)
+                if self.tour and look is not None and wait > 30:
+                    # a source that stayed empty twice is no reason to wait beside it: look elsewhere
+                    # (version 1 also made trips that fit into the wait; on dev seeds they cost more than they found)
+                    go = self.fails.get(fp, 0) >= 2
+                else:
+                    go = False
+                if not go and (wait <= 30 or e < 0.3 or look is None):
                     if fp == p:
                         return [EAT] if due <= self.t else [STAY]
                     st, path = (fp, j), []
@@ -263,7 +277,8 @@ class Topo:
         path = self._bfs(self._untried)
         if path is not None:
             return path + [FORWARD]
-        if not self.food and len(self.allowed[p]) < self.K:   # nowhere left to go and never fed: try every way
+        if (not self.food or (self.tour and e < self.hungry)) and len(self.allowed[p]) < self.K:
+            # nowhere left to go and never fed (tour: or hungry with no reachable food): try every way
             self.allowed[p] = set(range(self.K))
             return [STAY]
         return [STAY]
@@ -280,6 +295,11 @@ class Topo:
         if blackout:
             self.stats["blackouts"] += 1
             self._start_scan(None)
+        if self.tour and self.K is not None:
+            h = self._hunt(view, e, pe, touch)
+            if h is not None:
+                self.prev_view, self.last = view, h
+                return h
         if self.mode == "scan":
             if not self._scan_step(view, pain):
                 self.prev_view = view
@@ -298,6 +318,34 @@ class Topo:
         self.last = self.queue.popleft()
         return self.last
 
+    def _hunt(self, view, e, pe, touch):
+        """With no live source known and hungry: walk towards the ray kind that I learned vanishes when eating works.
+        Returns an action, or None to let the map decide. Ends with a look-around, so the spot becomes a place."""
+        kinds = np.nonzero(self.trans)[0]
+        seen = np.nonzero(np.isin(view[1], kinds))[0] if len(kinds) else []
+        mid = (self.n - 1) / 2
+        if self.hunt:
+            fed = self.last == EAT and pe is not None and e > pe + 0.05
+            if fed or not len(seen) or self.hunt > 60:
+                self.hunt, self.fed_at = 0, (self.t if fed else None)
+                self._start_scan(None)
+                return None
+            self.hunt += 1
+            off = seen[np.argmin(np.abs(seen - mid))] - mid
+            if self.last in (TURN_LEFT, TURN_RIGHT) and abs(off) > abs(self.hunt_off) :
+                self.turn_sign = -self.turn_sign          # the turn took it further from the middle: other side
+            self.hunt_off = off
+            if abs(off) <= self.n / 8:                    # in front of me: step, then try to eat
+                return EAT if self.last == FORWARD or touch > 0 else FORWARD
+            return TURN_RIGHT if off * self.turn_sign > 0 else TURN_LEFT
+        gap = 3 * (self.regrow or RETRY)                  # a source I have not eaten from for three regrow times is not "mine" now
+        live = any(self.fails.get(p, 0) < 2 and self.t - self.last_ok.get(p, -gap) < gap for p in self.food)
+        if len(seen) and e < self.hungry and not live:
+            self.hunt, self.hunt_off = 1, seen[np.argmin(np.abs(seen - mid))] - mid
+            self.queue.clear()
+            return STAY
+        return None
+
     def _outcome(self, a, view, e, pe, pain, touch):
         p, i = self.loc
         K = self.K
@@ -311,8 +359,12 @@ class Topo:
                     self.regrow = gap if self.regrow is None else min(self.regrow, gap)
                 self.last_ok[p] = self.t
                 self.food[p] = self.t + (self.regrow or RETRY)
+                self.fails[p] = 0
             elif p in self.food:
-                self.food[p] = self.t + RETRY
+                if self.regrow is not None and self.t >= self.last_ok.get(p, self.t) + self.regrow:
+                    self.fails[p] = self.fails.get(p, 0) + 1     # empty although it should have regrown by now
+                back_off = 2 ** min(max(self.fails.get(p, 0) - 1, 0), 6) if self.tour else 1
+                self.food[p] = self.t + RETRY * back_off
         elif a in (TURN_RIGHT, TURN_LEFT):
             j = (i + (1 if a == TURN_RIGHT else -1)) % K
             if self._same(view, self._ring_view(p, j)):

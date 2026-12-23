@@ -12,6 +12,8 @@ from benchmarks.ten_ways import WORKERS, rl_arm
 from common.runlog import new_run, write_json
 
 SEEDS = list(range(780, 800))
+SEEDS2 = list(range(800, 820))                  # research/PROTOCOL_TOPO2.md
+ARMS2 = ("random", "map", "dqn", "topo", "topo2")
 PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
 ARMS = ("random", "map", "dqn", "tab", "topo")
 
@@ -32,6 +34,9 @@ def make_act(arm, L, seed, obs):
     if arm == "topo":
         from baselines.topo import Topo
         return Topo(L, seed).act
+    if arm == "topo2":
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True).act
     if arm == "recurrent":
         from baselines.recurrent import Recurrent
         return Recurrent(L, seed).act
@@ -81,17 +86,21 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map")
-                   for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map")}
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo") if b in arms
+                   for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
+    ap.add_argument("--seeds", nargs="+", type=int)
     a = ap.parse_args()
-    seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (SEEDS, PHASE1, PHASE2)
+    seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
+    if a.stage == "run2":
+        seeds, a.arms = SEEDS2, list(ARMS2)
+    assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 909 for x in a.seeds), "only dev seeds may be named"
     jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2) for arm in a.arms[::-1] for s in seeds]
     run = new_run(f"learned_maps_{a.stage}", vars(a), "")
     res = []
