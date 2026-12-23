@@ -322,7 +322,7 @@ class Topo:
         """With no live source known and hungry: walk towards the ray kind that I learned vanishes when eating works.
         Returns an action, or None to let the map decide. Ends with a look-around, so the spot becomes a place."""
         kinds = np.nonzero(self.trans)[0]
-        seen = np.nonzero(np.isin(view[1], kinds))[0] if len(kinds) else []
+        seen = np.nonzero(self.trans[view[1]])[0] if len(kinds) else []
         mid = (self.n - 1) / 2
         if self.hunt:
             fed = self.last == EAT and pe is not None and e > pe + 0.05
