@@ -16,6 +16,7 @@ from benchmarks.ten_ways import LIFE, WINDOW, WORKERS, rl_arm
 from common.runlog import new_run, write_json
 
 SEEDS = list(range(750, 755))
+SEEDS20 = list(range(760, 780))                 # research/PROTOCOL_TWENTY.md
 ARMS = ("random", "map", "dqn", "dqn_replay", "dream")
 
 
@@ -62,11 +63,29 @@ def verdict(res):
                 dream_beats_dqn=ahead("dream", "dqn") == len(seeds) == 5)
 
 
+def verdict20(res):
+    seeds = sorted({r["seed"] for r in res})
+    f = {a: np.array([next(r["food_last"] for r in res if r["arm"] == a and r["seed"] == s) for s in seeds], float) for a in ARMS}
+    rng = np.random.default_rng(0)
+    idx = rng.integers(0, len(seeds), (10_000, len(seeds)))
+
+    def diff(a, b):
+        d = f[a] - f[b]
+        lo, hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
+        return dict(mean=float(d.mean()), lo=float(lo), hi=float(hi), ahead=bool(lo > 0), behind=bool(hi < 0))
+    pairs = [("dqn", "random"), ("dream", "random"), ("dqn_replay", "random"), ("dream", "dqn"), ("dream", "dqn_replay"),
+             ("dqn_replay", "dqn"), ("map", "dqn"), ("map", "dqn_replay"), ("map", "dream")]
+    return dict(seeds=seeds, food={a: v.tolist() for a, v in f.items()}, mean={a: float(v.mean()) for a, v in f.items()},
+                sd={a: float(v.std(ddof=1)) for a, v in f.items()},
+                not_above_random={a: int((f[a] <= f["random"]).sum()) for a in ARMS},
+                diff={f"{a}-{b}": diff(a, b) for a, b in pairs})
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run"))
+    ap.add_argument("stage", choices=("smoke", "run", "run20"))
     a = ap.parse_args()
-    seeds, life = ([900], 5_000) if a.stage == "smoke" else (SEEDS, LIFE)
+    seeds, life = ([900], 5_000) if a.stage == "smoke" else (SEEDS20 if a.stage == "run20" else SEEDS, LIFE)
     jobs = [dict(arm=arm, seed=s, life=life) for arm in ARMS[::-1] for s in seeds]
     run = new_run(f"dream_{a.stage}", vars(a), "")
     res = []
@@ -75,7 +94,7 @@ def main():
             res.append(r)
             print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()}), flush=True)
             write_json(run / "results.json", res)
-    v = verdict(res)
+    v = verdict20(res) if a.stage == "run20" else verdict(res)
     write_json(run / "verdict.json", v)
     print(json.dumps(v, indent=1))
     print(run)
