@@ -1,0 +1,110 @@
+"""research/PROTOCOL_LEARNED_MAPS.md.   python -m benchmarks.learned_maps {smoke|run} [--arms ...]"""
+from __future__ import annotations
+
+import argparse
+import json
+import multiprocessing as mp
+import time
+
+import numpy as np
+
+from benchmarks.ten_ways import WORKERS, rl_arm
+from common.runlog import new_run, write_json
+
+SEEDS = list(range(780, 800))
+PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
+ARMS = ("random", "map", "dqn", "tab", "topo")
+
+
+def make_act(arm, L, seed, obs):
+    if arm == "random":
+        from baselines.random_agent import RandomAgent
+        return RandomAgent(seed).act
+    if arm == "map":
+        from abi.mapper import MapAgent
+        return MapAgent(L, seed).act
+    if arm == "dqn":
+        from baselines.standard_learners import DQN
+        return rl_arm(DQN(L.size, seed, lr=1e-3), L, obs)
+    if arm == "tab":
+        from baselines.tabular_model import TabularModel
+        return TabularModel(L, seed).act
+    if arm == "topo":
+        from baselines.topo import Topo
+        return Topo(L, seed).act
+    if arm == "recurrent":
+        from baselines.recurrent import Recurrent
+        return Recurrent(L, seed).act
+    raise ValueError(arm)
+
+
+def job(j):
+    from benchmarks.learnability import make_world
+    t0 = time.perf_counter()
+    arm, seed, p1, p2 = j["arm"], j["seed"], j["p1"], j["p2"]
+    win = min(WINDOW, p1, p2)
+    w = make_world("maze", seed, "train")
+    obs = w.observe()
+    act = make_act(arm, w.obs_layout, seed, obs)
+    n_sites = len(w.food_active)
+    eaten_at = np.zeros(n_sites, int)                     # in the S1 window
+    marks = {}
+    for t in range(p1 + p2):
+        if t in (p1 - win, p1, p1 + p2 - win):
+            marks[t] = dict(w.stats)
+        if t == p1:
+            k = int(np.argmax(eaten_at))                  # the favourite site disappears for good
+            w.food_active[k] = False
+            w.food_respawn[k] = False
+        before = w.food_active.copy()
+        n0 = w.stats["food_eaten"]
+        obs, _info = w.step(act(obs))
+        if p1 - win <= t < p1 and w.stats["food_eaten"] > n0:
+            eaten_at[np.flatnonzero(before & ~w.food_active)[0]] += 1
+    d = lambda a, b, key: (b[key] - a[key])
+    end = w.stats
+    return dict(j, s1=d(marks[p1 - win], marks[p1], "food_eaten"), s2=d(marks[p1 + p2 - win], end, "food_eaten"),
+                faints1=d(marks[p1 - win], marks[p1], "faints"), faints2=d(marks[p1 + p2 - win], end, "faints"),
+                sites1=int((eaten_at > 0).sum()), removed=k, food_all=end["food_eaten"], wall_s=time.perf_counter() - t0)
+
+
+def verdict(res, arms):
+    seeds = sorted({r["seed"] for r in res})
+    get = lambda a, key: np.array([next(r[key] for r in res if r["arm"] == a and r["seed"] == s) for s in seeds], float)
+    idx = np.random.default_rng(0).integers(0, len(seeds), (10_000, len(seeds)))
+
+    def diff(a, b, key):
+        x = get(a, key) - get(b, key)
+        lo, hi = np.percentile(x[idx].mean(1), [2.5, 97.5])
+        return dict(mean=float(x.mean()), lo=float(lo), hi=float(hi), ahead=bool(lo > 0), behind=bool(hi < 0))
+    out = dict(seeds=seeds, arms=list(arms))
+    for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
+        out[key] = {a: get(a, key).tolist() for a in arms}
+        out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map")
+                   for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map")}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=("smoke", "run"))
+    ap.add_argument("--arms", nargs="+", default=list(ARMS))
+    a = ap.parse_args()
+    seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (SEEDS, PHASE1, PHASE2)
+    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2) for arm in a.arms[::-1] for s in seeds]
+    run = new_run(f"learned_maps_{a.stage}", vars(a), "")
+    res = []
+    with mp.Pool(WORKERS) as pool:
+        for r in pool.imap_unordered(job, jobs):
+            res.append(r)
+            print(json.dumps({k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()}), flush=True)
+            write_json(run / "results.json", res)
+    v = verdict(res, a.arms)
+    write_json(run / "verdict.json", v)
+    print(json.dumps({k: v[k] for k in v if k.endswith("_mean")}, indent=1))
+    print(run)
+
+
+if __name__ == "__main__":
+    main()
