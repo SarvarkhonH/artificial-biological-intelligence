@@ -14,6 +14,8 @@ from common.runlog import new_run, write_json
 SEEDS = list(range(780, 800))
 SEEDS2 = list(range(800, 820))                  # research/PROTOCOL_TOPO2.md
 ARMS2 = ("random", "map", "dqn", "topo", "topo2")
+SEEDS3 = list(range(820, 840))                  # research/PROTOCOL_NOISE.md
+ARMS3 = ("random", "map", "dqn", "topo2", "topo3")
 PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
 ARMS = ("random", "map", "dqn", "tab", "topo")
 
@@ -37,6 +39,9 @@ def make_act(arm, L, seed, obs):
     if arm == "topo2":
         from baselines.topo import Topo
         return Topo(L, seed, tour=True).act
+    if arm == "topo3":                                   # topo2 + learns its own sensor jitter before it starts
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12).act
     if arm == "recurrent":
         from baselines.recurrent import Recurrent
         return Recurrent(L, seed).act
@@ -47,10 +52,20 @@ def job(j):
     from benchmarks.learnability import make_world
     t0 = time.perf_counter()
     arm, seed, p1, p2 = j["arm"], j["seed"], j["p1"], j["p2"]
+    sigma = j.get("sigma", 0.0)                           # sensor noise on every ray distance (units of max range)
+    from common.seeding import stream
+    nrng = stream(seed, "sensor_noise")
     win = min(WINDOW, p1, p2)
     w = make_world("maze", seed, "train")
-    obs = w.observe()
-    act = make_act(arm, w.obs_layout, seed, obs)
+    L = w.obs_layout
+
+    def noisy(o):
+        if sigma:
+            o = o.copy()
+            o[L.ray_dist] = np.clip(o[L.ray_dist] + nrng.normal(0.0, sigma, L.n_rays), 0.0, 1.0)
+        return o
+    obs = noisy(w.observe())
+    act = make_act(arm, L, seed, obs)
     n_sites = len(w.food_active)
     eaten_at = np.zeros(n_sites, int)                     # in the S1 window
     marks = {}
@@ -64,6 +79,7 @@ def job(j):
         before = w.food_active.copy()
         n0 = w.stats["food_eaten"]
         obs, _info = w.step(act(obs))
+        obs = noisy(obs)
         if p1 - win <= t < p1 and w.stats["food_eaten"] > n0:
             eaten_at[np.flatnonzero(before & ~w.food_active)[0]] += 1
     d = lambda a, b, key: (b[key] - a[key])
@@ -86,23 +102,28 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo") if b in arms
-                   for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")}
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2") if b in arms
+                   for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")
+                   and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
+    ap.add_argument("--sigma", type=float, default=0.0)
     a = ap.parse_args()
     seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
     if a.stage == "run2":
         seeds, a.arms = SEEDS2, list(ARMS2)
+    if a.stage == "run3":
+        assert a.sigma in (0.005, 0.02)
+        seeds, a.arms = SEEDS3, list(ARMS3)
     assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 909 for x in a.seeds), "only dev seeds may be named"
-    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2) for arm in a.arms[::-1] for s in seeds]
-    run = new_run(f"learned_maps_{a.stage}", vars(a), "")
+    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma) for arm in a.arms[::-1] for s in seeds]
+    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else ""), vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
         for r in pool.imap_unordered(job, jobs):

@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -47,6 +47,7 @@ class Topo:
         self.tour, self.fails = tour, {}               # tour: use waiting time to look for more sources; fails: empty tries in a row
         self.last_ok, self.regrow = {}, None
         self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
+        self.tol, self.calib, self.still = TOL, calibrate, []   # calibrate: stand still first and learn how much my own eyes jitter
         self.rev = {}                                  # offset h -> [confirmed, refuted]
         self.rev_h = None
         self.t, self.prev_e, self.prev_view = 0, None, None
@@ -65,7 +66,7 @@ class Topo:
         m = ~(self.trans[a[1]] | self.trans[b[1]])
         if m.sum() < self.n // 4:
             return True                                # almost nothing comparable: do not call it a surprise
-        return bool(((np.abs(a[0] - b[0]) < TOL) & (a[1] == b[1]))[m].all())
+        return bool(((np.abs(a[0] - b[0]) < self.tol) & (a[1] == b[1]))[m].all())
 
     def _ring_view(self, p, i):
         return self.D[p, i], self.T[p, i]
@@ -80,7 +81,7 @@ class Topo:
         for s in range(self.K):
             rd, rt = np.roll(d, s, axis=0), np.roll(ty, s, axis=0)   # rd[(j+s)%K] = d[j]
             m = sm | np.roll(cm, s, axis=0)[None]
-            ok = ((np.abs(SD - rd[None]) < TOL) & (ST == rt[None])) | m
+            ok = ((np.abs(SD - rd[None]) < self.tol) & (ST == rt[None])) | m
             hit = ok.all(axis=(1, 2)) & ((~m).sum(axis=(1, 2)) >= self.K * self.n // 2)
             k = np.nonzero(hit)[0]
             if len(k):
@@ -94,7 +95,7 @@ class Topo:
         for j, (d, ty) in enumerate(views):
             idx = (np.arange(self.K) + j) % self.K
             m = self.trans[ST[:, idx]] | self.trans[ty][None, None]
-            ok = ((np.abs(SD[:, idx] - d[None, None]) < TOL) & (ST[:, idx] == ty[None, None])) | m
+            ok = ((np.abs(SD[:, idx] - d[None, None]) < self.tol) & (ST[:, idx] == ty[None, None])) | m
             alive &= ok.all(axis=2)
         return alive
 
@@ -112,7 +113,7 @@ class Topo:
         sym = set()
         for i in range(self.K):
             a, b = slice(c - SYM, c), slice(c, c + SYM)
-            if (np.abs(d[i, a] - d[i, b][::-1]) < TOL).all() and (ty[i, a] == ty[i, b][::-1]).all():
+            if (np.abs(d[i, a] - d[i, b][::-1]) < self.tol).all() and (ty[i, a] == ty[i, b][::-1]).all():
                 sym.add(i)
         self.exits.append({})
         self.pred.append({})
@@ -295,6 +296,14 @@ class Topo:
         if blackout:
             self.stats["blackouts"] += 1
             self._start_scan(None)
+        if self.calib:                                   # the same place seen again and again: any change is my own noise
+            self.still.append(view[0])
+            self.calib -= 1
+            if self.calib == 0 and len(self.still) > 1:
+                jitter = float(np.abs(np.diff(np.stack(self.still), axis=0)).max())
+                self.tol = max(TOL, 1.5 * jitter)
+            self.prev_e, self.prev_view, self.last = e, view, None
+            return STAY
         if self.tour and self.K is not None:
             h = self._hunt(view, e, pe, touch)
             if h is not None:
