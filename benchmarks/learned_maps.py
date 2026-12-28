@@ -18,6 +18,7 @@ SEEDS3 = list(range(820, 840))                  # research/PROTOCOL_NOISE.md
 ARMS3 = ("random", "map", "dqn", "topo2", "topo3")
 SEEDS4 = list(range(840, 860))                  # research/PROTOCOL_ARENA.md
 ARMS4 = ("random", "map", "dqn", "topo3")
+SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
 PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
 ARMS = ("random", "map", "dqn", "tab", "topo")
 
@@ -81,6 +82,14 @@ def job(j):
             o = o.copy()
             o[L.ray_dist] = np.clip(o[L.ray_dist] + nrng.normal(0.0, sigma, L.n_rays), 0.0, 1.0)
         return o
+    slip = j.get("slip", 0.0)                             # motor noise: each step and each turn is off by N(0, slip) of its size
+    mrng = stream(seed, "motor_noise")
+    step0, turn0 = w.cfg.physics.step_size, w.cfg.physics.turn_angle
+
+    def wobble():
+        if slip:
+            w.cfg.physics.step_size = step0 * (1.0 + mrng.normal(0.0, slip))
+            w.cfg.physics.turn_angle = turn0 * (1.0 + mrng.normal(0.0, slip))
     obs = noisy(w.observe())
     act = make_act(arm, L, seed, obs)
     n_sites = len(w.food_active)
@@ -95,6 +104,7 @@ def job(j):
             w.food_respawn[k] = False
         before = w.food_active.copy()
         n0 = w.stats["food_eaten"]
+        wobble()
         obs, _info = w.step(act(obs))
         obs = noisy(obs)
         if p1 - win <= t < p1 and w.stats["food_eaten"] > n0:
@@ -127,11 +137,12 @@ def verdict(res, arms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
     ap.add_argument("--world", choices=("maze", "arena"), default="maze")
+    ap.add_argument("--slip", type=float, default=0.0)
     a = ap.parse_args()
     seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
     if a.stage == "run2":
@@ -139,12 +150,15 @@ def main():
     if a.stage == "run4":
         assert a.sigma in (0.0, 0.005)
         seeds, a.arms, a.world = SEEDS4, list(ARMS4), "arena"
+    if a.stage == "run5":
+        assert a.sigma == 0.005 and a.slip in (0.03, 0.1)
+        seeds, a.arms = SEEDS5, list(ARMS4)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
     assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 909 for x in a.seeds), "only dev seeds may be named"
-    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world) for arm in a.arms[::-1] for s in seeds]
-    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_arena" if a.world == "arena" else ""), vars(a), "")
+    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world, slip=a.slip) for arm in a.arms[::-1] for s in seeds]
+    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_arena" if a.world == "arena" else "") + (f"_slip{a.slip}" if a.slip else ""), vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
         for r in pool.imap_unordered(job, jobs):
