@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -47,6 +47,9 @@ class Topo:
         self.tour, self.fails = tour, {}               # tour: use waiting time to look for more sources; fails: empty tries in a row
         self.last_ok, self.regrow = {}, None
         self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
+        self.accept, self.reclose = accept, False
+        self.spin = spin or robust > 0                 # find the look-around period from a long spin, not from the first return
+        self.robust = robust                           # >0: two views are the same when this share of rays agrees (unsteady body)
         self.tol, self.calib, self.still = TOL, calibrate, []   # calibrate: stand still first and learn how much my own eyes jitter
         self.rev = {}                                  # offset h -> [confirmed, refuted]
         self.rev_h = None
@@ -66,7 +69,8 @@ class Topo:
         m = ~(self.trans[a[1]] | self.trans[b[1]])
         if m.sum() < self.n // 4:
             return True                                # almost nothing comparable: do not call it a surprise
-        return bool(((np.abs(a[0] - b[0]) < self.tol) & (a[1] == b[1]))[m].all())
+        ok = ((np.abs(a[0] - b[0]) < self.tol) & (a[1] == b[1]))[m]
+        return bool(ok.mean() >= self.robust) if self.robust else bool(ok.all())
 
     def _ring_view(self, p, i):
         return self.D[p, i], self.T[p, i]
@@ -78,6 +82,18 @@ class Topo:
         SD, ST = self.D[:self.np_], self.T[:self.np_]
         sm = self.trans[ST]
         cm = self.trans[ty]
+        if self.robust:                                  # best agreeing place and rotation, if good enough
+            best = (self.robust, None)
+            for s in range(self.K):
+                rd, rt = np.roll(d, s, axis=0), np.roll(ty, s, axis=0)
+                m = sm | np.roll(cm, s, axis=0)[None]
+                ok = ((np.abs(SD - rd[None]) < self.tol) & (ST == rt[None])) & ~m
+                n = (~m).sum(axis=(1, 2))
+                frac = np.where(n >= self.K * self.n // 2, ok.sum(axis=(1, 2)) / np.maximum(n, 1), 0.0)
+                k = int(frac.argmax())
+                if frac[k] >= best[0]:
+                    best = (float(frac[k]), (k, s))
+            return best[1]
         for s in range(self.K):
             rd, rt = np.roll(d, s, axis=0), np.roll(ty, s, axis=0)   # rd[(j+s)%K] = d[j]
             m = sm | np.roll(cm, s, axis=0)[None]
@@ -134,6 +150,23 @@ class Topo:
         self.hurt |= pain > 0.5
         self.scan.append(view)
         m = len(self.scan) - 1                           # right turns made so far
+        if self.K is None and self.spin:               # unsteady body: turn well past one round, take the best return
+            if m < 40:
+                return False
+            sc = self.scan
+
+            def agree(k):                                # how well does the view k turns later agree, over the whole spin
+                return float(np.mean([((np.abs(sc[j][0] - sc[j + k][0]) < self.tol) & (sc[j][1] == sc[j + k][1])).mean()
+                                      for j in range(len(sc) - k)]))
+            score = {k: agree(k) for k in range(3, 31)}
+            top = max(score.values())
+            self.K = min(k for k, v in score.items() if v >= 0.98 * top)
+            if self.accept == "learn":                   # does my look-around close? if it mostly does, my body is steady
+                closes = np.mean([self._same(sc[j], sc[j + self.K]) for j in range(len(sc) - self.K)])
+                self.accept = bool(closes < 0.8)
+                self.stats["closes"] = float(closes)
+            self._finish(self.scan[:self.K], back_at=m % self.K)
+            return True
         if self.K is None:                               # first look-around: find the period
             if m >= 3 and self._same(view, self.scan[1]) and self._same(self.scan[-2], self.scan[0]):
                 self.K = m - 1
@@ -149,10 +182,13 @@ class Topo:
                 return True
         if m < self.K:
             return False
-        if not self._same(view, self.scan[0]):           # the round did not close: something moved me; again
+        if not self._same(view, self.scan[0]) and not (self.accept and self.reclose):
+            # the round did not close: something moved me; again (accept: with an unsteady body, only one retry)
+            self.reclose = True
             self._start_scan(None)
             self.scan.append(view)
             return False
+        self.reclose = False
         self._finish(self.scan[:self.K], back_at=0)
         return True
 

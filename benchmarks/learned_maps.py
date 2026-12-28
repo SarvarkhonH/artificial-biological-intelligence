@@ -18,6 +18,8 @@ SEEDS3 = list(range(820, 840))                  # research/PROTOCOL_NOISE.md
 ARMS3 = ("random", "map", "dqn", "topo2", "topo3")
 SEEDS4 = list(range(840, 860))                  # research/PROTOCOL_ARENA.md
 ARMS4 = ("random", "map", "dqn", "topo3")
+SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
+ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
 PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
 ARMS = ("random", "map", "dqn", "tab", "topo")
@@ -60,6 +62,18 @@ def make_act(arm, L, seed, obs):
     if arm == "topo3":                                   # topo2 + learns its own sensor jitter before it starts
         from baselines.topo import Topo
         return Topo(L, seed, tour=True, calibrate=12).act
+    if arm == "topo4":                                   # topo3 + "same" means most rays agree, and a robust first look-around
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, robust=0.85).act
+    if arm == "topo5":                                   # topo3 + only the robust first look-around
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True).act
+    if arm == "topo6":                                   # topo5 + a look-around that does not close is retried once, then accepted
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept=True).act
+    if arm == "topo7":                                   # topo6, but it finds out by itself whether its look-arounds close
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn").act
     if arm == "recurrent":
         from baselines.recurrent import Recurrent
         return Recurrent(L, seed).act
@@ -129,15 +143,16 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2") if b in arms
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3") if b in arms
                    for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")
-                   and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")}
+                   and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")
+                   and not (b == "topo3" and a != "topo7")}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
@@ -153,6 +168,9 @@ def main():
     if a.stage == "run5":
         assert a.sigma == 0.005 and a.slip in (0.03, 0.1)
         seeds, a.arms = SEEDS5, list(ARMS4)
+    if a.stage == "run6":
+        assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
+        seeds, a.arms = SEEDS6, list(ARMS6)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
