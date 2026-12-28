@@ -16,8 +16,25 @@ SEEDS2 = list(range(800, 820))                  # research/PROTOCOL_TOPO2.md
 ARMS2 = ("random", "map", "dqn", "topo", "topo2")
 SEEDS3 = list(range(820, 840))                  # research/PROTOCOL_NOISE.md
 ARMS3 = ("random", "map", "dqn", "topo2", "topo3")
+SEEDS4 = list(range(840, 860))                  # research/PROTOCOL_ARENA.md
+ARMS4 = ("random", "map", "dqn", "topo3")
 PHASE1, PHASE2, WINDOW = 25_000, 10_000, 5_000
 ARMS = ("random", "map", "dqn", "tab", "topo")
+
+
+def make_arena(seed):
+    """The C0 world with the maze swapped for an open arena with scattered blocks: same size, physics, senses,
+    3 food sites, 3 hazards, 6 landmarks (WorldConfig defaults; obstacle density 0.12)."""
+    from benchmarks import maze_signal as ms
+    from common.seeding import stream
+    from world.env import World
+    from world.generate import generate
+    cfg = ms.world_config("C0")
+    cfg.kind = "arena"
+    lay = generate(cfg, stream(seed, "learned_maps.arena.layout"))
+    cfg.senses.smell_enabled = True
+    wseed = int(stream(seed, "learned_maps.arena.world").integers(0, 2**31 - 1))
+    return World(cfg, seed=wseed, layout=lay.copy())
 
 
 def make_act(arm, L, seed, obs):
@@ -56,7 +73,7 @@ def job(j):
     from common.seeding import stream
     nrng = stream(seed, "sensor_noise")
     win = min(WINDOW, p1, p2)
-    w = make_world("maze", seed, "train")
+    w = make_arena(seed) if j.get("world") == "arena" else make_world("maze", seed, "train")
     L = w.obs_layout
 
     def noisy(o):
@@ -110,20 +127,24 @@ def verdict(res, arms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
+    ap.add_argument("--world", choices=("maze", "arena"), default="maze")
     a = ap.parse_args()
     seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
     if a.stage == "run2":
         seeds, a.arms = SEEDS2, list(ARMS2)
+    if a.stage == "run4":
+        assert a.sigma in (0.0, 0.005)
+        seeds, a.arms, a.world = SEEDS4, list(ARMS4), "arena"
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
     assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 909 for x in a.seeds), "only dev seeds may be named"
-    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma) for arm in a.arms[::-1] for s in seeds]
-    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else ""), vars(a), "")
+    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world) for arm in a.arms[::-1] for s in seeds]
+    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_arena" if a.world == "arena" else ""), vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
         for r in pool.imap_unordered(job, jobs):
