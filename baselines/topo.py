@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False, expect: float = 0.0, spots: int = 1):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False, expect: float = 0.0, spots: int = 1, hunt2: bool = False, probe: bool = False):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -49,6 +49,8 @@ class Topo:
         self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
         self.accept, self.reclose = accept, False
         self.spots, self.spin_scores, self.hop = spots, [], 0
+        self.probe = probe
+        self.hunt2, self.eat_range, self.hunt_grace, self.no_hunt, self.right_shift = hunt2, None, 0, 0, None
         self.expect = expect                           # >0: share of rays that must agree for an EXPECTED view (unsteady body only)
         self.spin = spin or robust > 0                 # find the look-around period from a long spin, not from the first return
         self.robust = robust                           # >0: two views are the same when this share of rays agrees (unsteady body)
@@ -327,6 +329,8 @@ class Topo:
                     go = False
                 if not go and (wait <= 30 or e < 0.3 or look is None):
                     if fp == p:
+                        if self.probe and due > self.t and e < 0.5 and self.t - self.last_ok.get(p, -10**9) > RETRY:
+                            return [EAT]                 # I may have the regrow time wrong: getting hungry beside a source, try it
                         return [EAT] if due <= self.t else [STAY]
                     st, path = (fp, j), []
                     while seen[st] is not None:
@@ -395,10 +399,46 @@ class Topo:
         kinds = np.nonzero(self.trans)[0]
         seen = np.nonzero(self.trans[view[1]])[0] if len(kinds) else []
         mid = (self.n - 1) / 2
+        if self.hunt2 and self.right_shift is None and self.last == TURN_RIGHT and self.prev_view is not None:
+            # learn once which way the world slides across my eye when I turn right
+            a, b, best = self.prev_view[0], view[0], (None, 1e9)
+            for k in range(1, self.n // 2):
+                for sg in (1, -1):
+                    err = float(np.abs(a[k:] - b[:-k]).mean()) if sg > 0 else float(np.abs(a[:-k] - b[k:]).mean())
+                    if err < best[1]:
+                        best = (-sg * k, err)            # a thing at ray i moves to ray i + shift
+            self.right_shift = best[0]
+        if self.hunt2:
+            ate = self.last == EAT and pe is not None and e > pe + 0.05
+            if ate and self.prev_view is not None:       # how near was the food signal when eating worked? remember the farthest
+                was = self.prev_view[0][self.trans[self.prev_view[1]]]
+                if len(was):
+                    self.eat_range = max(self.eat_range or 0.0, float(was.min()))
+            if self.hunt and not ate and not len(seen) and self.right_shift and self.hunt_grace < 4:
+                # a far, thin thing can slip between two rays: carry on a few steps towards where it should be
+                self.hunt_grace += 1
+                self.hunt += 1
+                if self.last == TURN_RIGHT:
+                    self.hunt_off += self.right_shift
+                elif self.last == TURN_LEFT:
+                    self.hunt_off -= self.right_shift
+                if abs(self.hunt_off) <= self.n / 8:
+                    return FORWARD
+                return TURN_RIGHT if self.hunt_off * self.right_shift < 0 else TURN_LEFT
+            if self.hunt and len(seen):
+                self.hunt_grace = 0
+            if self.hunt and not ate and len(seen) and self.last == FORWARD and touch > 0:
+                near = self.eat_range is not None and float(view[0][seen].min()) <= 1.2 * self.eat_range
+                if not near:                             # something is in the way: give this one up for a while
+                    self.hunt, self.fed_at, self.no_hunt = 0, None, self.t + 150
+                    self._start_scan(None)
+                    return None
         if self.hunt:
             fed = self.last == EAT and pe is not None and e > pe + 0.05
-            if fed or not len(seen) or self.hunt > 60:
+            if fed or not len(seen) or self.hunt > (120 if self.hunt2 else 60):
                 self.hunt, self.fed_at = 0, (self.t if fed else None)
+                if self.hunt2 and not fed:               # it did not work from here: do not try the same sight again at once
+                    self.no_hunt = self.t + 150
                 self._start_scan(None)
                 return None
             self.hunt += 1
@@ -407,12 +447,16 @@ class Topo:
                 self.turn_sign = -self.turn_sign          # the turn took it further from the middle: other side
             self.hunt_off = off
             if abs(off) <= self.n / 8:                    # in front of me: step, then try to eat
+                if self.hunt2 and self.eat_range is not None:   # I know from how near eating works
+                    return EAT if float(view[0][seen].min()) <= 1.2 * self.eat_range and self.last != EAT else FORWARD
                 return EAT if self.last == FORWARD or touch > 0 else FORWARD
+            if self.hunt2 and self.right_shift:           # turn the way that slides it towards the middle
+                return TURN_RIGHT if off * self.right_shift < 0 else TURN_LEFT
             return TURN_RIGHT if off * self.turn_sign > 0 else TURN_LEFT
         gap = 3 * (self.regrow or RETRY)                  # a source I have not eaten from for three regrow times is not "mine" now
         live = any(self.fails.get(p, 0) < 2 and self.t - self.last_ok.get(p, -gap) < gap for p in self.food)
-        if len(seen) and e < self.hungry and not live:
-            self.hunt, self.hunt_off = 1, seen[np.argmin(np.abs(seen - mid))] - mid
+        if len(seen) and e < self.hungry and not live and self.t >= self.no_hunt:
+            self.hunt, self.hunt_off, self.hunt_grace = 1, seen[np.argmin(np.abs(seen - mid))] - mid, 0
             self.queue.clear()
             return STAY
         return None

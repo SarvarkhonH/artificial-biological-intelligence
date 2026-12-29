@@ -20,6 +20,8 @@ SEEDS4 = list(range(840, 860))                  # research/PROTOCOL_ARENA.md
 ARMS4 = ("random", "map", "dqn", "topo3")
 SEEDS7 = list(range(760, 780))                  # research/PROTOCOL_TOPO9.md (760-779 were registered once, withdrawn, never run)
 ARMS7 = ("random", "dqn", "topo7", "topo9")
+SEEDS8 = list(range(710, 720)) + list(range(730, 740))   # research/PROTOCOL_TOPO11.md (never used before)
+ARMS8 = ("random", "dqn", "topo9", "topo11")
 SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
 ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
@@ -82,6 +84,15 @@ def make_act(arm, L, seed, obs):
     if arm.startswith("topo9"):                          # topo7 + the look-around period is learned from spins at several spots
         from baselines.topo import Topo
         return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", spots=int(arm.split("_")[1]) if "_" in arm else 5).act
+    if arm == "topo10":                                  # topo9 + food-seeking that turns back, gives up when blocked, and learns its eating range
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", spots=5, hunt2=True).act
+    if arm == "topo11":                                  # topo10 + tries a source early when getting hungry beside it
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", spots=5, hunt2=True, probe=True).act
+    if arm == "topo9p":                                  # topo9 + only that probing
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", spots=5, probe=True).act
     if arm == "recurrent":
         from baselines.recurrent import Recurrent
         return Recurrent(L, seed).act
@@ -152,17 +163,18 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3", "topo7") if b in arms
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3", "topo7", "topo9") if b in arms
                    for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")
                    and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")
                    and not (b == "topo3" and a != "topo7")
-                   and not (b == "topo7" and a != "topo9")}
+                   and not (b == "topo7" and a != "topo9")
+                   and not (b == "topo9" and a != "topo11")}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
@@ -184,6 +196,9 @@ def main():
     if a.stage == "run7":
         assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
         seeds, a.arms = SEEDS7, list(ARMS7)
+    if a.stage == "run8":
+        assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
+        seeds, a.arms = SEEDS8, list(ARMS8)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
