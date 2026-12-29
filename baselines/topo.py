@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False, expect: float = 0.0, spots: int = 1):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -48,6 +48,8 @@ class Topo:
         self.last_ok, self.regrow = {}, None
         self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
         self.accept, self.reclose = accept, False
+        self.spots, self.spin_scores, self.hop = spots, [], 0
+        self.expect = expect                           # >0: share of rays that must agree for an EXPECTED view (unsteady body only)
         self.spin = spin or robust > 0                 # find the look-around period from a long spin, not from the first return
         self.robust = robust                           # >0: two views are the same when this share of rays agrees (unsteady body)
         self.tol, self.calib, self.still = TOL, calibrate, []   # calibrate: stand still first and learn how much my own eyes jitter
@@ -71,6 +73,22 @@ class Topo:
             return True                                # almost nothing comparable: do not call it a surprise
         ok = ((np.abs(a[0] - b[0]) < self.tol) & (a[1] == b[1]))[m]
         return bool(ok.mean() >= self.robust) if self.robust else bool(ok.all())
+
+    def _alike(self, a, b) -> bool:
+        """Is this the view I expected? With a steady body: the same. With an unsteady one (learned), an expectation
+        is met when most rays agree, allowing the whole view to be shifted by one ray either way."""
+        if not (self.expect and self.accept is True):
+            return self._same(a, b)
+        best = 0.0
+        for sh in (-1, 0, 1):
+            ia = slice(max(0, sh), self.n + min(0, sh))
+            ib = slice(max(0, -sh), self.n + min(0, -sh))
+            m = ~(self.trans[a[1][ia]] | self.trans[b[1][ib]])
+            if m.sum() < self.n // 4:
+                return True
+            ok = (np.abs(a[0][ia] - b[0][ib]) < self.tol) & (a[1][ia] == b[1][ib])
+            best = max(best, float(ok[m].mean()))
+        return best >= self.expect
 
     def _ring_view(self, p, i):
         return self.D[p, i], self.T[p, i]
@@ -158,7 +176,11 @@ class Topo:
             def agree(k):                                # how well does the view k turns later agree, over the whole spin
                 return float(np.mean([((np.abs(sc[j][0] - sc[j + k][0]) < self.tol) & (sc[j][1] == sc[j + k][1])).mean()
                                       for j in range(len(sc) - k)]))
-            score = {k: agree(k) for k in range(3, 31)}
+            self.spin_scores.append({k: agree(k) for k in range(3, 31)})
+            if len(self.spin_scores) < self.spots:       # one spot can fool me (a corridor looks the same both ways): spin elsewhere too
+                self.hop, self.scan = 3, []
+                return False
+            score = {k: float(np.mean([d[k] for d in self.spin_scores])) for k in range(3, 31)}
             top = max(score.values())
             self.K = min(k for k, v in score.items() if v >= 0.98 * top)
             if self.accept == "learn":                   # does my look-around close? if it mostly does, my body is steady
@@ -340,6 +362,10 @@ class Topo:
                 self.tol = max(TOL, 1.5 * jitter)
             self.prev_e, self.prev_view, self.last = e, view, None
             return STAY
+        if self.hop:                                     # a few steps to another spot between two spins
+            self.hop -= 1
+            self.prev_view, self.last = view, FORWARD
+            return FORWARD
         if self.tour and self.K is not None:
             h = self._hunt(view, e, pe, touch)
             if h is not None:
@@ -412,7 +438,7 @@ class Topo:
                 self.food[p] = self.t + RETRY * back_off
         elif a in (TURN_RIGHT, TURN_LEFT):
             j = (i + (1 if a == TURN_RIGHT else -1)) % K
-            if self._same(view, self._ring_view(p, j)):
+            if self._alike(view, self._ring_view(p, j)):
                 self.loc = (p, j)
                 if a == TURN_LEFT and self.testing_l:
                     self.l_conf += 1
@@ -430,7 +456,7 @@ class Topo:
                 self.queue.clear()
                 return
             guess = known if isinstance(known, tuple) else self.pred[p].get(i)
-            if isinstance(guess, tuple) and self._same(view, self._ring_view(*guess)):
+            if isinstance(guess, tuple) and self._alike(view, self._ring_view(*guess)):
                 if not isinstance(known, tuple):         # a predicted link held: now it is a walked one
                     self.stats["pred_ok"] += 1
                     self._link((p, i), guess)

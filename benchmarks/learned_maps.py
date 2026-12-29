@@ -18,6 +18,8 @@ SEEDS3 = list(range(820, 840))                  # research/PROTOCOL_NOISE.md
 ARMS3 = ("random", "map", "dqn", "topo2", "topo3")
 SEEDS4 = list(range(840, 860))                  # research/PROTOCOL_ARENA.md
 ARMS4 = ("random", "map", "dqn", "topo3")
+SEEDS7 = list(range(760, 780))                  # research/PROTOCOL_TOPO9.md (760-779 were registered once, withdrawn, never run)
+ARMS7 = ("random", "dqn", "topo7", "topo9")
 SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
 ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
@@ -74,6 +76,12 @@ def make_act(arm, L, seed, obs):
     if arm == "topo7":                                   # topo6, but it finds out by itself whether its look-arounds close
         from baselines.topo import Topo
         return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn").act
+    if arm.startswith("topo8"):                          # topo7 + an expected view is met when most rays agree (unsteady body only)
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", expect=float(arm.split("_")[1]) if "_" in arm else 0.7).act
+    if arm.startswith("topo9"):                          # topo7 + the look-around period is learned from spins at several spots
+        from baselines.topo import Topo
+        return Topo(L, seed, tour=True, calibrate=12, spin=True, accept="learn", spots=int(arm.split("_")[1]) if "_" in arm else 5).act
     if arm == "recurrent":
         from baselines.recurrent import Recurrent
         return Recurrent(L, seed).act
@@ -125,7 +133,8 @@ def job(j):
             eaten_at[np.flatnonzero(before & ~w.food_active)[0]] += 1
     d = lambda a, b, key: (b[key] - a[key])
     end = w.stats
-    return dict(j, s1=d(marks[p1 - win], marks[p1], "food_eaten"), s2=d(marks[p1 + p2 - win], end, "food_eaten"),
+    period = getattr(getattr(act, "__self__", None), "K", None)   # what the creature took for a full round (12 is the truth)
+    return dict(j, period=period, s1=d(marks[p1 - win], marks[p1], "food_eaten"), s2=d(marks[p1 + p2 - win], end, "food_eaten"),
                 faints1=d(marks[p1 - win], marks[p1], "faints"), faints2=d(marks[p1 + p2 - win], end, "faints"),
                 sites1=int((eaten_at > 0).sum()), removed=k, food_all=end["food_eaten"], wall_s=time.perf_counter() - t0)
 
@@ -143,16 +152,17 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3") if b in arms
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3", "topo7") if b in arms
                    for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")
                    and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")
-                   and not (b == "topo3" and a != "topo7")}
+                   and not (b == "topo3" and a != "topo7")
+                   and not (b == "topo7" and a != "topo9")}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
@@ -171,10 +181,13 @@ def main():
     if a.stage == "run6":
         assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
         seeds, a.arms = SEEDS6, list(ARMS6)
+    if a.stage == "run7":
+        assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
+        seeds, a.arms = SEEDS7, list(ARMS7)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
-    assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 909 for x in a.seeds), "only dev seeds may be named"
+    assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 999 for x in a.seeds), "only dev seeds may be named"
     jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world, slip=a.slip) for arm in a.arms[::-1] for s in seeds]
     run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_arena" if a.world == "arena" else "") + (f"_slip{a.slip}" if a.slip else ""), vars(a), "")
     res = []
