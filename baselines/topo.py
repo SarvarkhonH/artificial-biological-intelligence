@@ -33,7 +33,7 @@ BLOCKED = -1
 
 
 class Topo:
-    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False, expect: float = 0.0, spots: int = 1, hunt2: bool = False, probe: bool = False):
+    def __init__(self, L, seed: int = 0, hungry: float = HUNGRY, reverse: bool = True, early: int = 0, tour: bool = False, calibrate: int = 0, robust: float = 0.0, spin: bool = False, accept: bool = False, expect: float = 0.0, spots: int = 1, hunt2: bool = False, probe: bool = False, steady_only: bool = False):
         self.L, self.rng = L, np.random.default_rng(seed)
         self.n, self.hungry, self.use_reverse, self.early = L.n_rays, hungry, reverse, early
         self.K = None                                  # learned: turns per full look-around
@@ -49,7 +49,7 @@ class Topo:
         self.hunt, self.turn_sign, self.fed_at = 0, 1, None   # tour: walking towards food I can see
         self.accept, self.reclose = accept, False
         self.spots, self.spin_scores, self.hop = spots, [], 0
-        self.probe = probe
+        self.probe, self.steady_only = probe, steady_only
         self.hunt2, self.eat_range, self.hunt_grace, self.no_hunt, self.right_shift = hunt2, None, 0, 0, None
         self.expect = expect                           # >0: share of rays that must agree for an EXPECTED view (unsteady body only)
         self.spin = spin or robust > 0                 # find the look-around period from a long spin, not from the first return
@@ -189,6 +189,8 @@ class Topo:
                 closes = np.mean([self._same(sc[j], sc[j + self.K]) for j in range(len(sc) - self.K)])
                 self.accept = bool(closes < 0.8)
                 self.stats["closes"] = float(closes)
+                if self.steady_only and self.accept:     # unsteady body: the walk to food and the early probing hurt there
+                    self.hunt2 = self.probe = False
             self._finish(self.scan[:self.K], back_at=m % self.K)
             return True
         if self.K is None:                               # first look-around: find the period
