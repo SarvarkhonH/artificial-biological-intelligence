@@ -24,6 +24,8 @@ SEEDS8 = list(range(710, 720)) + list(range(730, 740))   # research/PROTOCOL_TOP
 ARMS8 = ("random", "dqn", "topo9", "topo11")
 SEEDS9 = list(range(1000, 1020))                # research/PROTOCOL_TOPO12.md (a new range, never used)
 ARMS9 = ("random", "dqn", "topo9", "topo11", "topo12")
+SEEDS10 = list(range(1100, 1160))               # research/PROTOCOL_SIXTY.md (a new range, never used)
+ARMS10 = ("random", "dqn", "topo9", "topo12")
 SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
 ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
@@ -180,7 +182,7 @@ def verdict(res, arms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9", "run10"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
@@ -208,6 +210,9 @@ def main():
     if a.stage == "run9":
         assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
         seeds, a.arms = SEEDS9, list(ARMS9)
+    if a.stage == "run10":
+        assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
+        seeds, a.arms = SEEDS10, list(ARMS10)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
