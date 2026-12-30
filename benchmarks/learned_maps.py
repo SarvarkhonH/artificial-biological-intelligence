@@ -26,6 +26,8 @@ SEEDS9 = list(range(1000, 1020))                # research/PROTOCOL_TOPO12.md (a
 ARMS9 = ("random", "dqn", "topo9", "topo11", "topo12")
 SEEDS10 = list(range(1100, 1160))               # research/PROTOCOL_SIXTY.md (a new range, never used)
 ARMS10 = ("random", "dqn", "topo9", "topo12")
+SEEDS11 = list(range(1200, 1240))               # research/PROTOCOL_BIG.md (a new range, never used)
+ARMS11 = ("random", "map", "dqn", "topo12")
 SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
 ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
@@ -45,6 +47,22 @@ def make_arena(seed):
     lay = generate(cfg, stream(seed, "learned_maps.arena.layout"))
     cfg.senses.smell_enabled = True
     wseed = int(stream(seed, "learned_maps.arena.world").integers(0, 2**31 - 1))
+    return World(cfg, seed=wseed, layout=lay.copy())
+
+
+def make_big(seed, kind):
+    """A world four times the area: 30x30 cells, with twice the food sites, hazards and landmarks (6, 6, 12);
+    body, senses, physics and regrowth as in C0. kind: "maze" or "arena"."""
+    from benchmarks import maze_signal as ms
+    from common.seeding import stream
+    from world.env import World
+    from world.generate import generate
+    cfg = ms.world_config("C0")
+    cfg.kind, cfg.width, cfg.height = kind, 30, 30
+    cfg.n_food, cfg.n_hazards, cfg.n_landmarks = 6, 6, 12
+    lay = generate(cfg, stream(seed, f"learned_maps.big.{kind}.layout"))
+    cfg.senses.smell_enabled = True
+    wseed = int(stream(seed, f"learned_maps.big.{kind}.world").integers(0, 2**31 - 1))
     return World(cfg, seed=wseed, layout=lay.copy())
 
 
@@ -114,7 +132,8 @@ def job(j):
     from common.seeding import stream
     nrng = stream(seed, "sensor_noise")
     win = min(WINDOW, p1, p2)
-    w = make_arena(seed) if j.get("world") == "arena" else make_world("maze", seed, "train")
+    wk = j.get("world")
+    w = make_big(seed, wk[3:]) if wk in ("bigmaze", "bigarena") else make_arena(seed) if wk == "arena" else make_world("maze", seed, "train")
     L = w.obs_layout
 
     def noisy(o):
@@ -182,11 +201,11 @@ def verdict(res, arms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9", "run10"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9", "run10", "run11"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
-    ap.add_argument("--world", choices=("maze", "arena"), default="maze")
+    ap.add_argument("--world", choices=("maze", "arena", "bigmaze", "bigarena"), default="maze")
     ap.add_argument("--slip", type=float, default=0.0)
     a = ap.parse_args()
     seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
@@ -213,12 +232,15 @@ def main():
     if a.stage == "run10":
         assert a.sigma == 0.005 and a.slip in (0.0, 0.1)
         seeds, a.arms = SEEDS10, list(ARMS10)
+    if a.stage == "run11":
+        assert a.sigma == 0.005 and a.slip == 0.0 and a.world in ("bigmaze", "bigarena")
+        seeds, a.arms = SEEDS11, list(ARMS11)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
     assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 999 for x in a.seeds), "only dev seeds may be named"
     jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world, slip=a.slip) for arm in a.arms[::-1] for s in seeds]
-    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_arena" if a.world == "arena" else "") + (f"_slip{a.slip}" if a.slip else ""), vars(a), "")
+    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_" + a.world if a.world != "maze" else "") + (f"_slip{a.slip}" if a.slip else ""), vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
         for r in pool.imap_unordered(job, jobs):
