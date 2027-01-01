@@ -28,6 +28,8 @@ SEEDS10 = list(range(1100, 1160))               # research/PROTOCOL_SIXTY.md (a 
 ARMS10 = ("random", "dqn", "topo9", "topo12")
 SEEDS11 = list(range(1200, 1240))               # research/PROTOCOL_BIG.md (a new range, never used)
 ARMS11 = ("random", "map", "dqn", "topo12")
+SEEDS12 = list(range(1300, 1340))               # research/PROTOCOL_TOUR.md (a new range, never used)
+ARMS12 = ("random", "oracle", "dqn", "topo12")
 SEEDS6 = list(range(880, 900))                  # research/PROTOCOL_TOPO7.md
 ARMS6 = ("random", "dqn", "topo3", "topo7")
 SEEDS5 = list(range(860, 880))                  # research/PROTOCOL_SLIP.md
@@ -134,6 +136,8 @@ def job(j):
     win = min(WINDOW, p1, p2)
     wk = j.get("world")
     w = make_big(seed, wk[3:]) if wk in ("bigmaze", "bigarena") else make_arena(seed) if wk == "arena" else make_world("maze", seed, "train")
+    if j.get("regrow"):                                   # eaten food stays away this long (default 300)
+        w.set_respawn(int(j["regrow"]))
     L = w.obs_layout
 
     def noisy(o):
@@ -150,7 +154,11 @@ def job(j):
             w.cfg.physics.step_size = step0 * (1.0 + mrng.normal(0.0, slip))
             w.cfg.physics.turn_angle = turn0 * (1.0 + mrng.normal(0.0, slip))
     obs = noisy(w.observe())
-    act = make_act(arm, L, seed, obs)
+    if arm == "oracle":                                   # privileged: reads the world; only to show the world is solvable
+        from benchmarks.oracle import Oracle, OracleConfig
+        act = Oracle(w, OracleConfig(map_mode="full", food_mode="omniscient"), seed=seed).act
+    else:
+        act = make_act(arm, L, seed, obs)
     n_sites = len(w.food_active)
     eaten_at = np.zeros(n_sites, int)                     # in the S1 window
     marks = {}
@@ -189,24 +197,25 @@ def verdict(res, arms):
     for key in ("s1", "s2", "faints1", "faints2", "sites1", "food_all"):
         out[key] = {a: get(a, key).tolist() for a in arms}
         out[key + "_mean"] = {a: float(get(a, key).mean()) for a in arms}
-    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3", "topo7", "topo9", "topo11") if b in arms
+    out["diff"] = {f"{a}-{b}:{key}": diff(a, b, key) for key in ("s1", "s2") for b in ("random", "dqn", "map", "topo", "topo2", "topo3", "topo7", "topo9", "topo11", "oracle") if b in arms
                    for a in arms if a != b and not (b != "random" and a == "random") and not (a == "dqn" and b == "map") and not (b == "topo" and a != "topo2")
                    and not (b == "topo2" and a != "topo3") and not (a == "topo" and b == "topo2")
                    and not (b == "topo3" and a != "topo7")
                    and not (b == "topo7" and a != "topo9")
                    and not (b == "topo9" and a not in ("topo11", "topo12"))
-                   and not (b == "topo11" and a != "topo12")}
+                   and not (b == "topo11" and a != "topo12") and a != "oracle" and not (b == "oracle" and a not in ("topo12", "dqn"))}
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9", "run10", "run11"))
+    ap.add_argument("stage", choices=("smoke", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "run9", "run10", "run11", "run12"))
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--sigma", type=float, default=0.0)
     ap.add_argument("--world", choices=("maze", "arena", "bigmaze", "bigarena"), default="maze")
     ap.add_argument("--slip", type=float, default=0.0)
+    ap.add_argument("--regrow", type=int, default=0)
     a = ap.parse_args()
     seeds, p1, p2 = ([900], 6_000, 3_000) if a.stage == "smoke" else (a.seeds or SEEDS, PHASE1, PHASE2)
     if a.stage == "run2":
@@ -235,12 +244,15 @@ def main():
     if a.stage == "run11":
         assert a.sigma == 0.005 and a.slip == 0.0 and a.world in ("bigmaze", "bigarena")
         seeds, a.arms = SEEDS11, list(ARMS11)
+    if a.stage == "run12":
+        assert a.sigma == 0.005 and a.slip == 0.0 and a.regrow == 600 and a.world in ("maze", "arena")
+        seeds, a.arms = SEEDS12, list(ARMS12)
     if a.stage == "run3":
         assert a.sigma in (0.005, 0.02)
         seeds, a.arms = SEEDS3, list(ARMS3)
     assert a.stage == "smoke" or a.seeds is None or all(900 <= x <= 999 for x in a.seeds), "only dev seeds may be named"
-    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world, slip=a.slip) for arm in a.arms[::-1] for s in seeds]
-    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_" + a.world if a.world != "maze" else "") + (f"_slip{a.slip}" if a.slip else ""), vars(a), "")
+    jobs = [dict(arm=arm, seed=s, p1=p1, p2=p2, sigma=a.sigma, world=a.world, slip=a.slip, regrow=a.regrow) for arm in a.arms[::-1] for s in seeds]
+    run = new_run(f"learned_maps_{a.stage}" + (f"_s{a.sigma}" if a.sigma else "") + ("_" + a.world if a.world != "maze" else "") + (f"_slip{a.slip}" if a.slip else "") + (f"_regrow{a.regrow}" if a.regrow else ""), vars(a), "")
     res = []
     with mp.Pool(WORKERS) as pool:
         for r in pool.imap_unordered(job, jobs):
